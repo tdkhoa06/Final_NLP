@@ -1,0 +1,54 @@
+{
+  "blank_pages": [
+    {
+      "id": "SGK_CanhDieu_DaoDuc_1_page_002",
+      "book_id": "SGK_CanhDieu_DaoDuc_1",
+      "image": "SGK_CanhDieu_DaoDuc_1_page_002.png",
+      "caption_short": "Trang trắng, không có nội dung.",
+      "caption_detail": "Toàn bộ trang là một khoảng trắng, không xuất hiện chữ viết, hình ảnh hay bất kỳ đối tượng nào.",
+      "reason": "Blank/non-content page verified during preprocessing audit"
+    },
+    {
+      "id": "SGK_CanhDieu_DaoDuc_2_page_003",
+      "book_id": "SGK_CanhDieu_DaoDuc_2",
+      "image": "SGK_CanhDieu_DaoDuc_2_page_003.png",
+      "caption_short": "Trang trắng với logo mờ Cánh Diều ở chính giữa.",
+      "caption_detail": "Trang sách này gần như để trắng hoàn toàn, không có nội dung bài học. Ở vị trí chính giữa trang là một hình in mờ (watermark) logo của bộ sách. Logo bao gồm hình vẽ nét mảnh một chiếc diều hình thoi đang bay với phần đuôi được cách điệu bằng các hình trái tim nhỏ, phía dưới là dòng chữ \"Cánh Diều\".",
+      "reason": "Blank/non-content page verified during preprocessing audit"
+    },
+    {
+      "id": "SGK_CanhDieu_DaoDuc_3_page_003",
+      "book_id": "SGK_CanhDieu_DaoDuc_3",
+      "image": "SGK_CanhDieu_DaoDuc_3_page_003.png",
+      "caption_short": "Trang trắng với logo mờ ở giữa và địa chỉ website ở góc dưới.",
+      "caption_detail": "Trang sách gần như để trắng hoàn toàn. Ở vị trí chính giữa trang có một hình logo in mờ nhạt (hình con diều cách điệu trong vòng tròn). Ở góc dưới cùng bên trái xuất hiện dòng chữ nhỏ: \"Đọc sách tại hoc10.vn\".",
+      "reason": "Blank/non-content page verified during preprocessing audit"
+    },
+    {
+      "id": "SGK_CanhDieu_Toan_1_page_002",
+      "book_id": "SGK_CanhDieu_Toan_1",
+      "image": "SGK_CanhDieu_Toan_1_page_002.png",
+      "caption_short": "Trang trắng, không có nội dung.",
+      "caption_detail": "Đây là một trang trắng hoàn toàn, không có chữ viết hay hình ảnh minh họa nào.",
+      "reason": "Blank/non-content page verified during preprocessing audit"
+    },
+    {
+      "id": "SGK_CanhDieu_TuNhienVaXaHoi_1_page_002",
+      "book_id": "SGK_CanhDieu_TuNhienVaXaHoi_1",
+      "image": "SGK_CanhDieu_TuNhienVaXaHoi_1_page_002.png",
+      "caption_short": "Trang trắng, không có nội dung.",
+      "caption_detail": "Đây là một trang trắng hoàn toàn, không xuất hiện văn bản hay hình ảnh minh họa nào.",
+      "reason": "Blank/non-content page verified during preprocessing audit"
+    }
+  ],
+  "sha256_duplicates": [
+    {
+      "id": "SGK_KNTT_TinHoc_4_page_2",
+      "book_id": "SGK_KNTT_TinHoc_4",
+      "duplicate_of_id": "SGK_KNTT_Toan_4_T2_page_2",
+      "sha256": "87e1b8c6dd48bcde2a13d6b6488bbb3a9bd42e8a599b5a8017bb6dd43184386a",
+      "caption_short": "Hình ảnh hiển thị trang giới thiệu một sách giáo khoa lớp 4 đã được Hội đồng Quốc gia và Bộ Giáo dục và Đào tạo thẩm định, phê duyệt, kèm theo logo và khẩu hiệu \"Kết nối tri thức với cuộc sống\".",
+      "reason": "Byte-identical SHA-256 colophon/page duplicate across textbooks"
+    }
+  ]
+}

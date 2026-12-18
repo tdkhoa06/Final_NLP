@@ -1,0 +1,151 @@
+{
+  "raw_total_pages": 2589,
+  "removed_blank_pages_count": 5,
+  "removed_blank_page_ids": [
+    "SGK_CanhDieu_DaoDuc_1_page_002",
+    "SGK_CanhDieu_DaoDuc_2_page_003",
+    "SGK_CanhDieu_DaoDuc_3_page_003",
+    "SGK_CanhDieu_Toan_1_page_002",
+    "SGK_CanhDieu_TuNhienVaXaHoi_1_page_002"
+  ],
+  "removed_sha256_duplicates_count": 1,
+  "removed_sha256_duplicates": [
+    {
+      "id": "SGK_KNTT_TinHoc_4_page_2",
+      "book_id": "SGK_KNTT_TinHoc_4",
+      "duplicate_of_id": "SGK_KNTT_Toan_4_T2_page_2",
+      "sha256": "87e1b8c6dd48bcde2a13d6b6488bbb3a9bd42e8a599b5a8017bb6dd43184386a",
+      "caption_short": "Hình ảnh hiển thị trang giới thiệu một sách giáo khoa lớp 4 đã được Hội đồng Quốc gia và Bộ Giáo dục và Đào tạo thẩm định, phê duyệt, kèm theo logo và khẩu hiệu \"Kết nối tri thức với cuộc sống\".",
+      "reason": "Byte-identical SHA-256 colophon/page duplicate across textbooks"
+    }
+  ],
+  "clean_total_pages": 2583,
+  "clean_total_sft_pairs": 5166,
+  "markdown_bold_cleaned_records": 2,
+  "pages_with_question_marks": 1739,
+  "pages_with_hoc10_watermark_in_gt": 303,
+  "image_resolutions_top10": {
+    "729x1024 (JPEG)": 660,
+    "1700x2200 (PNG)": 626,
+    "558x783 (PNG)": 383,
+    "740x1024 (JPEG)": 348,
+    "730x1024 (JPEG)": 206,
+    "760x1067 (PNG)": 144,
+    "724x1024 (JPEG)": 135,
+    "558x777 (PNG)": 71,
+    "567x783 (PNG)": 2,
+    "771x1068 (PNG)": 2
+  },
+  "est_visual_tokens_min_avg_max": [
+    536,
+    904.8,
+    1024
+  ],
+  "splits": {
+    "train": {
+      "num_books": 13,
+      "books": [
+        "SGK_CTST_TiengViet_1_T1",
+        "SGK_CTST_TiengViet_1_T2",
+        "SGK_CTST_Toan_1",
+        "SGK_CanhDieu_DaoDuc_1",
+        "SGK_CanhDieu_DaoDuc_2",
+        "SGK_CanhDieu_DaoDuc_3",
+        "SGK_CanhDieu_TiengViet_2_Tap1",
+        "SGK_CanhDieu_Toan_1",
+        "SGK_CanhDieu_TuNhienVaXaHoi_1",
+        "SGK_CanhDieu_TuNhienVaXaHoi_3",
+        "SGK_KNTT_TiengViet_4_T1",
+        "SGK_KNTT_Toan_4_T1",
+        "SGK_KNTT_Toan_4_T2"
+      ],
+      "num_pages": 1750,
+      "num_sft_pairs": 3500,
+      "set1_pages": 924,
+      "set2_pages": 826,
+      "set1_ratio": 0.528,
+      "subjects": {
+        "Tiếng Việt": 659,
+        "Toán": 595,
+        "Đạo đức": 220,
+        "Tự nhiên và Xã hội": 276
+      },
+      "grades": {
+        "1": 919,
+        "2": 228,
+        "3": 195,
+        "4": 408
+      },
+      "collections": {
+        "Chân Trời Sáng Tạo": 516,
+        "Cánh Diều": 826,
+        "Kết Nối Tri Thức Với Cuộc Sống": 408
+      },
+      "avg_short_words": 36.97,
+      "avg_detail_words": 514.13
+    },
+    "val": {
+      "num_books": 3,
+      "books": [
+        "SGK_CTST_TuNhienXaHoi_1",
+        "SGK_CanhDieu_TiengViet_2_Tap2",
+        "SGK_KNTT_TinHoc_4"
+      ],
+      "num_pages": 365,
+      "num_sft_pairs": 730,
+      "set1_pages": 215,
+      "set2_pages": 150,
+      "set1_ratio": 0.589,
+      "subjects": {
+        "Tự nhiên và Xã hội": 137,
+        "Tiếng Việt": 150,
+        "Tin học": 78
+      },
+      "grades": {
+        "1": 137,
+        "2": 150,
+        "4": 78
+      },
+      "collections": {
+        "Chân Trời Sáng Tạo": 137,
+        "Cánh Diều": 150,
+        "Kết Nối Tri Thức Với Cuộc Sống": 78
+      },
+      "avg_short_words": 36.51,
+      "avg_detail_words": 567.8
+    },
+    "test": {
+      "num_books": 4,
+      "books": [
+        "SGK_CTST_DaoDuc_1",
+        "SGK_CanhDieu_Toan_3_Tap1",
+        "SGK_CanhDieu_TuNhienVaXaHoi_2",
+        "SGK_KNTT_TiengViet_4_T2"
+      ],
+      "num_pages": 468,
+      "num_sft_pairs": 936,
+      "set1_pages": 212,
+      "set2_pages": 256,
+      "set1_ratio": 0.453,
+      "subjects": {
+        "Đạo đức": 65,
+        "Toán": 126,
+        "Tự nhiên và Xã hội": 130,
+        "Tiếng Việt": 147
+      },
+      "grades": {
+        "1": 65,
+        "3": 126,
+        "2": 130,
+        "4": 147
+      },
+      "collections": {
+        "Chân Trời Sáng Tạo": 65,
+        "Cánh Diều": 256,
+        "Kết Nối Tri Thức Với Cuộc Sống": 147
+      },
+      "avg_short_words": 34.94,
+      "avg_detail_words": 499.34
+    }
+  }
+}

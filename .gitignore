@@ -1,0 +1,36 @@
+# Large raw datasets, archives, and binary bundles (exceed GitHub 100MB limit)
+SGK_VI_Cloud_Bundle.zip
+NLP_Final_Results_Download.zip
+*.zip
+*.rar
+*.7z
+Data/IMGToText/
+Data/Processed_SGK_VI/images/
+Research_Papers/*.pdf
+
+# Model outputs & checkpoints
+outputs/
+wandb/
+
+# Python & Jupyter artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# LaTeX build intermediates (keep main.tex, main.pdf, references.bib, acl.sty, acl_natbib.bst, figures/)
+report_acl/*.aux
+report_acl/*.bbl
+report_acl/*.blg
+report_acl/*.log
+report_acl/*.out
+report_acl/*.toc
+report_acl/*.fls
+report_acl/*.fdb_latexmk
+report_acl/*.synctex.gz
+
+# OS files
+Thumbs.db
+.DS_Store

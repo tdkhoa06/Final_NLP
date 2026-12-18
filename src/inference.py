@@ -1,0 +1,253 @@
+"""Unified Inference & Resumable Test Benchmarking for Baselines, Ablations & Proposed LoRA.
+
+Supported Experiment Modes (`--exp_mode`):
+1. `baseline_lowres_336`  : Zero-Shot Qwen2-VL-2B capped at ~336x336 (144 visual tokens)
+                            -> directly tests traditional fixed/low-res VLM bottleneck in Vietnamese.
+2. `baseline_zeroshot_dyn`: Zero-Shot Qwen2-VL-2B with Dynamic High-Res [256, 896] visual tokens.
+3. `ablation_lora_generic`: Fine-tuned LoRA trained with generic unconditioned prompt.
+4. `proposed_unconditioned`: Proposed Multi-Granularity LoRA evaluated strictly with unconditioned
+                            generic prompt (0 metadata / verbosity cue at test time).
+5. `proposed_controlled`  : Proposed Multi-Granularity LoRA evaluated with user-selected verbosity
+                            mode (`detail_concise` vs `detail_comprehensive`).
+
+Features:
+- Lightweight Blank-Page Pixel Variance Guard (<2ms/page) preventing hallucination on blank scans.
+- Incremental line-by-line JSONL checkpointing (safe against Colab/Kaggle timeouts).
+- Exact per-page wall-clock latency & visual token count logging for ACL Operational Trade-Off Table.
+"""
+
+import argparse
+import json
+import time
+from pathlib import Path
+from typing import Optional
+
+import numpy as np
+import torch
+from PIL import Image
+from tqdm import tqdm
+from transformers import AutoProcessor, BitsAndBytesConfig, Qwen2VLForConditionalGeneration
+from peft import PeftModel
+
+
+def check_blank_page_guard(pil_img: Image.Image, std_thresh: float = 4.5, nonwhite_thresh: float = 0.004) -> bool:
+    """Fast pixel-level blank scan detector (<2ms)."""
+    gray = np.asarray(pil_img.convert("L"), dtype=np.float32)
+    std_val = float(gray.std())
+    non_white_ratio = float((gray < 242).mean())
+    return std_val < std_thresh and non_white_ratio < nonwhite_thresh
+
+
+def detect_compute_dtype() -> torch.dtype:
+    if torch.cuda.is_available():
+        major, _ = torch.cuda.get_device_capability(0)
+        if major >= 8 and torch.cuda.is_bf16_supported():
+            return torch.bfloat16
+    return torch.float16
+
+
+@torch.inference_mode()
+def generate_caption(
+    model,
+    processor,
+    pil_img: Image.Image,
+    system_prompt: str,
+    user_prompt: str,
+    max_new_tokens: int,
+    repetition_penalty: float = 1.08,
+):
+    """Generate a single deterministic Vietnamese textbook description and return (text, latency_sec, vis_tokens)."""
+    t0 = time.perf_counter()
+
+    if check_blank_page_guard(pil_img):
+        return "Trang trắng, không có nội dung.", round(time.perf_counter() - t0, 4), 0
+
+    messages = [
+        {"role": "system", "content": system_prompt},
+        {
+            "role": "user",
+            "content": [
+                {"type": "image"},
+                {"type": "text", "text": user_prompt},
+            ],
+        },
+    ]
+    chat_text = processor.apply_chat_template(
+        messages, tokenize=False, add_generation_prompt=True
+    )
+    inputs = processor(
+        text=[chat_text],
+        images=[pil_img],
+        padding=True,
+        return_tensors="pt",
+    ).to(model.device)
+
+    # Count visual pad tokens expanded by Naive Dynamic Resolution
+    image_token_id = processor.tokenizer.convert_tokens_to_ids("<|image_pad|>")
+    vis_tokens = int((inputs["input_ids"] == image_token_id).sum().item())
+
+    generated_ids = model.generate(
+        **inputs,
+        max_new_tokens=max_new_tokens,
+        do_sample=False,
+        repetition_penalty=repetition_penalty,
+        pad_token_id=processor.tokenizer.pad_token_id or processor.tokenizer.eos_token_id,
+    )
+    trimmed_ids = [
+        out_ids[len(in_ids) :]
+        for in_ids, out_ids in zip(inputs["input_ids"], generated_ids)
+    ]
+    output_text = processor.batch_decode(
+        trimmed_ids, skip_special_tokens=True, clean_up_tokenization_spaces=False
+    )[0].strip()
+
+    elapsed = round(time.perf_counter() - t0, 4)
+    return output_text, elapsed, vis_tokens
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Run VLM Test Inference on 468 Unseen Vietnamese Textbook Pages")
+    parser.add_argument(
+        "--exp_mode",
+        type=str,
+        required=True,
+        choices=[
+            "baseline_lowres_336",
+            "baseline_zeroshot_dyn",
+            "ablation_lora_generic",
+            "proposed_unconditioned",
+            "proposed_controlled",
+        ],
+    )
+    parser.add_argument("--model_id", type=str, default="Qwen/Qwen2-VL-2B-Instruct")
+    parser.add_argument("--lora_adapter_dir", type=str, default="", help="Path to trained LoRA adapter")
+    parser.add_argument("--data_root", type=str, default="Data/Processed_SGK_VI")
+    parser.add_argument(
+        "--eval_jsonl",
+        type=str,
+        default="Data/Processed_SGK_VI/splits/eval_test_prompts.jsonl",
+    )
+    parser.add_argument("--output_jsonl", type=str, required=True)
+    parser.add_argument("--use_4bit", action="store_true", default=False, help="16-bit fp16/bf16 (~5.6GB VRAM) is 2.5x faster for inference on 16GB T4")
+    parser.add_argument("--no_4bit", action="store_false", dest="use_4bit")
+    parser.add_argument("--max_samples", type=int, default=0, help="0 = evaluate all 468 test pages")
+    return parser.parse_args()
+
+
+def main():
+    args = parse_args()
+    data_root = Path(args.data_root)
+    out_path = Path(args.output_jsonl)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    # Set pixel resolution budget according to experiment configuration
+    if args.exp_mode == "baseline_lowres_336":
+        min_pixels = 16 * 28 * 28
+        max_pixels = 144 * 28 * 28  # 144 * 784 = 112,896 pixels (~336x336)
+    else:
+        min_pixels = 256 * 28 * 28
+        max_pixels = 896 * 28 * 28
+
+    compute_dtype = detect_compute_dtype()
+    processor = AutoProcessor.from_pretrained(
+        args.model_id, min_pixels=min_pixels, max_pixels=max_pixels
+    )
+
+    quant_config: Optional[BitsAndBytesConfig] = None
+    if args.use_4bit:
+        quant_config = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_use_double_quant=True,
+            bnb_4bit_compute_dtype=compute_dtype,
+        )
+
+    base_model = Qwen2VLForConditionalGeneration.from_pretrained(
+        args.model_id,
+        torch_dtype=compute_dtype,
+        quantization_config=quant_config,
+        device_map={"": 0} if torch.cuda.is_available() else "auto",
+    )
+
+    if args.exp_mode in ("ablation_lora_generic", "proposed_unconditioned", "proposed_controlled"):
+        assert args.lora_adapter_dir, f"--lora_adapter_dir is required for {args.exp_mode}"
+        model = PeftModel.from_pretrained(base_model, args.lora_adapter_dir)
+    else:
+        model = base_model
+    model.eval()
+
+    eval_rows = []
+    with open(args.eval_jsonl, "r", encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                eval_rows.append(json.loads(line))
+    if args.max_samples > 0:
+        eval_rows = eval_rows[: args.max_samples]
+
+    # Resume check
+    completed_ids = set()
+    if out_path.exists():
+        with open(out_path, "r", encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    completed_ids.add(json.loads(line)["page_id"])
+        print(f"[Resume] Found {len(completed_ids)} already completed pages in {out_path}")
+
+    use_controlled_prompt = args.exp_mode == "proposed_controlled"
+
+    with open(out_path, "a", encoding="utf-8") as out_f:
+        for row in tqdm(eval_rows, desc=f"Inference [{args.exp_mode}]"):
+            if row["page_id"] in completed_ids:
+                continue
+
+            img_path = data_root / row["image"]
+            pil_img = Image.open(img_path).convert("RGB")
+
+            pred_short, lat_short, vis_tokens = generate_caption(
+                model=model,
+                processor=processor,
+                pil_img=pil_img,
+                system_prompt=row["system_prompt"],
+                user_prompt=row["prompt_short"],
+                max_new_tokens=140,
+            )
+
+            detail_prompt = (
+                row["prompt_detail_controlled"]
+                if use_controlled_prompt
+                else row["prompt_detail_unconditioned"]
+            )
+            pred_detail, lat_detail, _ = generate_caption(
+                model=model,
+                processor=processor,
+                pil_img=pil_img,
+                system_prompt=row["system_prompt"],
+                user_prompt=detail_prompt,
+                max_new_tokens=1050,
+            )
+
+            result = {
+                "page_id": row["page_id"],
+                "exp_mode": args.exp_mode,
+                "book_id": row["book_id"],
+                "collection": row["collection"],
+                "subject": row["subject"],
+                "grade": row["grade"],
+                "source_branch": row["source_branch"],
+                "has_question_mark": row["has_question_mark"],
+                "visual_tokens": vis_tokens,
+                "latency_short_sec": lat_short,
+                "latency_detail_sec": lat_detail,
+                "pred_short": pred_short,
+                "pred_detail": pred_detail,
+                "reference_short": row["reference_short"],
+                "reference_detail": row["reference_detail"],
+            }
+            out_f.write(json.dumps(result, ensure_ascii=False) + "\n")
+            out_f.flush()
+
+    print(f"Completed inference [{args.exp_mode}] -> {out_path}")
+
+
+if __name__ == "__main__":
+    main()
