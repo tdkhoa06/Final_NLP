@@ -204,6 +204,7 @@ def main():
             bnb_4bit_quant_type="nf4",
             bnb_4bit_use_double_quant=True,
             bnb_4bit_compute_dtype=compute_dtype,
+            llm_int8_skip_modules=["visual", "lm_head"],
         )
 
     base_model = load_vlm_model(args.model_id, compute_dtype, quant_config, attn_impl)

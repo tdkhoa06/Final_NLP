@@ -21,11 +21,17 @@ V2 Upgrades (fully backward-compatible with V7 CLI flags):
 import argparse
 import json
 import math
+import os
 import re
+import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+# Prevent Hugging Face Trainer from wrapping 4-bit QLoRA in torch.nn.DataParallel on multi-GPU Kaggle T4x2
+if "CUDA_VISIBLE_DEVICES" not in os.environ and "--no_4bit" not in sys.argv:
+    os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 
 import torch
 import torch.nn.functional as F
@@ -369,9 +375,17 @@ def main():
             bnb_4bit_quant_type="nf4",
             bnb_4bit_use_double_quant=True,
             bnb_4bit_compute_dtype=compute_dtype,
+            # Keep vision tower & lm_head in native fp16/bf16: fixes T4 SM 7.5 cuBLASLt
+            # CUBLAS_STATUS_NOT_SUPPORTED in Qwen3-VL ViT qkv AND preserves lossless OCR features.
+            llm_int8_skip_modules=["visual", "lm_head"],
         )
 
     model = load_vlm_model(args.model_id, compute_dtype, quant_config, attn_impl)
+    # Fail-fast sanity log confirming visual tower stayed native fp16/bf16 (not Linear4bit)
+    for mn, mod in model.named_modules():
+        if "visual" in mn and mn.endswith("qkv"):
+            print(f"[Sanity] {mn} -> {type(mod).__name__} (dtype={getattr(getattr(mod, 'weight', None), 'dtype', None)})")
+            break
     model.config.use_cache = False
     if args.use_4bit:
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
@@ -453,6 +467,9 @@ def main():
         seed=args.seed,
     )
 
+    # Ensure single-GPU QLoRA never activates DataParallel even if CUDA_VISIBLE_DEVICES exposed 2 GPUs
+    if args.use_4bit and hasattr(training_args, "_n_gpu"):
+        training_args._n_gpu = 1
     trainer = PedagogicalWeightedTrainer(
         model=model,
         args=training_args,
