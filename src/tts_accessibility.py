@@ -859,9 +859,12 @@ def _master_wav_to_mp3_48k(ffmpeg_exe: str, wav_path: Path, output_mp3: Path) ->
 
 
 def _prepare_text_for_vieneu(text: str) -> str:
-    """Normalize math/units/dates/acronyms/tables while keeping original English spelling intact."""
+    """Normalize math/units/dates/acronyms/tables with smart context-gated fixes while keeping English spelling."""
+    from src.smart_caption_guard import smart_clean_caption
+
+    pre_cleaned, _ = smart_clean_caption(text, granularity="detail")
     # VieNeu-TTS v3 Turbo handles native bilingual VI-EN code-switching on ONE voice!
-    spoken = normalize_text_for_vietnamese_tts(text, strip_scan_watermark=True)
+    spoken = normalize_text_for_vietnamese_tts(pre_cleaned, strip_scan_watermark=True)
     # Turn table cell separators ("|") into natural spoken pauses and separate quoted rows cleanly
     spoken = re.sub(r"\s*\|\s*", ", ", spoken)
     spoken = re.sub(r"([\"”])\s+([\"“])", r"\1. \2", spoken)

@@ -36,6 +36,7 @@ Toàn bộ quá trình huấn luyện (`2 epochs` / `438 steps`, `18,464,768 / 2
 | **`proposed_controlled`** | 789.9 | 15.48 / 36.73 / **0.718** / **89.58** | **33.16** / **45.72** / **0.259** / **90.00** | **76.43%** | 93.07% | **0.0%** |
 
 - **95% Bootstrap CI (`proposed_controlled`, `B=1000`):** Detail BLEU-4 `[32.13, 34.14]`, ROUGE-L `[44.63, 46.74]`, CIDEr-D `[0.19, 0.34]`.
+- **Bộ kiểm soát sư phạm thông minh & điểm đầu cuối tốt nhất (`src/smart_caption_guard.py` + `src/run_best_pipeline.py`):** Tự động lọc watermark `hoc10.vn` (**102 → 0/468 trang** giữ nguyên số trang), phát hiện & cắt **10 trang bị lặp vô hạn (greedy loop)** (vd: *Đạo đức 1* tr.23: `696w → 399w`, *Toán 3* tr.102: `827w → 147w`), sửa lỗi dấu tiếng Việt theo ngữ cảnh toán học (**`"Số lợn"` → `"Số lớn"`**, **`"gặp"` → `"gấp"`**, **`"quảng"` → `"quãng đường"`** mà **giữ nguyên `"con lợn cân nặng 40 kg"`**), chấm điểm tuân thủ 0–100 (tăng trung bình **`92.87 → 96.68 / 100`** trên 468 trang Test V7), rồi xuất thẳng **48 kHz 1 giọng (`Trúc Ly`)**.
 - **TTS & hậu xử lý (`src/tts_accessibility.py`):** Mặc định **`VieNeu-TTS v3 Turbo` (`48 kHz`, 1 giọng duy nhất song ngữ Việt–Anh: `Trúc Ly` Nữ Bắc / `Thiện Minh` Nam Bắc / `Thục Đoan` Nữ Nam)**, hoặc fallback `edge-tts` khóa cứng `strict_single_voice=True`. Tự động chuẩn hóa toán/phân số/đơn vị/bảng biểu/`ô trống`/từ viết tắt (`STT`, `QĐ`, `BGDĐT`, `URL`), bỏ `hoc10.vn` và mastering FFmpeg `-16 LUFS`.
 
 ### Đánh giá định lượng TTS (`src/benchmark_tts.py`, `faster-whisper small`, `temperature=0.0`, loop-free)
