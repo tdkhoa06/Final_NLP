@@ -415,6 +415,15 @@ def main():
     )
     warmup_steps = max(1, int(0.05 * total_optim_steps))
 
+    eff_eval_steps = args.eval_steps
+    eff_save_steps = args.save_steps
+    can_load_best = eff_save_steps % eff_eval_steps == 0
+    if not can_load_best:
+        print(
+            f"[Note] save_steps={eff_save_steps} is not a multiple of eval_steps={eff_eval_steps}; "
+            "keeping frequent checkpoints and disabling load_best_model_at_end."
+        )
+
     training_args = TrainingArguments(
         output_dir=args.output_dir,
         num_train_epochs=args.epochs,
@@ -429,13 +438,13 @@ def main():
         fp16=not use_bf16,
         logging_steps=10,
         eval_strategy="steps",
-        eval_steps=args.eval_steps,
+        eval_steps=eff_eval_steps,
         save_strategy="steps",
-        save_steps=args.save_steps,
+        save_steps=eff_save_steps,
         save_total_limit=3,
-        load_best_model_at_end=True,
-        metric_for_best_model="eval_loss",
-        greater_is_better=False,
+        load_best_model_at_end=can_load_best,
+        metric_for_best_model="eval_loss" if can_load_best else None,
+        greater_is_better=False if can_load_best else None,
         gradient_checkpointing=True,
         gradient_checkpointing_kwargs={"use_reentrant": False},
         remove_unused_columns=False,
