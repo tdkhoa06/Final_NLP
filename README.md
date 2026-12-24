@@ -36,7 +36,22 @@ Toàn bộ quá trình huấn luyện (`2 epochs` / `438 steps`, `18,464,768 / 2
 | **`proposed_controlled`** | 789.9 | 15.48 / 36.73 / **0.718** / **89.58** | **33.16** / **45.72** / **0.259** / **90.00** | **76.43%** | 93.07% | **0.0%** |
 
 - **95% Bootstrap CI (`proposed_controlled`, `B=1000`):** Detail BLEU-4 `[32.13, 34.14]`, ROUGE-L `[44.63, 46.74]`, CIDEr-D `[0.19, 0.34]`.
-- **TTS & hậu xử lý (`src/tts_accessibility.py`):** Hỗ trợ **2 chế độ** — mặc định ưu tiên **`VieNeu-TTS v3 Turbo` (`48 kHz`, 1 giọng duy nhất song ngữ Việt–Anh mượt mà: `Trúc Ly` Nữ Bắc / `Thiện Minh` Nam Bắc / `Thục Đoan` Nữ Nam)**, hoặc fallback `edge-tts` khóa cứng `strict_single_voice=True`. Tự động chuẩn hóa toán/phân số/đơn vị/bảng biểu/`ô trống`/từ viết tắt (`URL`), bỏ `hoc10.vn` và mastering FFmpeg `-16 LUFS`.
+- **TTS & hậu xử lý (`src/tts_accessibility.py`):** Mặc định **`VieNeu-TTS v3 Turbo` (`48 kHz`, 1 giọng duy nhất song ngữ Việt–Anh: `Trúc Ly` Nữ Bắc / `Thiện Minh` Nam Bắc / `Thục Đoan` Nữ Nam)**, hoặc fallback `edge-tts` khóa cứng `strict_single_voice=True`. Tự động chuẩn hóa toán/phân số/đơn vị/bảng biểu/`ô trống`/từ viết tắt (`STT`, `QĐ`, `BGDĐT`, `URL`), bỏ `hoc10.vn` và mastering FFmpeg `-16 LUFS`.
+
+### Đánh giá định lượng TTS (`src/benchmark_tts.py`, `faster-whisper small`, `temperature=0.0`, loop-free)
+
+| Hệ thống TTS | Hz | 1 giọng? | WER% ↓ | CER% ↓ | IT Recall% ↑ |
+|---|---:|---|---:|---:|---:|
+| `Edge-TTS` (raw, không chuẩn hóa TN, Toán 3) | 24,000 | Có | 81.0% | 66.0% | — |
+| `Edge-TTS` (+ TN, `AvaMulti`, Toán 3) | 24,000 | Có | 33.3% | 15.7% | — |
+| `Edge-TTS` (trộn 2 giọng VN+EN, Tin học 4, *không có toán*) | 24,000 | Không | 17.3% | 12.1% | 66.7% |
+| **`VieNeu-TTS v3 Turbo` (`Trúc Ly`, Nữ Bắc, Toán + Tin học)** ★ | **48,000** | **Có** | **19.6%** | **9.0%** | **88.9%** |
+| **`VieNeu-TTS v3 Turbo` (`Thiện Minh`, Nam Bắc, Toán + Tin học)** | **48,000** | **Có** | 21.0% | 9.8% | **88.9%** |
+| **`VieNeu-TTS v3 Turbo` (`Thục Đoan`, Nữ Nam, Toán + Tin học)** | **48,000** | **Có** | 22.5% | 10.4% | **88.9%** |
+
+- **Kiểm thử độ bền bộ lọc trang trắng (`src/robustness_eval.py`):** **`0/25` báo nhầm (0.0% FP)** trên 5 trang Test thật × 5 điều kiện chụp (`clean`, nghiêng `±6°`, đổ bóng, mờ nét, `JPEG Q55`), phát hiện đúng trang trắng tổng hợp (`TP = True`).
+- **Sẵn sàng chấm người dùng thật (`src/human_eval_stats.py`):** Tính Mean ± SD, Cohen's Kappa và Quadratic Weighted Kappa cho rubric 80 trang (`--self_test` PASS).
+- **Web Demo chuẩn WCAG 2.1 AA (`demo_web/index.html`):** Hỗ trợ skip-link, ARIA tabs, `aria-live`, focus độ tương phản cao và phím tắt (`S`/`D` nghe SHORT/DETAIL, `P` phát/tạm dừng, `[`/`]` đổi trang, `1`–`4` đổi tab).
 
 ---
 

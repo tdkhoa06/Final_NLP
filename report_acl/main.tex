@@ -200,10 +200,10 @@ Abl: Generic LoRA    & \AblDetB  & \AblDetR  & \AblDetC  & \AblDetBS  & \AblDetN
 (H2) \textbf{LLM-Targeted LoRA (B2 $\rightarrow$ Ours):} Adaptation drives refusals to \textbf{0/468 (0.0\%)}, boosts \mshort{} CIDEr-D by $35.9\times$ ($0.020 \rightarrow 0.718$), triples \mdetail{} BLEU-4 ($10.53 \rightarrow 33.16$), doubles ROUGE-L ($20.14 \rightarrow 45.72$), raises BERTScore-F1 from 83.23 to 90.00, and lifts Numeric Recall to 76.4\% (with \mshort{} avg.\ length aligned to 39.4 vs.\ 34.9 reference words).
 (H3) \textbf{Verbosity Conditioning (Abl $\rightarrow$ Ours-Control.):} Conditioned decoding outperforms generic LoRA on \textit{every} \mdetail{} and OCR metric: \textbf{+57.9\% relative CIDEr-D} ($0.164 \rightarrow 0.259$), \textbf{+3.4 pp Numeric Recall} ($73.0\% \rightarrow 76.4\%$), higher BLEU-4 (33.16 vs.\ 32.90), ROUGE-L (45.72 vs.\ 45.53), and BERTScore-F1 (90.00 vs.\ 89.87). Generic LoRA edges \mshort{} BLEU-4 (+0.25) and ROUGE-L (+0.02), while Ours-Uncond.\ peaks on \texttt{?} preservation (96.7\% vs.\ 93.1\%) at higher latency (52.7s vs.\ 45.1s detail) because unconditioned outputs average 525.0 words on concise \vi{Cánh Diều} books.
 
-\textbf{Subject-Slice, Error \& TTS Analysis.} Appendix Table~\ref{tab:subject_slices} shows controlled prompting prevents verbosity overshoot on concise curricula: on \textit{Math~3} (ref.\ 294.0w), unconditioned output drifts to 467.8w (25.63 B-4, 0.092 CIDEr-D), whereas controlled prompting matches 315.2w (\textbf{38.77 B-4, 52.03 R-L, 0.309 CIDEr-D, 80.7\% NumRec, 97.9\% Q-Kp}); \textit{Sci.\ \& Soc.~2} similarly jumps from 26.97 to \textbf{37.37 B-4}. Residual errors follow four patterns: (1) \textbf{Refusals / Semantic Drift} in unadapted VLMs (e.g., B2 misgrades Math~3 p.~83 as \textit{Grade 10} and alters \textit{``heavier by how many times''} to \textit{``heavier than''}); (2) \textbf{Dense Counting Drift ($\pm 1$)}; (3) \textbf{Comic Panel Ordering} on \textit{Ethics~1} (25.15 B-4); and (4) \textbf{Watermark Leakage}: fine-tuned LoRA faithfully transcribes \texttt{hoc10.vn} on 98--102/468 test pages, validating $\phi(Y)$. Empirically, raw unnormalized math (\texttt{1/2 m + 1/4 m}) causes multilingual Edge-TTS (\texttt{AvaMultilingual}) to drift into Lithuanian/English; $\phi(Y)$ restores 100\% Vietnamese math speech, while \texttt{vi-VN-HoaiMyNeural} synthesized end-to-end Kaggle demos in 13.1s (\mshort{}) and 35.0s (\mdetail{}).
+\textbf{Subject-Slice, Error \& TTS Analysis.} Appendix Table~\ref{tab:subject_slices} shows controlled prompting prevents verbosity overshoot on concise curricula: on \textit{Math~3} (ref.\ 294.0w), unconditioned output drifts to 467.8w (25.63 B-4, 0.092 CIDEr-D), whereas controlled prompting matches 315.2w (\textbf{38.77 B-4, 52.03 R-L, 0.309 CIDEr-D, 80.7\% NumRec, 97.9\% Q-Kp}); \textit{Sci.\ \& Soc.~2} similarly jumps from 26.97 to \textbf{37.37 B-4}. Residual errors follow four patterns: (1) \textbf{Refusals / Semantic Drift} in unadapted VLMs (e.g., B2 misgrades Math~3 p.~83 as \textit{Grade 10} and alters \textit{``heavier by how many times''} to \textit{``heavier than''}); (2) \textbf{Dense Counting Drift ($\pm 1$)}; (3) \textbf{Comic Panel Ordering} on \textit{Ethics~1} (25.15 B-4); and (4) \textbf{Watermark Leakage}: fine-tuned LoRA faithfully transcribes \texttt{hoc10.vn} on 98--102/468 test pages, validating $\phi(Y)$. On TTS synthesis, raw unnormalized math causes multilingual Edge-TTS to drift into Lithuanian (81.0\% WER / 66.0\% CER), whereas our single-voice 48\,kHz VieNeu-TTS v3 Turbo (\vi{Trúc Ly}) with $\phi(Y)$ achieves \textbf{19.6\% WER, 9.0\% CER, and 88.9\% IT-term recall} on combined Math+Informatics (Appendix Table~\ref{tab:tts_bench}).
 
 \section{Conclusion and Future Work}
-We presented Multi-Granularity Vietnamese Textbook Image Captioning with dynamic-resolution Qwen2-VL-2B QLoRA and math-aware neural TTS. Adapting just 0.829\% of parameters eliminated low-res refusals (59.4\% $\rightarrow$ 0.0\%), aligned \mshort{}/\mdetail{} verbosity (+57.9\% \mdetail{} CIDEr-D), and achieved 76.4\% numeric OCR recall and up to 96.7\% non-spoiling \texttt{?} preservation. Future work will add bounding-box grounding for dense counting, DPO to further suppress answer spoiling, full human grading of our 80-page rubric, and offline 48 kHz Vietnamese TTS (e.g., VieNeu-TTS) plus 4-bit mobile deployment.
+We presented Multi-Granularity Vietnamese Textbook Image Captioning with dynamic-resolution Qwen2-VL-2B QLoRA and math-aware single-voice 48\,kHz neural TTS. Adapting just 0.829\% of parameters eliminated low-res refusals (59.4\% $\rightarrow$ 0.0\%), aligned \mshort{}/\mdetail{} verbosity (+57.9\% \mdetail{} CIDEr-D), achieved 76.4\% numeric OCR recall and up to 96.7\% non-spoiling \texttt{?} preservation, and reduced TTS CER to 9.0\% on mixed Vietnamese--English math lessons. Our repository ships a ready V2 pipeline (watermark-clean train split, Qwen3-VL/2.5-VL single-pass LoRA with merger adaptation, pedagogical token-weighted loss, and DPO) for future GPU runs alongside human rubric grading.
 
 \section{Summary of Proposed Method}
 Our four-part contribution comprises: (1) SHA-256 + blank-page dataset auditing with leakage-free book splits; (2) dynamic visual token budgeting ($[256, 896]$) slashing refusals and preserving diacritics on 16GB GPUs; (3) LLM-targeted QLoRA (0.829\%) with verbosity conditioning, 20\% generic dropout, and assistant-only loss masking; and (4) an assistive bilingual TTS normalizer eliminating watermark leakage and multilingual math-drift errors.
@@ -301,5 +301,35 @@ Compute / VRAM & Kaggle T4, 302.4 min (8.66GB peak) \\
 \caption{Verified QLoRA training hyperparameters.}
 \label{tab:hyperparams}
 \end{table}
+
+\section{Single-Voice TTS Benchmark \& Robustness}
+Table~\ref{tab:tts_bench} reports loop-free ASR round-trip evaluation (\texttt{faster-whisper small}, \texttt{temperature=0.0}, VAD enabled) comparing raw/normalized Edge-TTS against our single-voice 48\,kHz VieNeu-TTS v3 Turbo engine (CUDA RTX 4050, 3.3--7.0\,s synthesis for 37--77\,s audio). On realistic mobile-capture degradations (5 test pages $\times$ 5 conditions: clean, $\pm 6^\circ$ tilt, shadow gradient, Gaussian defocus, JPEG Q55), our blank-page pixel guard scored \textbf{0/25 false positives (0.0\%)} while correctly catching a synthetic blank page.
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+\textbf{TTS System (Hz, 1-Voice?)} & \textbf{Passage} & \textbf{WER\%} & \textbf{CER\%} & \textbf{IT\%} \\
+\midrule
+Edge-TTS raw (24k, Yes) & Math 3 & 81.0 & 66.0 & -- \\
+Edge-TTS + TN (24k, Yes) & Math 3 & 33.3 & 15.7 & -- \\
+Edge-TTS mixed (24k, No) & IT 4 & 17.3 & 12.1 & 66.7 \\
+\textbf{VieNeu \vi{Trúc Ly} (48k, Yes)} & Math+IT & \textbf{19.6} & \textbf{9.0} & \textbf{88.9} \\
+VieNeu \vi{Thiện Minh} (48k, Yes) & Math+IT & 21.0 & 9.8 & \textbf{88.9} \\
+VieNeu \vi{Thục Đoan} (48k, Yes) & Math+IT & 22.5 & 10.4 & \textbf{88.9} \\
+\bottomrule
+\end{tabular*}
+\caption{ASR round-trip TTS intelligibility benchmark (\texttt{faster-whisper small}, lower WER/CER is better; IT\%: 9 English Informatics terms recalled). Raw Edge-TTS drifts into Lithuanian on Math~3 fractions.}
+\label{tab:tts_bench}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_robustness_conditions.png}
+\caption{Synthetic handheld-camera robustness suite applied to unseen Test pages (blank-page guard: 0/25 false positives across all conditions).}
+\label{fig:robustness}
+\end{figure}
 
 \end{document}

@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Talking Pictures for the Blind — Interactive Demo (VN03)</title>
+  <title>Talking Pictures for the Blind — Accessible Demo (VN03)</title>
   <style>
     :root {
       --bg: #f6f8fb;
       --surface: #ffffff;
-      --border: #dde3ec;
-      --navy: #1f3a60;
-      --steel: #3f6d9e;
+      --border: #d5dce6;
+      --navy: #173052;
+      --steel: #2f5b8a;
       --ice: #e9eff7;
-      --text: #1c2430;
-      --muted: #5a677a;
-      --good: #0f766e;
-      --good-bg: #e6f6f4;
-      --warn: #b45309;
+      --text: #161d27;
+      --muted: #4b586a;
+      --good: #0b635c;
+      --good-bg: #e5f5f3;
+      --warn: #92400e;
       --warn-bg: #fef3e2;
-      --bad: #b91c1c;
+      --bad: #991b1b;
       --bad-bg: #fdecec;
+      --focus: #d97706;
       --radius: 12px;
-      --shadow: 0 2px 10px rgba(31, 58, 96, 0.06);
+      --shadow: 0 2px 10px rgba(23, 48, 82, 0.06);
     }
     * { box-sizing: border-box; }
     body {
@@ -31,34 +32,85 @@
       color: var(--text);
       line-height: 1.55;
     }
-    header {
-      background: linear-gradient(125deg, #162b48 0%, #1f3a60 55%, #345c8a 100%);
+    /* WCAG 2.1 AA high-contrast focus & skip link */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 1000;
+      background: #111827;
       color: #fff;
-      padding: 26px 24px 20px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    header {
+      background: linear-gradient(125deg, #132540 0%, #1b3659 55%, #2d5582 100%);
+      color: #fff;
+      padding: 24px 24px 18px;
       border-bottom: 3px solid #7ea6d6;
     }
     .wrap { max-width: 1280px; margin: 0 auto; }
-    header h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.01em; }
-    header p { margin: 0; color: #dbe7f5; font-size: 0.95rem; }
+    header h1 { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: -0.01em; }
+    header p { margin: 0; color: #e2ecf7; font-size: 0.94rem; }
     .kpi-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
     .kpi {
-      background: rgba(255,255,255,0.11);
-      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.24);
       border-radius: 10px;
-      padding: 10px 14px;
+      padding: 9px 13px;
     }
-    .kpi .v { font-size: 1.35rem; font-weight: 700; color: #fff; }
-    .kpi .l { font-size: 0.78rem; color: #d8e5f5; }
+    .kpi .v { font-size: 1.3rem; font-weight: 700; color: #fff; }
+    .kpi .l { font-size: 0.78rem; color: #e0ebf7; }
+    .shortcut-bar {
+      max-width: 1280px;
+      margin: 12px auto 0;
+      padding: 0 24px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    kbd {
+      background: #fff;
+      border: 1px solid #9aa8bc;
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.76rem;
+      font-family: ui-monospace, Consolas, monospace;
+      color: var(--navy);
+      font-weight: 700;
+    }
     nav.tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 18px auto 16px;
+      margin: 14px auto 16px;
       padding: 0 24px;
       max-width: 1280px;
     }
@@ -74,7 +126,7 @@
       transition: 0.15s;
     }
     nav.tabs button:hover { background: var(--ice); }
-    nav.tabs button.active {
+    nav.tabs button[aria-selected="true"] {
       background: var(--navy);
       color: #fff;
       border-color: var(--navy);
@@ -92,11 +144,11 @@
       margin-bottom: 16px;
     }
     .card h2 { margin: 0 0 10px; font-size: 1.12rem; color: var(--navy); }
-    .pill-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    .pill-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
     .pill {
       padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1px solid #b9c4d4;
       background: #f4f6fa;
       color: var(--text);
       font-size: 0.84rem;
@@ -104,6 +156,18 @@
       cursor: pointer;
     }
     .pill.active { background: var(--steel); color: #fff; border-color: var(--steel); }
+    .inline-player {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      border-radius: 9px;
+      background: #eef4fc;
+      border: 1px solid #bfd2eb;
+    }
+    .inline-player audio { height: 34px; flex: 1; min-width: 220px; }
     .compare-grid { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start; }
     @media (max-width: 920px) { .compare-grid { grid-template-columns: 1fr; } }
     .img-box {
@@ -122,35 +186,24 @@
       border: 1px solid #cbd5e1;
       cursor: zoom-in;
     }
-    .img-meta { font-size: 0.8rem; color: var(--muted); margin-top: 8px; text-align: left; }
+    .img-meta { font-size: 0.82rem; color: var(--muted); margin-top: 8px; text-align: left; }
     .model-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
-    .m-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px;
-      background: #fff;
-    }
+    .m-card { border: 1px solid var(--border); border-radius: 10px; padding: 13px; background: #fff; }
     .m-card.best { border: 2px solid var(--navy); background: #f8fbff; }
     .m-card.bad { border-color: #eab5b5; background: #fffafa; }
     .m-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
     .m-title { font-weight: 700; font-size: 0.92rem; color: var(--navy); }
     .badge {
-      font-size: 0.72rem;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-weight: 600;
-      background: var(--ice);
-      color: var(--navy);
-      white-space: nowrap;
+      font-size: 0.72rem; padding: 2px 7px; border-radius: 6px;
+      font-weight: 600; background: var(--ice); color: var(--navy); white-space: nowrap;
     }
     .badge.good { background: var(--good-bg); color: var(--good); }
     .badge.bad { background: var(--bad-bg); color: var(--bad); }
-    .badge.warn { background: var(--warn-bg); color: var(--warn); }
-    .m-stats { font-size: 0.76rem; color: var(--muted); margin-bottom: 8px; }
+    .m-stats { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
     .m-text { font-size: 0.88rem; white-space: pre-wrap; max-height: 290px; overflow-y: auto; padding-right: 4px; }
-    mark.wm { background: #fde68a; padding: 0 3px; border-radius: 3px; }
-    mark.qm { background: #bae6fd; padding: 0 3px; border-radius: 3px; font-weight: 700; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    mark.wm { background: #fde68a; padding: 0 3px; border-radius: 3px; color: #1f2937; }
+    mark.qm { background: #bae6fd; padding: 0 3px; border-radius: 3px; font-weight: 700; color: #0c4a6e; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; }
     th:first-child, td:first-child, th.left, td.left { text-align: left; }
     th { background: #f1f5fa; color: var(--navy); font-weight: 700; }
@@ -159,26 +212,27 @@
     .bar-track { height: 18px; background: #edf1f7; border-radius: 6px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 6px; background: var(--steel); }
     .bar-fill.best { background: var(--navy); }
-    .bar-fill.bad { background: #c24141; }
+    .bar-fill.bad { background: #b91c1c; }
     .audio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
     .audio-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: #fafcff; }
+    .audio-card.featured { border: 2px solid var(--steel); background: #f4f8ff; }
     .audio-card audio { width: 100%; margin: 10px 0 6px; }
     textarea {
       width: 100%; min-height: 110px; padding: 12px;
-      border-radius: 9px; border: 1px solid #b8c4d6;
+      border-radius: 9px; border: 1px solid #9aa8bc;
       font-family: inherit; font-size: 0.94rem;
     }
     .out-box {
-      background: #f3f7fc; border: 1px solid #c6d6ea; border-radius: 9px;
+      background: #f3f7fc; border: 1px solid #b8cce4; border-radius: 9px;
       padding: 14px; font-size: 0.96rem; min-height: 76px;
     }
     .btn {
       background: var(--navy); color: #fff; border: none; border-radius: 8px;
       padding: 8px 14px; font-weight: 600; cursor: pointer; font-size: 0.86rem;
     }
-    .btn.secondary { background: var(--ice); color: var(--navy); border: 1px solid var(--border); }
+    .btn.secondary { background: var(--ice); color: var(--navy); border: 1px solid #b5c3d6; }
     .modal {
-      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.82);
+      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.84);
       z-index: 999; align-items: center; justify-content: center; padding: 20px;
     }
     .modal.open { display: flex; }
@@ -187,44 +241,65 @@
   </style>
 </head>
 <body>
+  <a href="#mainContent" class="skip-link">Bỏ qua điều hướng, tới nội dung chính</a>
+  <div id="srLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
   <header>
     <div class="wrap">
-      <h1>Talking Pictures for the Blind — Interactive Demo</h1>
-      <p>Multi-Granularity Vietnamese Textbook Image Captioning (Qwen2-VL-2B-Instruct + QLoRA 0.829% + Math-Aware Neural TTS) · Group VN03</p>
+      <h1>Talking Pictures for the Blind — Interactive Accessible Demo</h1>
+      <p>Multi-Granularity Vietnamese Textbook Captioning (Qwen2-VL-2B QLoRA 0.829% + VieNeu-TTS v3 Turbo 48 kHz Single-Voice) · Group VN03</p>
       <div class="kpi-row">
         <div class="kpi"><div class="v">2,583</div><div class="l">Trang SGK sạch (0% rò rỉ sách)</div></div>
         <div class="kpi"><div class="v">59.4% → 0.0%</div><div class="l">Tỷ lệ từ chối mô tả (Refusal)</div></div>
         <div class="kpi"><div class="v">0.718</div><div class="l">Short CIDEr-D (vs 0.020 ZS)</div></div>
         <div class="kpi"><div class="v">33.16 / 45.72</div><div class="l">Detail BLEU-4 / ROUGE-L</div></div>
         <div class="kpi"><div class="v">90.00</div><div class="l">BERTScore-F1 (XLM-R-base)</div></div>
-        <div class="kpi"><div class="v">76.4% / 96.7%</div><div class="l">Numeric Recall / Q-Keep max</div></div>
+        <div class="kpi"><div class="v">48 kHz · 1 giọng</div><div class="l">VieNeu-TTS v3 Turbo (VI + EN)</div></div>
       </div>
     </div>
   </header>
 
-  <nav class="tabs" aria-label="Điều hướng demo">
-    <button class="active" data-tab="compare">1. So sánh trang Test thật</button>
-    <button data-tab="metrics">2. Biểu đồ &amp; Lát cắt 4 môn</button>
-    <button data-tab="audio">3. Nghe thử TTS (.mp3)</button>
-    <button data-tab="playground">4. Thử Bộ chuẩn hóa TTS</button>
+  <div class="shortcut-bar" aria-label="Phím tắt hỗ trợ học sinh khiếm thị">
+    <span><b>Phím tắt WCAG:</b></span>
+    <span><kbd>S</kbd> Nghe SHORT</span>
+    <span><kbd>D</kbd> Nghe DETAIL</span>
+    <span><kbd>P</kbd> Phát/Tạm dừng</span>
+    <span><kbd>[</kbd> / <kbd>]</kbd> Trang trước/sau</span>
+    <span><kbd>1</kbd>–<kbd>4</kbd> Chuyển tab</span>
+    <span><kbd>Esc</kbd> Đóng ảnh phóng to</span>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Điều hướng chính">
+    <button role="tab" id="tabbtn-compare" aria-selected="true" aria-controls="tab-compare" data-tab="compare">1. So sánh trang Test thật</button>
+    <button role="tab" id="tabbtn-metrics" aria-selected="false" aria-controls="tab-metrics" data-tab="metrics">2. Biểu đồ &amp; Lát cắt 4 môn</button>
+    <button role="tab" id="tabbtn-audio" aria-selected="false" aria-controls="tab-audio" data-tab="audio">3. Giọng 48 kHz &amp; Điểm Whisper</button>
+    <button role="tab" id="tabbtn-playground" aria-selected="false" aria-controls="tab-playground" data-tab="playground">4. Thử Bộ chuẩn hóa TTS</button>
   </nav>
 
-  <main>
-    <!-- TAB 1: Side-by-side comparison -->
-    <section id="tab-compare" class="panel active">
+  <main id="mainContent">
+    <!-- TAB 1 -->
+    <section id="tab-compare" class="panel active" role="tabpanel" aria-labelledby="tabbtn-compare">
       <div class="card">
-        <div class="pill-bar" id="pagePills"></div>
+        <div class="pill-bar" id="pagePills" aria-label="Chọn trang sách kiểm thử"></div>
         <div class="pill-bar">
           <span style="font-size:0.84rem;color:var(--muted);font-weight:600;">Cấp độ mô tả:</span>
-          <button class="pill active" data-gran="detail">DETAIL (Đọc học chi tiết)</button>
-          <button class="pill" data-gran="short">SHORT (Tổng quan 1–3 câu)</button>
+          <button class="pill active" data-gran="detail" aria-pressed="true">DETAIL (Đọc học chi tiết)</button>
+          <button class="pill" data-gran="short" aria-pressed="false">SHORT (Tổng quan 1–3 câu)</button>
           <span style="margin-left:auto;font-size:0.78rem;color:var(--muted);">
-            <mark class="wm">hoc10.vn</mark> watermark (bộ lọc TTS tự xóa) · <mark class="qm">?</mark> bài tập bảo toàn
+            <mark class="wm">hoc10.vn</mark> watermark (TTS tự xóa) · <mark class="qm">?</mark> bảo toàn bài tập
           </span>
         </div>
+
+        <div class="inline-player" aria-label="Nghe nhanh kết quả mô hình đề xuất">
+          <button class="btn" onclick="listenCurrent('short')" aria-label="Nghe bản tóm tắt SHORT của trang hiện tại">▶ Nghe SHORT (S)</button>
+          <button class="btn secondary" onclick="listenCurrent('detail')" aria-label="Nghe bản chi tiết DETAIL của trang hiện tại">▶ Nghe DETAIL (D)</button>
+          <audio id="quickPlayer" controls preload="none" aria-label="Trình phát âm thanh 48 kHz của trang đang chọn"></audio>
+          <span id="quickStatus" style="font-size:0.8rem;color:var(--muted);"></span>
+        </div>
+
         <div class="compare-grid">
           <div class="img-box">
-            <img id="pageImg" src="" alt="Trang sách giáo khoa kiểm thử" onclick="openZoom(this.src)" />
+            <img id="pageImg" src="" alt="Trang sách giáo khoa kiểm thử" tabindex="0" onclick="openZoom(this.src)" onkeydown="if(event.key==='Enter'||event.key===' ')openZoom(this.src)" />
             <div class="img-meta" id="pageMeta"></div>
           </div>
           <div class="model-cards" id="modelCards"></div>
@@ -232,76 +307,66 @@
       </div>
     </section>
 
-    <!-- TAB 2: Metrics & Subject slices -->
-    <section id="tab-metrics" class="panel">
+    <!-- TAB 2 -->
+    <section id="tab-metrics" class="panel" role="tabpanel" aria-labelledby="tabbtn-metrics">
       <div class="card">
-        <h2>Bảng kết quả tổng hợp trên 468 trang Test độc lập</h2>
-        <div style="overflow-x:auto;">
-          <table id="mainMetricsTable"></table>
-        </div>
+        <h2>Bảng kết quả tổng hợp trên 468 trang Test độc lập (Kaggle V7)</h2>
+        <div style="overflow-x:auto;"><table id="mainMetricsTable"></table></div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;">
-        <div class="card">
-          <h2>Detail Refusal Rate — Tỷ lệ từ chối mô tả (thấp hơn tốt hơn)</h2>
-          <div id="refusalBars"></div>
-        </div>
-        <div class="card">
-          <h2>Detail Numeric OCR Recall (%) — Độ chính xác chữ số</h2>
-          <div id="numBars"></div>
-        </div>
-        <div class="card">
-          <h2>Detail CIDEr-D — Tác động điều khiển độ dài (H3)</h2>
-          <div id="ciderBars"></div>
-        </div>
-        <div class="card">
-          <h2>Non-Spoiling Question Preservation (%)</h2>
-          <div id="qBars"></div>
-        </div>
+        <div class="card"><h2>Detail Refusal Rate — Tỷ lệ từ chối (thấp hơn tốt hơn)</h2><div id="refusalBars"></div></div>
+        <div class="card"><h2>Detail Numeric OCR Recall (%) — Độ chính xác chữ số</h2><div id="numBars"></div></div>
+        <div class="card"><h2>Detail CIDEr-D — Hiệu quả điều khiển độ dài (H3)</h2><div id="ciderBars"></div></div>
+        <div class="card"><h2>Non-Spoiling Question Preservation (%)</h2><div id="qBars"></div></div>
       </div>
       <div class="card">
         <h2>Phân tích lát cắt 4 môn học (Proposed Controlled vs Unconditioned)</h2>
-        <div style="overflow-x:auto;">
-          <table id="subjectTable"></table>
-        </div>
+        <div style="overflow-x:auto;"><table id="subjectTable"></table></div>
       </div>
     </section>
 
-    <!-- TAB 3: Audio demos -->
-    <section id="tab-audio" class="panel">
+    <!-- TAB 3 -->
+    <section id="tab-audio" class="panel" role="tabpanel" aria-labelledby="tabbtn-audio">
+      <div class="card" id="ttsBenchCard" style="display:none;">
+        <h2>Đánh giá định lượng TTS bằng ASR Round-Trip (faster-whisper)</h2>
+        <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
+          Đo tự động trên cùng đoạn Toán + Tin học 4: <b>WER / CER</b> (thấp hơn tốt hơn), <b>IT-Term Recall</b> (9 thuật ngữ tiếng Anh), <b>watermark <code>hoc10.vn</code></b> và tính nhất quán <b>1 giọng duy nhất</b>.
+        </p>
+        <div style="overflow-x:auto;"><table id="ttsBenchTable"></table></div>
+      </div>
       <div class="card">
-        <h2>Đối chiếu âm thanh thực tế (.mp3)</h2>
+        <h2>Nghe so sánh trực tiếp: VieNeu-TTS v3 Turbo 48 kHz (1 giọng duy nhất) vs Edge-TTS cũ</h2>
         <p style="font-size:0.88rem;color:var(--muted);margin-top:0;">
-          Mẹo nghe đối chiếu: bật <b>math3_flat.mp3</b> trước — khi gặp phép tính thô <code>1/2 m + 1/4 m</code>, giọng đa ngôn ngữ tự nhảy sang <b>tiếng Lithuania</b> và <b>tiếng Anh</b>!
-          Sau đó bật <b>math3_expressive.mp3</b> để nghe bộ chuẩn hóa <code>φ(Y)</code> đọc 100% tiếng Việt mượt và giữ nguyên dấu chấm hỏi không lộ đáp án.
+          Khuyên nghe theo thứ tự: (1) <b>math3_flat.mp3</b> (bản thô lỗi nhảy tiếng Lithuania/Anh) → (2) <b>Trúc Ly / Thiện Minh / Thục Đoan</b> (48 kHz, <b>1 giọng duy nhất</b> xuyên suốt cả Toán, bảng lẫn tiếng Anh Tin học) → (3) <b>End-to-End thật Toán 3 tr.83</b>.
         </p>
         <div class="audio-grid" id="audioGrid"></div>
       </div>
     </section>
 
-    <!-- TAB 4: Live TTS Normalizer Playground -->
-    <section id="tab-playground" class="panel">
+    <!-- TAB 4 -->
+    <section id="tab-playground" class="panel" role="tabpanel" aria-labelledby="tabbtn-playground">
       <div class="card">
         <h2>Thử nghiệm trực tiếp Bộ chuẩn hóa Văn bản Sách giáo khoa → Giọng đọc</h2>
         <div class="pill-bar" id="presetBar"></div>
         <label for="rawInput" style="font-size:0.84rem;font-weight:600;color:var(--navy);">Văn bản đầu vào (từ VLM / SGK):</label>
-        <textarea id="rawInput">Bài 1. Tính nhẩm: 1/2 m + 1/4 m = 3/4 m; 1 000 g + 2 500 g = [?] g; 12 : 3 = ? Ngày 02/09/1945 tại TP.HCM. Bé trai khoảng 7-10 tuổi, 13 – 4 = 9. Đọc sách tại hoc10.vn.</textarea>
+        <textarea id="rawInput">Bài 1. Tính nhẩm: 1/2 m + 1/4 m = 3/4 m; 1 000 g + 2 500 g = [?] g; 12 : 3 = ? Cột STT: 1 | "Số lớn" | "12" | "45" | ?. Mở Scratch, Google Chrome, nhập URL. Đọc sách tại hoc10.vn.</textarea>
         <div style="display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap;">
           <button class="btn" onclick="runNormalizer()">Chuẩn hóa ngay</button>
           <button class="btn secondary" onclick="speakBrowser()">Đọc thử bằng trình duyệt (vi-VN)</button>
         </div>
-        <div style="font-size:0.84rem;font-weight:600;color:var(--navy);margin-bottom:6px;">Văn bản sau chuẩn hóa φ(Y):</div>
-        <div class="out-box" id="normOutput"></div>
+        <div style="font-size:0.84rem;font-weight:600;color:var(--navy);margin-bottom:6px;">Văn bản sau chuẩn hóa φ(Y) (tương thích VieNeu-TTS v3 Turbo):</div>
+        <div class="out-box" id="normOutput" aria-live="polite"></div>
         <div style="font-size:0.78rem;color:var(--muted);margin-top:8px;" id="normMeta"></div>
       </div>
     </section>
   </main>
 
-  <div class="modal" id="zoomModal" onclick="this.classList.remove('open')">
-    <img id="zoomImg" src="" alt="Zoom preview" />
+  <div class="modal" id="zoomModal" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" onclick="this.classList.remove('open')">
+    <img id="zoomImg" src="" alt="Ảnh trang sách giáo khoa phóng to" />
   </div>
 
   <footer>
-    Offline-first Interactive Demo · Không cần Internet hay GPU · Dữ liệu trích xuất trực tiếp từ Kaggle Version 7 (<code>scriptVersionId=387244503</code>) · Group VN03
+    Offline-first WCAG 2.1 AA Interactive Demo · Không cần Internet hay GPU · Kết quả V7 (<code>scriptVersionId=387244503</code>) + VieNeu-TTS v3 Turbo 48 kHz · Group VN03
   </footer>
 
   <script src="data.js"></script>
@@ -314,17 +379,38 @@
       { key: "proposed_unconditioned", label: "Ours (Unconditioned)", cls: "", note: "Không metadata" },
       { key: "proposed_controlled", label: "Ours (Controlled) ★", cls: "best", note: "Đề xuất chính" },
     ];
-
+    const TAB_ORDER = ["compare", "metrics", "audio", "playground"];
     let curPageIdx = 0;
     let curGran = "detail";
 
-    // Tabs
-    document.querySelectorAll("nav.tabs button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    function announce(msg) {
+      const el = document.getElementById("srLive");
+      el.textContent = "";
+      setTimeout(() => { el.textContent = msg; }, 20);
+    }
+
+    function switchTab(tabKey) {
+      document.querySelectorAll("nav.tabs button").forEach(b => {
+        const active = b.dataset.tab === tabKey;
+        b.setAttribute("aria-selected", active ? "true" : "false");
+        b.tabIndex = active ? 0 : -1;
+      });
+      document.querySelectorAll(".panel").forEach(p => {
+        p.classList.toggle("active", p.id === "tab-" + tabKey);
+      });
+      announce("Đã chuyển sang tab " + tabKey);
+    }
+
+    document.querySelectorAll("nav.tabs button").forEach((btn, i) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      btn.addEventListener("keydown", e => {
+        if (e.key === "ArrowRight") {
+          const nxt = TAB_ORDER[(i + 1) % TAB_ORDER.length];
+          switchTab(nxt); document.getElementById("tabbtn-" + nxt).focus();
+        } else if (e.key === "ArrowLeft") {
+          const prv = TAB_ORDER[(i - 1 + TAB_ORDER.length) % TAB_ORDER.length];
+          switchTab(prv); document.getElementById("tabbtn-" + prv).focus();
+        }
       });
     });
 
@@ -332,58 +418,99 @@
       return (s || "").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
     }
     function highlightText(s) {
-      let h = esc(s);
-      h = h.replace(/hoc10\.vn/gi, '<mark class="wm">$&</mark>');
-      h = h.replace(/\[\?\]|\?/g, '<mark class="qm">$&</mark>');
-      return h;
+      return esc(s)
+        .replace(/hoc10\.vn/gi, '<mark class="wm">$&</mark>')
+        .replace(/\[\?\]|\?/g, '<mark class="qm">$&</mark>');
     }
     function openZoom(src) {
       document.getElementById("zoomImg").src = src;
       document.getElementById("zoomModal").classList.add("open");
     }
 
-    // Tab 1 render
+    // Tab 1 page pills
     const pagePills = document.getElementById("pagePills");
+    function setPage(idx) {
+      curPageIdx = (idx + D.pages.length) % D.pages.length;
+      pagePills.querySelectorAll(".pill").forEach((x, i) => {
+        x.classList.toggle("active", i === curPageIdx);
+        x.setAttribute("aria-pressed", i === curPageIdx ? "true" : "false");
+      });
+      renderCompare();
+      const p = D.pages[curPageIdx];
+      announce(`Trang ${p.subject} lớp ${p.grade}, mã ${p.page_id}`);
+    }
     D.pages.forEach((p, idx) => {
       const b = document.createElement("button");
       b.className = "pill" + (idx === 0 ? " active" : "");
+      b.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
       b.textContent = `${p.subject} ${p.grade} (${p.page_id.split("_page_")[1]})`;
-      b.onclick = () => {
-        curPageIdx = idx;
-        pagePills.querySelectorAll(".pill").forEach(x => x.classList.remove("active"));
-        b.classList.add("active");
-        renderCompare();
-      };
+      b.onclick = () => setPage(idx);
       pagePills.appendChild(b);
     });
 
     document.querySelectorAll("[data-gran]").forEach(btn => {
       btn.onclick = () => {
         curGran = btn.dataset.gran;
-        document.querySelectorAll("[data-gran]").forEach(x => x.classList.remove("active"));
-        btn.classList.add("active");
+        document.querySelectorAll("[data-gran]").forEach(x => {
+          const on = x.dataset.gran === curGran;
+          x.classList.toggle("active", on);
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
         renderCompare();
+        announce("Chế độ mô tả: " + curGran.toUpperCase());
       };
     });
 
+    function listenCurrent(gran) {
+      const p = D.pages[curPageIdx];
+      const player = document.getElementById("quickPlayer");
+      const status = document.getElementById("quickStatus");
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (p.page_id === "SGK_CanhDieu_Toan_3_Tap1_page_084") {
+        const src = gran === "short"
+          ? "assets/audio/page084_real_short_truc_ly.mp3"
+          : "assets/audio/page084_real_detail_truc_ly.mp3";
+        player.src = src;
+        player.play().catch(() => {});
+        status.textContent = `Đang phát VieNeu-TTS v3 Turbo 48 kHz (${gran.toUpperCase()}, giọng Trúc Ly)`;
+        announce(status.textContent);
+      } else {
+        const raw = p.models.proposed_controlled[gran === "short" ? "pred_short" : "pred_detail"];
+        const clean = normalizeVi(raw);
+        if (!("speechSynthesis" in window)) {
+          status.textContent = "Trình duyệt không hỗ trợ Web Speech API.";
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = "vi-VN"; u.rate = 0.96;
+        window.speechSynthesis.speak(u);
+        status.textContent = `Đang đọc trực tiếp qua Web Speech (${gran.toUpperCase()}, trang ${p.subject} ${p.grade})`;
+        announce(status.textContent);
+      }
+    }
+
     function renderCompare() {
       const p = D.pages[curPageIdx];
-      document.getElementById("pageImg").src = p.image;
+      const img = document.getElementById("pageImg");
+      img.src = p.image;
+      img.alt = `Trang sách giáo khoa ${p.subject} lớp ${p.grade}, bộ ${p.collection}, mã ${p.page_id}`;
       document.getElementById("pageMeta").innerHTML =
         `<b>${esc(p.page_id)}</b><br/>Bộ sách: ${esc(p.collection)}<br/>Môn: ${esc(p.subject)} · Lớp ${p.grade} · Có dấu ?: <b>${p.has_question_mark ? "Có" : "Không"}</b>`;
 
+      const quickStatus = document.getElementById("quickStatus");
+      quickStatus.textContent = p.page_id === "SGK_CanhDieu_Toan_3_Tap1_page_084"
+        ? "Sẵn sàng file studio 48 kHz (Trúc Ly) cho cả SHORT & DETAIL"
+        : "Dùng Web Speech vi-VN để nghe nhanh (hoặc sang Tab 3 nghe file studio 48 kHz)";
+
       const cards = document.getElementById("modelCards");
       cards.innerHTML = "";
-
-      // Reference card
       const refText = curGran === "short" ? p.reference_short : p.reference_detail;
-      const refWords = refText.trim().split(/\s+/).length;
       const refDiv = document.createElement("div");
       refDiv.className = "m-card";
       refDiv.style.background = "#f8faf8";
       refDiv.innerHTML = `
         <div class="m-head"><span class="m-title">Ground Truth Reference</span><span class="badge good">Chuẩn gốc</span></div>
-        <div class="m-stats">${refWords} từ · Nhấn vào ảnh bên trái để phóng to</div>
+        <div class="m-stats">${refText.trim().split(/\s+/).length} từ · Nhấn Enter hoặc click ảnh để phóng to</div>
         <div class="m-text">${highlightText(refText)}</div>
       `;
       cards.appendChild(refDiv);
@@ -392,7 +519,6 @@
         const m = p.models[mm.key];
         const txt = curGran === "short" ? m.pred_short : m.pred_detail;
         const lat = curGran === "short" ? m.latency_short_sec : m.latency_detail_sec;
-        const words = txt.trim().split(/\s+/).length;
         const isRefusal = /sorry,?\s*(?:but\s*)?i\s*can't|i cannot assist/i.test(txt);
         const div = document.createElement("div");
         div.className = "m-card " + (isRefusal ? "bad" : mm.cls);
@@ -400,14 +526,13 @@
         const badgeTxt = isRefusal ? "TỪ CHỐI (Refusal)" : mm.note;
         div.innerHTML = `
           <div class="m-head"><span class="m-title">${mm.label}</span><span class="badge ${badgeCls}">${badgeTxt}</span></div>
-          <div class="m-stats">${m.visual_tokens} vis tokens · ${lat.toFixed(2)}s · ${words} từ</div>
+          <div class="m-stats">${m.visual_tokens} vis tokens · ${lat.toFixed(2)}s · ${txt.trim().split(/\s+/).length} từ</div>
           <div class="m-text">${highlightText(txt)}</div>
         `;
         cards.appendChild(div);
       });
     }
 
-    // Tab 2 render
     function renderMetrics() {
       const order = [
         ["baseline_lowres_336", "B1: Low-Res 336"],
@@ -423,28 +548,23 @@
         <th>NumRec%</th><th>Q-Keep%</th><th>Refusal%</th><th>Lat(s)</th>
       </tr></thead><tbody>`;
       order.forEach(([k, lbl]) => {
-        const r = D.metrics[k];
-        const s = r.overall_short, d = r.overall_detail, op = r.operational;
+        const r = D.metrics[k], s = r.overall_short, d = r.overall_detail, op = r.operational;
         const refPct = (100 * D.audit_stats[k].refuse_detail / 468).toFixed(1);
-        const totLat = (op.avg_latency_short_sec + op.avg_latency_detail_sec).toFixed(1);
         html += `<tr class="${k === 'proposed_controlled' ? 'highlight' : ''}">
           <td class="left">${lbl}</td><td>${op.avg_visual_tokens}</td>
           <td>${s.bleu4.toFixed(2)}</td><td>${s.rougeL.toFixed(2)}</td><td>${s.ciderD.toFixed(3)}</td><td>${s.bertscore_f1.toFixed(2)}</td>
           <td>${d.bleu4.toFixed(2)}</td><td>${d.rougeL.toFixed(2)}</td><td>${d.ciderD.toFixed(3)}</td><td>${d.bertscore_f1.toFixed(2)}</td>
           <td>${d.numeric_recall_pct.toFixed(1)}%</td><td>${d.question_preservation_pct.toFixed(1)}%</td>
-          <td>${refPct}%</td><td>${totLat}</td>
+          <td>${refPct}%</td><td>${(op.avg_latency_short_sec + op.avg_latency_detail_sec).toFixed(1)}</td>
         </tr>`;
       });
-      html += "</tbody>";
-      document.getElementById("mainMetricsTable").innerHTML = html;
+      document.getElementById("mainMetricsTable").innerHTML = html + "</tbody>";
 
       function fillBars(elId, fn, maxVal, fmtFn, badKey = "") {
-        const el = document.getElementById(elId);
-        el.innerHTML = order.map(([k, lbl]) => {
-          const val = fn(k);
-          const pct = Math.min(100, (val / maxVal) * 100);
+        document.getElementById(elId).innerHTML = order.map(([k, lbl]) => {
+          const val = fn(k), pct = Math.min(100, (val / maxVal) * 100);
           const cls = k === badKey && val > 20 ? "bad" : (k === "proposed_controlled" ? "best" : "");
-          return `<div class="bar-row"><span>${lbl}</span><div class="bar-track"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div><b>${fmtFn(val)}</b></div>`;
+          return `<div class="bar-row"><span>${lbl}</span><div class="bar-track" role="progressbar" aria-valuenow="${val.toFixed(1)}" aria-valuemax="${maxVal}"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div><b>${fmtFn(val)}</b></div>`;
         }).join("");
       }
       fillBars("refusalBars", k => 100 * D.audit_stats[k].refuse_detail / 468, 70, v => v.toFixed(1) + "%", "baseline_lowres_336");
@@ -466,47 +586,59 @@
           </tr>`;
         });
       });
-      sHtml += "</tbody>";
-      document.getElementById("subjectTable").innerHTML = sHtml;
+      document.getElementById("subjectTable").innerHTML = sHtml + "</tbody>";
     }
 
-    // Tab 3 Audio
     function renderAudio() {
       const notes = [
-        "Đầu vào thô không qua chuẩn hóa: AI đa ngôn ngữ tự đổi sang tiếng Lithuania/Anh khi gặp phép tính & phân số.",
-        "Đã qua chuẩn hóa φ(Y) + ngữ điệu ngữ nghĩa + khoảng nghỉ tự nhiên: 100% tiếng Việt chuẩn, sạch watermark hoc10.vn.",
-        "Mạch lạc (~30s), tách lời thoại cô giáo riêng biệt bằng 2 giọng, đọc thuật ngữ Tin học 4.",
-        "Bản song ngữ Việt (NamMinh) + Anh (Ava) đã qua ffmpeg cắt khoảng lặng thừa & chuẩn hóa âm lượng -16 LUFS.",
+        "Giọng đề xuất mặc định: sáng, rõ, nhịp cô giáo lôi cuốn, đọc đúng cả Toán lẫn từ tiếng Anh Tin học trên 1 giọng duy nhất.",
+        "Lựa chọn nam tốt nhất: giọng trầm ấm kể chuyện, giữ nguyên âm sắc xuyên suốt Việt + Anh.",
+        "Lựa chọn nữ miền Nam: nhẹ nhàng, ấm áp, phù hợp học sinh tiểu học miền Nam.",
+        "Đầu ra Qwen2-VL-2B LoRA thật (trang Test Toán 3 tr.83 SHORT) → Trúc Ly 48 kHz.",
+        "Đầu ra Qwen2-VL-2B LoRA thật (trang Test Toán 3 tr.83 DETAIL) → Trúc Ly 48 kHz, đọc rõ từng ô trống trong bảng.",
+        "Trước cải tiến: Edge-TTS không chuẩn hóa → nhảy sang tiếng Lithuania/Anh khi gặp phân số.",
+        "Bản cũ Edge-TTS sau chuẩn hóa TN (dùng để so sánh trực tiếp với VieNeu-TTS v3 Turbo 48 kHz).",
       ];
       document.getElementById("audioGrid").innerHTML = D.audios.map((a, i) => `
-        <div class="audio-card">
-          <div style="font-weight:700;color:var(--navy);font-size:0.95rem;">${esc(a.label)}</div>
-          <audio controls preload="metadata" src="${a.file}"></audio>
+        <div class="audio-card ${i < 3 ? 'featured' : ''}">
+          <div style="font-weight:700;color:var(--navy);font-size:0.94rem;">${esc(a.label)}</div>
+          <audio controls preload="metadata" src="${a.file}" aria-label="${esc(a.label)}"></audio>
           <div style="font-size:0.82rem;color:var(--muted);">${notes[i] || ""} (${(a.bytes / 1024).toFixed(1)} KB)</div>
         </div>
       `).join("");
+
+      if (D.tts_benchmark && Array.isArray(D.tts_benchmark.results) && D.tts_benchmark.results.length) {
+        document.getElementById("ttsBenchCard").style.display = "block";
+        let tHtml = `<thead><tr><th class="left">Hệ thống TTS</th><th>Hz</th><th>Dài (s)</th><th>1 giọng?</th><th>WER%</th><th>CER%</th><th>IT Recall%</th><th>Rò hoc10?</th></tr></thead><tbody>`;
+        D.tts_benchmark.results.forEach(r => {
+          const isBest = r.id.startsWith("vieneu_");
+          tHtml += `<tr class="${isBest ? 'highlight' : ''}">
+            <td class="left">${esc(r.system)}</td>
+            <td>${r.sample_rate_hz}</td>
+            <td>${r.duration_sec.toFixed(1)}</td>
+            <td>${r.strict_single_voice ? 'Có' : 'Trộn 2 giọng'}</td>
+            <td>${r.wer_pct.toFixed(1)}%</td>
+            <td>${r.cer_pct.toFixed(1)}%</td>
+            <td>${r.it_term_recall_pct == null ? '—' : r.it_term_recall_pct.toFixed(1) + '%'}</td>
+            <td>${r.watermark_hoc10_heard ? 'CÓ' : 'Không'}</td>
+          </tr>`;
+        });
+        document.getElementById("ttsBenchTable").innerHTML = tHtml + "</tbody>";
+      }
     }
 
-    // Tab 4 Live Normalizer (JS port of src/tts_accessibility.py)
+    // Tab 4 Live Normalizer (synced with src/tts_accessibility.py V2)
     const DIG = ["không","một","hai","ba","bốn","năm","sáu","bảy","tám","chín"];
     function intToVi(n) {
       if (n < 0 || n >= 1000) return String(n);
       if (n < 10) return DIG[n];
       if (n < 20) return n === 10 ? "mười" : (n === 15 ? "mười lăm" : "mười " + DIG[n % 10]);
       if (n < 100) {
-        const t = Math.floor(n / 10), u = n % 10;
-        const h = DIG[t] + " mươi";
-        if (u === 0) return h;
-        if (u === 1) return h + " mốt";
-        if (u === 4) return h + " tư";
-        if (u === 5) return h + " lăm";
-        return h + " " + DIG[u];
+        const t = Math.floor(n / 10), u = n % 10, h = DIG[t] + " mươi";
+        return u === 0 ? h : (u === 1 ? h + " mốt" : (u === 4 ? h + " tư" : (u === 5 ? h + " lăm" : h + " " + DIG[u])));
       }
-      const hu = Math.floor(n / 100), r = n % 100;
-      const h = DIG[hu] + " trăm";
-      if (r === 0) return h;
-      if (r < 10) return h + " lẻ " + DIG[r];
-      return h + " " + intToVi(r);
+      const hu = Math.floor(n / 100), r = n % 100, h = DIG[hu] + " trăm";
+      return r === 0 ? h : (r < 10 ? h + " lẻ " + DIG[r] : h + " " + intToVi(r));
     }
 
     function normalizeVi(raw) {
@@ -517,30 +649,22 @@
       c = c.replace(/(?:\bngày\s+)?\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/gi, (_, d, m, y) => `ngày ${+d} tháng ${+m} năm ${y}`);
       c = c.replace(/\b(ngày)\s+(\d{1,2})\/(\d{1,2})\b/gi, (_, g, d, m) => `${g} ${+d} tháng ${+m}`);
       const units = [
-        [/(\d)\s*km\s*\/\s*h\b/g, "$1 ki-lô-mét trên giờ"],
-        [/(\d)\s*m\s*\/\s*s\b/g, "$1 mét trên giây"],
-        [/(\d)\s*cm²\b/g, "$1 xăng-ti-mét vuông"],
-        [/(\d)\s*dm²\b/g, "$1 đề-xi-mét vuông"],
-        [/(\d)\s*m²\b/g, "$1 mét vuông"],
-        [/(\d)\s*°\s*C\b/g, "$1 độ xê"],
-        [/(\d)\s*%/g, "$1 phần trăm"],
-        [/(\d)\s*mm\b/g, "$1 mi-li-mét"],
-        [/(\d)\s*cm\b/g, "$1 xăng-ti-mét"],
-        [/(\d)\s*dm\b/g, "$1 đề-xi-mét"],
-        [/(\d)\s*km\b/g, "$1 ki-lô-mét"],
-        [/(\d)\s*kg\b/g, "$1 ki-lô-gam"],
-        [/(\d)\s*ml\b/g, "$1 mi-li-lít"],
-        [/(\d)\s*đ(?![a-zA-ZÀ-ỹ])/g, "$1 đồng"],
-        [/(\d)\s*m(?![a-zA-ZÀ-ỹ])/g, "$1 mét"],
-        [/(\d)\s*g(?![a-zA-ZÀ-ỹ])/g, "$1 gam"],
-        [/(\d)\s*[lL](?![a-zA-ZÀ-ỹ])/g, "$1 lít"],
+        [/(\d)\s*km\s*\/\s*h\b/g, "$1 ki-lô-mét trên giờ"], [/(\d)\s*m\s*\/\s*s\b/g, "$1 mét trên giây"],
+        [/(\d)\s*cm²\b/g, "$1 xăng-ti-mét vuông"], [/(\d)\s*dm²\b/g, "$1 đề-xi-mét vuông"],
+        [/(\d)\s*m²\b/g, "$1 mét vuông"], [/(\d)\s*km²\b/g, "$1 ki-lô-mét vuông"],
+        [/(\d)\s*°\s*C\b/g, "$1 độ xê"], [/(\d)\s*%/g, "$1 phần trăm"],
+        [/(\d)\s*mm\b/g, "$1 mi-li-mét"], [/(\d)\s*cm\b/g, "$1 xăng-ti-mét"],
+        [/(\d)\s*dm\b/g, "$1 đề-xi-mét"], [/(\d)\s*km\b/g, "$1 ki-lô-mét"],
+        [/(\d)\s*kg\b/g, "$1 ki-lô-gam"], [/(\d)\s*ml\b/g, "$1 mi-li-lít"],
+        [/(\d)\s*đ(?![a-zA-ZÀ-ỹ])/g, "$1 đồng"], [/(\d)\s*m(?![a-zA-ZÀ-ỹ])/g, "$1 mét"],
+        [/(\d)\s*g(?![a-zA-ZÀ-ỹ])/g, "$1 gam"], [/(\d)\s*[lL](?![a-zA-ZÀ-ỹ])/g, "$1 lít"],
       ];
       units.forEach(([r, p]) => c = c.replace(r, p));
       c = c.replace(/(\d),(\d)/g, "$1 phẩy $2");
       c = c.replace(/\b(khoảng|từ|lớp|trang|bài|câu|phần)\s+(\d+)\s*[-–]\s*(\d+)/gi, "$1 $2 đến $3");
       c = c.replace(/(\d+)\s*[-–]\s*(\d+)\s+(tuổi|em|bạn|trang|lớp|ngày|phút|giờ)/gi, "$1 đến $2 $3");
       c = c.replace(/\[\s*\?\s*\]/g, " __BLANK__ ").replace(/\b(Số)\s+\?/g, "$1 chấm hỏi").replace(/([+\-–−x×:÷=])\s*\?/g, "$1 __BLANK__");
-      const uw = "ki-lô-mét trên giờ|mét trên giây|xăng-ti-mét vuông|đề-xi-mét vuông|mét vuông|xăng-ti-mét|đề-xi-mét|mi-li-mét|ki-lô-mét|ki-lô-gam|mi-li-lít|độ xê|phần trăm|đồng|mét|gam|lít";
+      const uw = "ki-lô-mét trên giờ|mét trên giây|xăng-ti-mét vuông|đề-xi-mét vuông|mét vuông|ki-lô-mét vuông|xăng-ti-mét|đề-xi-mét|mi-li-mét|ki-lô-mét|ki-lô-gam|mi-li-lít|độ xê|phần trăm|đồng|mét|gam|lít";
       const op = `(?:\\d+(?:/\\d+)?(?:\\s+(?:${uw}))?|__BLANK__)`;
       c = c.replace(new RegExp(`(${op})\\s*\\+\\s*(?=${op})`, "g"), "$1 cộng ");
       c = c.replace(new RegExp(`(${op})\\s*[x×]\\s*(?=${op})`, "g"), "$1 nhân ");
@@ -559,39 +683,59 @@
       [["g", "gam"], ["kg", "ki-lô-gam"], ["cm", "xăng-ti-mét"], ["m", "mét"], ["l", "lít"], ["đ", "đồng"]].forEach(([u, w]) => {
         c = c.replace(new RegExp(`(ô trống chấm hỏi)\\s+${u}(?![a-zA-ZÀ-ỹ])`, "gi"), `$1 ${w}`);
       });
-      [["TP\\.\\s*HCM", "Thành phố Hồ Chí Minh"], ["NXB", "Nhà xuất bản"], ["UBND", "Ủy ban nhân dân"], ["SGK", "sách giáo khoa"], ["VN", "Việt Nam"], ["TV", "ti-vi"], ["VD", "ví dụ"], ["HS", "học sinh"], ["GV", "giáo viên"]].forEach(([k, v]) => {
+      // Table-safe normalization synced with VieNeu-TTS v3 Turbo
+      c = c.replace(/\s*\|\s*/g, ", ");
+      c = c.replace(/([\"”])\s+([\"“])/g, "$1. $2");
+      c = c.replace(/["“”]([^"“”]{1,38})["“”]/g, "$1");
+      for (let i = 0; i < 8; i++) c = c.replace(/([,:])\s*\?(?=\s*[,.\s]|$)/g, "$1 ô trống");
+      c = c.replace(/(?:,\s*){2,}/g, ", ").replace(/;\s+/g, ". ");
+      c = c.replace(/\bURL\b/g, "iu a eo");
+      [["TP\\.\\s*HCM", "Thành phố Hồ Chí Minh"], ["BGDĐT", "Bộ Giáo dục và Đào tạo"], ["NXB", "Nhà xuất bản"], ["UBND", "Ủy ban nhân dân"], ["SGK", "sách giáo khoa"], ["STT", "số thứ tự"], ["QĐ", "quyết định"], ["VN", "Việt Nam"], ["TV", "ti-vi"], ["VD", "ví dụ"], ["HS", "học sinh"], ["GV", "giáo viên"]].forEach(([k, v]) => {
         c = c.replace(new RegExp(`\\b${k}\\b`, "g"), v);
       });
       return c.replace(/\s+([.,;:!?])/g, "$1").replace(/\s+/g, " ").trim();
     }
 
     const PRESETS = [
-      ["Toán 3 (Phân số & ô trống)", "Bài 1. Tính nhẩm: 1/2 m + 1/4 m = 3/4 m; 1 000 g + 2 500 g = [?] g; 12 : 3 = ? Đọc sách tại hoc10.vn."],
+      ["Toán 3 (Phân số, bảng & ô trống)", 'Bài 1. 1/2 m + 1/4 m = 3/4 m; 1 000 g + 2 500 g = [?] g. Cột STT: "Số lớn" | "12" | "45" | ?. Đọc sách tại hoc10.vn.'],
       ["Ví dụ & khoảng tuổi", "Ví dụ 1: 13 – 4 = 9. Bé trai khoảng 7-10 tuổi uống 1/4 l sữa mỗi ngày, giá 10.000đ."],
-      ["Tin học 4 (Song ngữ)", "SGK Tin học 4: Em mở Scratch hoặc PowerPoint trên Windows, truy cập Google Chrome để nhập URL."],
+      ["Tin học 4 (Song ngữ + URL)", "SGK Tin học 4: Em mở Scratch hoặc PowerPoint trên Windows, truy cập Google Chrome để nhập URL."],
     ];
     const presetBar = document.getElementById("presetBar");
     PRESETS.forEach(([lbl, txt]) => {
       const b = document.createElement("button");
-      b.className = "pill";
-      b.textContent = lbl;
+      b.className = "pill"; b.textContent = lbl;
       b.onclick = () => { document.getElementById("rawInput").value = txt; runNormalizer(); };
       presetBar.appendChild(b);
     });
     function runNormalizer() {
       const out = normalizeVi(document.getElementById("rawInput").value);
       document.getElementById("normOutput").textContent = out;
-      document.getElementById("normMeta").textContent = `Số từ sau chuẩn hóa: ${out ? out.split(/\s+/).length : 0} từ · Đã xóa watermark hoc10.vn & bảo toàn ô trống không lộ đáp án.`;
+      document.getElementById("normMeta").textContent = `Số từ sau chuẩn hóa: ${out ? out.split(/\s+/).length : 0} từ · Đã xóa watermark hoc10.vn, tách bảng rõ & bảo toàn ô trống.`;
     }
     function speakBrowser() {
       const out = normalizeVi(document.getElementById("rawInput").value);
       if (!("speechSynthesis" in window)) return alert("Trình duyệt không hỗ trợ Web Speech API.");
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(out);
-      u.lang = "vi-VN";
-      u.rate = 0.96;
+      const u = new SpeechSynthesisUtterance(out); u.lang = "vi-VN"; u.rate = 0.96;
       window.speechSynthesis.speak(u);
     }
+
+    // Global blind-student keyboard shortcuts (ignored while typing in inputs)
+    document.addEventListener("keydown", e => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes((e.target || {}).tagName)) return;
+      if (e.key === "Escape") { document.getElementById("zoomModal").classList.remove("open"); return; }
+      const k = e.key.toLowerCase();
+      if (k === "1" || k === "2" || k === "3" || k === "4") switchTab(TAB_ORDER[+k - 1]);
+      else if (k === "s") listenCurrent("short");
+      else if (k === "d") listenCurrent("detail");
+      else if (k === "[") setPage(curPageIdx - 1);
+      else if (k === "]") setPage(curPageIdx + 1);
+      else if (k === "p") {
+        const qp = document.getElementById("quickPlayer");
+        if (qp.src) { qp.paused ? qp.play() : qp.pause(); }
+      }
+    });
 
     renderCompare();
     renderMetrics();

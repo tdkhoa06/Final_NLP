@@ -1081,5 +1081,135 @@ window.DEMO_DATA = {
       "label": "Cũ (Edge-TTS + chuẩn hóa TN) — So sánh với VieNeu-TTS",
       "bytes": 180864
     }
-  ]
+  ],
+  "tts_benchmark": {
+    "whisper_model": "small",
+    "device": "cpu",
+    "results": [
+      {
+        "id": "edge_math3_flat",
+        "system": "Edge-TTS (raw, no TN)",
+        "file": "math3_flat.mp3",
+        "sample_rate_hz": 24000,
+        "duration_sec": 27.86,
+        "strict_single_voice": true,
+        "wer_pct": 80.95,
+        "cer_pct": 66.03,
+        "it_term_recall_pct": null,
+        "it_terms_matched": [],
+        "watermark_hoc10_heard": false,
+        "asr_latency_sec": 14.06,
+        "asr_transcript": "bài một ồn tập về sâu và phép tính. Thế là em. Vienas dalint 2m plus vienas 4m lý gu 34m. Vianas nulis nulis nulis e plus dupen kishimtei e ligu e dvilika, tris ligu. Mỗi ngày em uống một e lờ sữa và đi bộ khoảng 2-3 km diện tích hình vung là 24 cm. Sholl 15, question mark equals 7. Đọc sách tại học 1.0.vn để xem thêm."
+      },
+      {
+        "id": "edge_math3_tn",
+        "system": "Edge-TTS (+ TN, AvaMulti)",
+        "file": "math3_expressive.mp3",
+        "sample_rate_hz": 24000,
+        "duration_sec": 30.14,
+        "strict_single_voice": true,
+        "wer_pct": 33.33,
+        "cer_pct": 15.65,
+        "it_term_recall_pct": null,
+        "it_terms_matched": [],
+        "watermark_hoc10_heard": false,
+        "asr_latency_sec": 5.77,
+        "asr_transcript": "Bài 1, ôn tập về số và phép tính, tính nhấm 1 phần 2m, cộng 1 phần 4m, bằng 3 phần 4m, 1 nghìn gam cộng 2.500g bằng ô trống chấm hỏi gam, 12 chia 3 bằng ô trống chấm hỏi. Mỗi ngày em uống 1 lít sữa và đi bộ khoảng 2-3km, diễn tích hình vung là 24cm vung, số chấm hỏi 15 chữ ô trống chấm hỏi bằng 7."
+      },
+      {
+        "id": "edge_tinhoc_mixed",
+        "system": "Edge-TTS (mixed VN+EN voices)",
+        "file": "tinhoc_bilingual_expressive_ava.mp3",
+        "sample_rate_hz": 24000,
+        "duration_sec": 30.62,
+        "strict_single_voice": false,
+        "wer_pct": 17.33,
+        "cer_pct": 12.06,
+        "it_term_recall_pct": 66.7,
+        "it_terms_matched": [
+          "powerpoint",
+          "windows",
+          "video",
+          "backspace",
+          "delete",
+          "enter"
+        ],
+        "watermark_hoc10_heard": false,
+        "asr_latency_sec": 7.38,
+        "asr_transcript": "Bài 2. Thực hành có bản phím và phần mềm sách giáo khoa tin học 4. Em mở Scout hoặc PowerPoint trên Windows, truy cập Google Codome để xem video hướng dẫn và nhập url. Khi có sai chữ, em nhấn phím Backspace hoặc Delete. Muốn viết hoa thì bật cắp log rồi nhấn Enter. Cô giáo giảm. Các em nhớ luyện tập đúng tư thế để bảo vệ mắt nhé. Em đã biết cách mở tệ bài tập trên máy tính chưa?"
+      },
+      {
+        "id": "vieneu_truc_ly",
+        "system": "VieNeu-TTS v3 Turbo (Trúc Ly, Nữ Bắc)",
+        "file": "vieneu_truc_ly_female_north.mp3",
+        "sample_rate_hz": 48000,
+        "duration_sec": 37.48,
+        "strict_single_voice": true,
+        "wer_pct": 19.57,
+        "cer_pct": 8.96,
+        "it_term_recall_pct": 88.9,
+        "it_terms_matched": [
+          "scratch",
+          "powerpoint",
+          "windows",
+          "google chrome",
+          "video",
+          "backspace",
+          "delete",
+          "enter"
+        ],
+        "watermark_hoc10_heard": false,
+        "asr_latency_sec": 13.11,
+        "asr_transcript": "Bài 1, ôn tập về số và phép tính, tính nhẩm, 1 phần 2m cộng 1 phần 4m bằng 3 phần 4m, 1 nghìn gam cộng 2.500 gam bằng ô chống chấm hỏi gam, 12 chia 3 bằng ô chống chấm hỏi. Ngựa ngày, egg uống 1 lít sữa và đi bộ khoảng 2-3 km. Diện tích hình vuông là 24cm, số chấm hỏi 15 chữ ô chống chấm hỏi bằng 7. Bài 2, thực hành sách giáo khoa tin học 4. Em ở scratch hoặc powerpoint trên windows, truy cập Google Chrome để xem video gướng dẫn và nhập UIL. Khi gõ sai chữ, em nhấn phím backspace hoặc delete. Muốn viết hoa thì bật cap-slot rồi nhấn enter, cô giao dặn, các em nhớ luyện tập đúng tư thế để bảo vệ mắt nhé. Em đã biết cách mở tệ bài tập trên máy tính chưa?"
+      },
+      {
+        "id": "vieneu_thien_minh",
+        "system": "VieNeu-TTS v3 Turbo (Thiện Minh, Nam Bắc)",
+        "file": "vieneu_thien_minh_male_north_story.mp3",
+        "sample_rate_hz": 48000,
+        "duration_sec": 42.72,
+        "strict_single_voice": true,
+        "wer_pct": 21.01,
+        "cer_pct": 9.78,
+        "it_term_recall_pct": 88.9,
+        "it_terms_matched": [
+          "scratch",
+          "powerpoint",
+          "windows",
+          "google chrome",
+          "video",
+          "backspace",
+          "delete",
+          "enter"
+        ],
+        "watermark_hoc10_heard": false,
+        "asr_latency_sec": 13.95,
+        "asr_transcript": "Bài 1 ôn tập về số và phép tính. Tính nhầm 1 phần 2m cộng 1 phần 4m bằng 3 phần 4m. 1000g cộng 2500g bằng o chống chấm hỏi gam. 12 chia 3 bằng o chống chấm hỏi. Mỗi ngày em bố 1 lít sữa và đi bộ khoảng 2-3km. Diện tích hình vương là 24cm vương. Số chấm hỏi 15 triệu o chống chấm hỏi bằng 7. Bài 2. Thực hành sách giáo khoa tiên học 4, em mờ scratch hoặc powerpoint trên windows, truy cập Google Chrome để xem video hướng dẫn và nhập URL. Khi gõ sai chữ, Em nhấn phím Backspace hoặc Delete. Nguồn viết hòa thì bật cap vlog rồi nhấn Enter. Cô giáo dặn, các em nhớ luyện tập đúng tư thế để bảo vệ mắt nhé. Em đã biết cách mở tệp 7 tập trên máy tính chưa."
+      },
+      {
+        "id": "vieneu_thuc_doan",
+        "system": "VieNeu-TTS v3 Turbo (Thục Đoan, Nữ Nam)",
+        "file": "vieneu_thuc_doan_female_south_story.mp3",
+        "sample_rate_hz": 48000,
+        "duration_sec": 46.64,
+        "strict_single_voice": true,
+        "wer_pct": 22.46,
+        "cer_pct": 10.45,
+        "it_term_recall_pct": 88.9,
+        "it_terms_matched": [
+          "scratch",
+          "powerpoint",
+          "google chrome",
+          "video",
+          "backspace",
+          "delete",
+          "caps lock",
+          "enter"
+        ],
+        "watermark_hoc10_heard": false,
+        "asr_latency_sec": 13.09,
+        "asr_transcript": "Tài 1, ôm tạp về số và phép tính tính nhẩm 1 phần 2m cộng 1 phần 4m bằng 3 phần 4m, 1 ngìn găm cộng 2.500g bằng ô trống chấm hỏi găm 12,3 bằng ô trống chấm hỏi găm. Mỗi ngày em uống 1 lít sửa và đi bộ khoảng 2-3km. Diện tích hình vuông là 24cm vuông, số chấm hỏi 15 trừ ô trống chấm hỏi bằng 7. Bài 2, thực hành sách giáo khoa tin học 4 em mở scratch hoặc powerpoint trên window Truy cặp Google Chrome để xem video hướng dẫn và nhập URL. Khi gõ sai chữ, em nhấn phíng Backspace hoặc Delete, muốn viết hoa thì bật Caps Lock rồi nhấn Enter. Cô giáo dặn, các em nhớ liền tập đúng từ thế để bảo vệ Mac nhé. Em đã biết cách mở tẹp bài tập trên máy tính chưa?"
+      }
+    ]
+  }
 };
