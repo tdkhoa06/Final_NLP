@@ -1,32 +1,34 @@
-"""Production Fine-Tuning Script for Qwen2-VL-2B-Instruct with LoRA / QLoRA.
+"""Production Fine-Tuning Script (V2) for Qwen2-VL / Qwen2.5-VL / Qwen3-VL with LoRA / QLoRA.
 
 Grounded in:
-- Wang et al. (2024), Qwen2-VL: Naive Dynamic Resolution (28x28 pixels/token) + M-RoPE.
+- Wang et al. (2024), Qwen2-VL & Qwen2.5-VL / Qwen3-VL (DeepStack + Interleaved M-RoPE).
 - Hu et al. (ICLR 2022), LoRA & Dettmers et al. (NeurIPS 2023), QLoRA (4-bit NF4).
 
-Key Engineering Safeguards:
-1. Visual Token Budgeting: Caps `max_pixels` (default 1024 * 28 * 28) so 1700x2200 textbook
-   scans keep native aspect ratio and crisp Vietnamese diacritics without CUDA OOM.
-2. Negative-Lookahead Target Regex: Applies LoRA exclusively to LLM decoder linear layers
-   `^(?!.*visual).*(?:q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$`, avoiding
-   vision-tower module name collisions.
-3. Exact Assistant-Only Cross-Entropy Loss Masking: Masks system prompt, dynamic `<|image_pad|>`
-   visual tokens, and user instruction with `-100` so 100% of gradient updates optimize
-   Vietnamese caption generation.
-4. Dynamic-Resolution Batch Collator: Concatenates variable-length `pixel_values` and
-   `image_grid_thw` along dim 0 per Qwen2-VL's native specification.
+V2 Upgrades (fully backward-compatible with V7 CLI flags):
+1. Model-Agnostic VLM Loading: Supports Qwen2-VL-2B, Qwen2.5-VL-3B, and Qwen3-VL-2B/4B
+   via `AutoModelForImageTextToText` (with fallback to `Qwen2VLForConditionalGeneration`).
+2. Single-Pass Vision Collator (~1.7-2x faster): Runs image resize/patchify ONCE per sample
+   instead of twice, computing exact assistant-header masking via `<|im_start|>assistant\\n`
+   token subsequence matching.
+3. Optional Cross-Modal Merger LoRA (`--train_merger_lora`): Adapts the vision-to-LLM
+   projector alongside LLM decoder linear layers while keeping the ViT tower frozen.
+4. Pedagogical Token-Weighted Cross-Entropy (`--pedagogical_loss_weight`): Optionally
+   upweights digits, arithmetic symbols, units, and `?` blanks so gradients emphasize OCR
+   precision and non-spoiling exercise prompts over generic filler prose.
+5. Attention Acceleration: Uses `flash_attention_2` when available, otherwise PyTorch `sdpa`.
 """
 
 import argparse
 import json
 import math
-import os
+import re
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 import torch
+import torch.nn.functional as F
 from PIL import Image
 from torch.utils.data import Dataset
 from transformers import (
@@ -43,6 +45,17 @@ from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 LORA_LLM_TARGET_REGEX = (
     r"^(?!.*visual).*(?:q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$"
 )
+# Also adapts vision->LLM projector/merger MLP layers while keeping ViT blocks frozen
+LORA_LLM_AND_MERGER_TARGET_REGEX = (
+    r"^(?:(?!.*visual).*(?:q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)"
+    r"|.*(?:merger|deepstack_merger_list).*\.(?:linear_fc1|linear_fc2|0|2))$"
+)
+
+# Digits, math operators, blanks, and core Vietnamese metric units for pedagogical weighting
+_PEDAGOGICAL_TOKEN_RE = re.compile(
+    r"(?:\d|\?|[\+\-×÷=><≤≥≠/%:]|^(?:kg|cm|dm|mm|km|ml|lít|mét|gam|đồng|giờ|phút|số)$)",
+    re.IGNORECASE,
+)
 
 
 def detect_compute_dtype() -> torch.dtype:
@@ -54,8 +67,71 @@ def detect_compute_dtype() -> torch.dtype:
     return torch.float16
 
 
+def detect_attn_implementation() -> str:
+    """Pick FlashAttention-2 when installed on SM >= 8.0, else PyTorch SDPA."""
+    if torch.cuda.is_available():
+        major, _ = torch.cuda.get_device_capability(0)
+        if major >= 8:
+            try:
+                import flash_attn  # noqa: F401
+                return "flash_attention_2"
+            except Exception:
+                pass
+    return "sdpa"
+
+
+def load_vlm_model(model_id: str, compute_dtype: torch.dtype, quant_config: Optional[BitsAndBytesConfig], attn_impl: str):
+    """Load Qwen2-VL, Qwen2.5-VL, or Qwen3-VL seamlessly across transformers versions."""
+    kwargs: Dict[str, Any] = {
+        "torch_dtype": compute_dtype,
+        "quantization_config": quant_config,
+        "device_map": {"": 0} if torch.cuda.is_available() else "auto",
+    }
+    try:
+        from transformers import AutoModelForImageTextToText
+
+        try:
+            return AutoModelForImageTextToText.from_pretrained(
+                model_id, attn_implementation=attn_impl, **kwargs
+            )
+        except (TypeError, ValueError):
+            return AutoModelForImageTextToText.from_pretrained(model_id, **kwargs)
+    except Exception:
+        try:
+            return Qwen2VLForConditionalGeneration.from_pretrained(
+                model_id, attn_implementation=attn_impl, **kwargs
+            )
+        except (TypeError, ValueError):
+            return Qwen2VLForConditionalGeneration.from_pretrained(model_id, **kwargs)
+
+
+def find_assistant_start_index(token_ids: List[int], header_ids: List[int]) -> int:
+    """Return index immediately AFTER the last `<|im_start|>assistant\\n` marker."""
+    h_len = len(header_ids)
+    if h_len == 0 or len(token_ids) < h_len:
+        return -1
+    for i in range(len(token_ids) - h_len, -1, -1):
+        if token_ids[i : i + h_len] == header_ids:
+            return i + h_len
+    return -1
+
+
+def build_pedagogical_token_mask(tokenizer: Any) -> torch.Tensor:
+    """Precompute a boolean lookup tensor over vocab marking digits, math symbols, units & `?`."""
+    vocab_size = max(tokenizer.vocab_size, len(tokenizer))
+    mask = torch.zeros(vocab_size, dtype=torch.bool)
+    for tok_id in range(vocab_size):
+        try:
+            piece = tokenizer.decode([tok_id], skip_special_tokens=True).strip()
+        except Exception:
+            continue
+        if piece and _PEDAGOGICAL_TOKEN_RE.search(piece):
+            mask[tok_id] = True
+    return mask
+
+
 class TextbookSFTDataset(Dataset):
-    """Loads Qwen2-VL multimodal chat SFT JSONL generated by `prepare_dataset.py`."""
+    """Loads Qwen-VL multimodal chat SFT JSONL generated by `prepare_dataset.py`."""
 
     def __init__(self, jsonl_path: Path, data_root: Path):
         self.data_root = Path(data_root)
@@ -81,10 +157,18 @@ class TextbookSFTDataset(Dataset):
 
 @dataclass
 class Qwen2VLSFTCollator:
-    """Tokenizes multimodal conversations with exact assistant-only loss masking."""
+    """Fast single-pass multimodal collator with exact assistant-only loss masking."""
 
     processor: Any
     max_seq_length: int = 2816
+    _assistant_header_ids: Optional[List[int]] = None
+
+    def _get_header_ids(self) -> List[int]:
+        if self._assistant_header_ids is None:
+            self._assistant_header_ids = self.processor.tokenizer.encode(
+                "<|im_start|>assistant\n", add_special_tokens=False
+            )
+        return self._assistant_header_ids
 
     def __call__(self, features: List[Dict[str, Any]]) -> Dict[str, torch.Tensor]:
         input_ids_list = []
@@ -97,28 +181,16 @@ class Qwen2VLSFTCollator:
         pad_token_id = self.processor.tokenizer.pad_token_id
         if pad_token_id is None:
             pad_token_id = self.processor.tokenizer.eos_token_id
+        header_ids = self._get_header_ids()
 
         for feat in features:
             pil_img = Image.open(feat["image_path"]).convert("RGB")
             messages = feat["messages"]
-            prompt_messages = messages[:-1]
-
-            prompt_text = self.processor.apply_chat_template(
-                prompt_messages, tokenize=False, add_generation_prompt=True
-            )
             full_text = self.processor.apply_chat_template(
                 messages, tokenize=False, add_generation_prompt=False
             )
 
-            # Compute exact prompt token length AFTER dynamic visual token expansion
-            prompt_inputs = self.processor(
-                text=[prompt_text],
-                images=[pil_img],
-                padding=False,
-                return_tensors="pt",
-            )
-            prompt_len = prompt_inputs["input_ids"].shape[1]
-
+            # Single-pass image preprocessing & patchify (nearly 2x faster than dual-pass)
             full_inputs = self.processor(
                 text=[full_text],
                 images=[pil_img],
@@ -131,6 +203,21 @@ class Qwen2VLSFTCollator:
             ids = full_inputs["input_ids"][0]
             mask = full_inputs["attention_mask"][0]
             labels = ids.clone()
+
+            prompt_len = find_assistant_start_index(ids.tolist(), header_ids)
+            if prompt_len < 0:
+                # Safe fallback if chat template differs (e.g., future Qwen variants)
+                prompt_text = self.processor.apply_chat_template(
+                    messages[:-1], tokenize=False, add_generation_prompt=True
+                )
+                prompt_ids = self.processor.tokenizer(
+                    prompt_text, add_special_tokens=False
+                )["input_ids"]
+                image_pad_id = self.processor.tokenizer.convert_tokens_to_ids("<|image_pad|>")
+                vis_count = int((ids == image_pad_id).sum().item())
+                prompt_vis = sum(1 for t in prompt_ids if t == image_pad_id)
+                prompt_len = len(prompt_ids) + max(0, vis_count - prompt_vis)
+
             mask_upto = min(prompt_len, labels.shape[0])
             labels[:mask_upto] = -100
 
@@ -173,8 +260,48 @@ class Qwen2VLSFTCollator:
         return batch
 
 
+class PedagogicalWeightedTrainer(Trainer):
+    """Custom Trainer upweighting digits, math symbols, units & `?` blanks inside CE loss."""
+
+    def __init__(self, *args, ped_token_mask: Optional[torch.Tensor] = None, ped_weight: float = 1.0, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.ped_token_mask = ped_token_mask
+        self.ped_weight = float(ped_weight)
+
+    def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
+        if self.ped_token_mask is None or self.ped_weight <= 1.0:
+            return super().compute_loss(model, inputs, return_outputs=return_outputs, num_items_in_batch=num_items_in_batch)
+
+        labels = inputs.get("labels")
+        outputs = model(**{k: v for k, v in inputs.items() if k != "labels"})
+        logits = outputs.get("logits")
+
+        shift_logits = logits[..., :-1, :].contiguous()
+        shift_labels = labels[..., 1:].contiguous()
+
+        per_tok_loss = F.cross_entropy(
+            shift_logits.view(-1, shift_logits.size(-1)),
+            shift_labels.view(-1),
+            ignore_index=-100,
+            reduction="none",
+        )
+        valid = shift_labels.view(-1) != -100
+        weights = torch.ones_like(per_tok_loss)
+        if valid.any():
+            safe_ids = shift_labels.view(-1).clamp(min=0, max=self.ped_token_mask.numel() - 1)
+            mask_dev = self.ped_token_mask.to(safe_ids.device)
+            is_ped = mask_dev[safe_ids] & valid
+            weights = torch.where(is_ped, torch.full_like(weights, self.ped_weight), weights)
+            denom = weights[valid].sum().clamp(min=1e-6)
+            loss = (per_tok_loss[valid] * weights[valid]).sum() / denom
+        else:
+            loss = per_tok_loss.sum() * 0.0
+
+        return (loss, outputs) if return_outputs else loss
+
+
 def parse_args():
-    parser = argparse.ArgumentParser(description="Fine-tune Qwen2-VL-2B with LoRA on Vietnamese Textbooks")
+    parser = argparse.ArgumentParser(description="Fine-tune Qwen2/2.5/3-VL with LoRA on Vietnamese Textbooks")
     parser.add_argument("--model_id", type=str, default="Qwen/Qwen2-VL-2B-Instruct")
     parser.add_argument("--data_root", type=str, default="Data/Processed_SGK_VI")
     parser.add_argument("--train_jsonl", type=str, default="Data/Processed_SGK_VI/splits/sft_train.jsonl")
@@ -188,12 +315,16 @@ def parse_args():
     parser.add_argument("--lora_r", type=int, default=16)
     parser.add_argument("--lora_alpha", type=int, default=32)
     parser.add_argument("--lora_dropout", type=float, default=0.05)
+    parser.add_argument("--train_merger_lora", action="store_true", default=False,
+                        help="Also attach LoRA to vision->LLM merger projector (keeps ViT blocks frozen)")
+    parser.add_argument("--pedagogical_loss_weight", type=float, default=1.0,
+                        help=">1.0 (e.g. 1.8) upweights digits, math ops, units & '?' in CE loss")
     parser.add_argument("--epochs", type=float, default=3.0)
     parser.add_argument("--lr", type=float, default=2e-4)
     parser.add_argument("--per_device_batch_size", type=int, default=1)
     parser.add_argument("--grad_accum_steps", type=int, default=16)
-    parser.add_argument("--eval_steps", type=int, default=219)
-    parser.add_argument("--save_steps", type=int, default=219)
+    parser.add_argument("--eval_steps", type=int, default=110)
+    parser.add_argument("--save_steps", type=int, default=110)
     parser.add_argument("--max_train_samples", type=int, default=0, help="0 = full training set")
     parser.add_argument("--seed", type=int, default=42)
     return parser.parse_args()
@@ -204,13 +335,14 @@ def main():
     set_seed(args.seed)
 
     compute_dtype = detect_compute_dtype()
+    attn_impl = detect_attn_implementation()
     use_bf16 = compute_dtype == torch.bfloat16
     min_pixels = args.min_vis_tokens * 28 * 28
     max_pixels = args.max_vis_tokens * 28 * 28
 
-    print(f"=== Qwen2-VL-2B LoRA Fine-Tuning ===")
-    print(f"Model: {args.model_id} | 4-bit QLoRA: {args.use_4bit} | Compute dtype: {compute_dtype}")
-    print(f"Visual Token Budget: [{args.min_vis_tokens}, {args.max_vis_tokens}] tokens/page")
+    print("=== Qwen-VL LoRA Fine-Tuning (V2) ===")
+    print(f"Model: {args.model_id} | 4-bit QLoRA: {args.use_4bit} | dtype: {compute_dtype} | attn: {attn_impl}")
+    print(f"Visual Budget: [{args.min_vis_tokens}, {args.max_vis_tokens}] | Merger LoRA: {args.train_merger_lora} | PedWeight: {args.pedagogical_loss_weight}")
 
     processor = AutoProcessor.from_pretrained(
         args.model_id,
@@ -227,27 +359,22 @@ def main():
             bnb_4bit_compute_dtype=compute_dtype,
         )
 
-    model = Qwen2VLForConditionalGeneration.from_pretrained(
-        args.model_id,
-        torch_dtype=compute_dtype,
-        quantization_config=quant_config,
-        device_map={"": 0} if torch.cuda.is_available() else "auto",
-    )
-
+    model = load_vlm_model(args.model_id, compute_dtype, quant_config, attn_impl)
     model.config.use_cache = False
     if args.use_4bit:
-        model = prepare_model_for_kbit_training(
-            model, use_gradient_checkpointing=True
-        )
+        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
     else:
         model.gradient_checkpointing_enable()
     model.enable_input_require_grads()
 
+    target_regex = (
+        LORA_LLM_AND_MERGER_TARGET_REGEX if args.train_merger_lora else LORA_LLM_TARGET_REGEX
+    )
     lora_config = LoraConfig(
         r=args.lora_r,
         lora_alpha=args.lora_alpha,
         lora_dropout=args.lora_dropout,
-        target_modules=LORA_LLM_TARGET_REGEX,
+        target_modules=target_regex,
         bias="none",
         task_type="CAUSAL_LM",
     )
@@ -261,9 +388,14 @@ def main():
     if args.max_train_samples > 0:
         train_dataset.samples = train_dataset.samples[: args.max_train_samples]
 
-    collator = Qwen2VLSFTCollator(
-        processor=processor, max_seq_length=args.max_seq_length
+    collator = Qwen2VLSFTCollator(processor=processor, max_seq_length=args.max_seq_length)
+    ped_mask = (
+        build_pedagogical_token_mask(processor.tokenizer)
+        if args.pedagogical_loss_weight > 1.0
+        else None
     )
+    if ped_mask is not None:
+        print(f"Pedagogical token mask active: {int(ped_mask.sum().item())} tokens weighted x{args.pedagogical_loss_weight}")
 
     eff_batch = max(1, args.per_device_batch_size * args.grad_accum_steps)
     total_optim_steps = max(
@@ -288,7 +420,7 @@ def main():
         eval_steps=args.eval_steps,
         save_strategy="steps",
         save_steps=args.save_steps,
-        save_total_limit=2,
+        save_total_limit=3,
         load_best_model_at_end=True,
         metric_for_best_model="eval_loss",
         greater_is_better=False,
@@ -300,16 +432,17 @@ def main():
         seed=args.seed,
     )
 
-    trainer = Trainer(
+    trainer = PedagogicalWeightedTrainer(
         model=model,
         args=training_args,
         train_dataset=train_dataset,
         eval_dataset=val_dataset,
         data_collator=collator,
+        ped_token_mask=ped_mask,
+        ped_weight=args.pedagogical_loss_weight,
     )
 
     t0 = time.time()
-    # Resume automatically if a checkpoint already exists in output_dir
     existing_ckpts = list(Path(args.output_dir).glob("checkpoint-*"))
     train_result = trainer.train(resume_from_checkpoint=bool(existing_ckpts))
     elapsed_min = (time.time() - t0) / 60.0
@@ -334,6 +467,10 @@ def main():
         "trainable_pct": round(100.0 * trainable_params / all_params, 4),
         "lora_r": args.lora_r,
         "lora_alpha": args.lora_alpha,
+        "train_merger_lora": args.train_merger_lora,
+        "pedagogical_loss_weight": args.pedagogical_loss_weight,
+        "attn_impl": attn_impl,
+        "use_4bit": args.use_4bit,
         "min_vis_tokens": args.min_vis_tokens,
         "max_vis_tokens": args.max_vis_tokens,
         "epochs": args.epochs,

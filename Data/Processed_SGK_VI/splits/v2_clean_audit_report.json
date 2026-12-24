@@ -1,0 +1,21 @@
+{
+  "sft_train_v2_clean.jsonl": {
+    "total_rows": 3500,
+    "rows_cleaned": 179,
+    "mixed_page_numbers_preserved": 142,
+    "residual_hoc10_mentions": 2
+  },
+  "sft_train_ablation_v2_clean.jsonl": {
+    "total_rows": 3500,
+    "rows_cleaned": 179,
+    "mixed_page_numbers_preserved": 142,
+    "residual_hoc10_mentions": 2
+  },
+  "dpo_diagnostic_pairs": {
+    "total_pairs": 406,
+    "question_spoiling": 107,
+    "numeric_ocr_error": 183,
+    "watermark_leak": 114,
+    "refusal": 2
+  }
+}

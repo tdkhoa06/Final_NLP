@@ -1047,24 +1047,39 @@ window.DEMO_DATA = {
   ],
   "audios": [
     {
+      "file": "assets/audio/vieneu_truc_ly_female_north.mp3",
+      "label": "★ VieNeu-TTS v3 Turbo 48kHz — Nữ Bắc 'Trúc Ly' (1 giọng duy nhất, Toán + Tin học EN)",
+      "bytes": 600620
+    },
+    {
+      "file": "assets/audio/vieneu_thien_minh_male_north_story.mp3",
+      "label": "★ VieNeu-TTS v3 Turbo 48kHz — Nam Bắc 'Thiện Minh' (1 giọng kể chuyện, Toán + Tin học EN)",
+      "bytes": 684332
+    },
+    {
+      "file": "assets/audio/vieneu_thuc_doan_female_south_story.mp3",
+      "label": "★ VieNeu-TTS v3 Turbo 48kHz — Nữ Nam 'Thục Đoan' (1 giọng kể chuyện, Toán + Tin học EN)",
+      "bytes": 747308
+    },
+    {
+      "file": "assets/audio/page084_real_short_truc_ly.mp3",
+      "label": "End-to-End thật (Test Toán 3 tr.83) — SHORT · Trúc Ly 48kHz",
+      "bytes": 90668
+    },
+    {
+      "file": "assets/audio/page084_real_detail_truc_ly.mp3",
+      "label": "End-to-End thật (Test Toán 3 tr.83) — DETAIL · Trúc Ly 48kHz",
+      "bytes": 1231532
+    },
+    {
       "file": "assets/audio/math3_flat.mp3",
-      "label": "Toán 3 — Bản thô (chưa chuẩn hóa, lỗi nhảy tiếng Lithuania/Anh)",
+      "label": "Trước cải tiến (Edge-TTS thô) — Lỗi nhảy tiếng Lithuania/Anh",
       "bytes": 167184
     },
     {
       "file": "assets/audio/math3_expressive.mp3",
-      "label": "Toán 3 — Sau chuẩn hóa TN + Ngữ điệu & Khoảng nghỉ",
+      "label": "Cũ (Edge-TTS + chuẩn hóa TN) — So sánh với VieNeu-TTS",
       "bytes": 180864
-    },
-    {
-      "file": "assets/audio/tinhoc_bilingual_expressive_ava.mp3",
-      "label": "Tin học 4 — Song ngữ (giọng đọc + thoại)",
-      "bytes": 183744
-    },
-    {
-      "file": "assets/audio/tinhoc_namminh_ava_mastered.mp3",
-      "label": "Tin học 4 — Bản Việt NamMinh + EN Ava (hậu kỳ ffmpeg -16 LUFS)",
-      "bytes": 495324
     }
   ]
 };

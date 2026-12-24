@@ -1,26 +1,18 @@
-"""Unified Inference & Resumable Test Benchmarking for Baselines, Ablations & Proposed LoRA.
+"""Unified Inference & Resumable Test Benchmarking (V2) for Baselines, Ablations & Proposed LoRA.
 
-Supported Experiment Modes (`--exp_mode`):
-1. `baseline_lowres_336`  : Zero-Shot Qwen2-VL-2B capped at ~336x336 (144 visual tokens)
-                            -> directly tests traditional fixed/low-res VLM bottleneck in Vietnamese.
-2. `baseline_zeroshot_dyn`: Zero-Shot Qwen2-VL-2B with Dynamic High-Res [256, 896] visual tokens.
-3. `ablation_lora_generic`: Fine-tuned LoRA trained with generic unconditioned prompt.
-4. `proposed_unconditioned`: Proposed Multi-Granularity LoRA evaluated strictly with unconditioned
-                            generic prompt (0 metadata / verbosity cue at test time).
-5. `proposed_controlled`  : Proposed Multi-Granularity LoRA evaluated with user-selected verbosity
-                            mode (`detail_concise` vs `detail_comprehensive`).
-
-Features:
-- Lightweight Blank-Page Pixel Variance Guard (<2ms/page) preventing hallucination on blank scans.
-- Incremental line-by-line JSONL checkpointing (safe against Colab/Kaggle timeouts).
-- Exact per-page wall-clock latency & visual token count logging for ACL Operational Trade-Off Table.
+V2 Upgrades:
+- Supports Qwen2-VL, Qwen2.5-VL, and Qwen3-VL via `AutoModelForImageTextToText` + SDPA/FlashAttn2.
+- Calls `merge_and_unload()` when running 16-bit LoRA (`--merge_lora` or auto on non-4bit) for faster decoding.
+- Exposes `--max_vis_tokens`, `--repetition_penalty` (default `1.0` to avoid penalizing valid repeated digits/units
+  in Math tables; pass `1.08` to reproduce V7 exactly), and `--adaptive_high_res` for dense pages.
+- Keeps 100% backward compatibility with V7 JSONL format and line-by-line resume safety.
 """
 
 import argparse
 import json
 import time
 from pathlib import Path
-from typing import Optional
+from typing import Any, Dict, Optional
 
 import numpy as np
 import torch
@@ -46,6 +38,38 @@ def detect_compute_dtype() -> torch.dtype:
     return torch.float16
 
 
+def detect_attn_implementation() -> str:
+    if torch.cuda.is_available():
+        major, _ = torch.cuda.get_device_capability(0)
+        if major >= 8:
+            try:
+                import flash_attn  # noqa: F401
+                return "flash_attention_2"
+            except Exception:
+                pass
+    return "sdpa"
+
+
+def load_vlm_model(model_id: str, compute_dtype: torch.dtype, quant_config: Optional[BitsAndBytesConfig], attn_impl: str):
+    kwargs: Dict[str, Any] = {
+        "torch_dtype": compute_dtype,
+        "quantization_config": quant_config,
+        "device_map": {"": 0} if torch.cuda.is_available() else "auto",
+    }
+    try:
+        from transformers import AutoModelForImageTextToText
+
+        try:
+            return AutoModelForImageTextToText.from_pretrained(model_id, attn_implementation=attn_impl, **kwargs)
+        except (TypeError, ValueError):
+            return AutoModelForImageTextToText.from_pretrained(model_id, **kwargs)
+    except Exception:
+        try:
+            return Qwen2VLForConditionalGeneration.from_pretrained(model_id, attn_implementation=attn_impl, **kwargs)
+        except (TypeError, ValueError):
+            return Qwen2VLForConditionalGeneration.from_pretrained(model_id, **kwargs)
+
+
 @torch.inference_mode()
 def generate_caption(
     model,
@@ -54,7 +78,7 @@ def generate_caption(
     system_prompt: str,
     user_prompt: str,
     max_new_tokens: int,
-    repetition_penalty: float = 1.08,
+    repetition_penalty: float = 1.0,
 ):
     """Generate a single deterministic Vietnamese textbook description and return (text, latency_sec, vis_tokens)."""
     t0 = time.perf_counter()
@@ -82,17 +106,18 @@ def generate_caption(
         return_tensors="pt",
     ).to(model.device)
 
-    # Count visual pad tokens expanded by Naive Dynamic Resolution
     image_token_id = processor.tokenizer.convert_tokens_to_ids("<|image_pad|>")
     vis_tokens = int((inputs["input_ids"] == image_token_id).sum().item())
 
-    generated_ids = model.generate(
-        **inputs,
-        max_new_tokens=max_new_tokens,
-        do_sample=False,
-        repetition_penalty=repetition_penalty,
-        pad_token_id=processor.tokenizer.pad_token_id or processor.tokenizer.eos_token_id,
-    )
+    gen_kwargs = {
+        "max_new_tokens": max_new_tokens,
+        "do_sample": False,
+        "pad_token_id": processor.tokenizer.pad_token_id or processor.tokenizer.eos_token_id,
+    }
+    if repetition_penalty and repetition_penalty != 1.0:
+        gen_kwargs["repetition_penalty"] = repetition_penalty
+
+    generated_ids = model.generate(**inputs, **gen_kwargs)
     trimmed_ids = [
         out_ids[len(in_ids) :]
         for in_ids, out_ids in zip(inputs["input_ids"], generated_ids)
@@ -128,7 +153,13 @@ def parse_args():
         default="Data/Processed_SGK_VI/splits/eval_test_prompts.jsonl",
     )
     parser.add_argument("--output_jsonl", type=str, required=True)
-    parser.add_argument("--use_4bit", action="store_true", default=False, help="16-bit fp16/bf16 (~5.6GB VRAM) is 2.5x faster for inference on 16GB T4")
+    parser.add_argument("--min_vis_tokens", type=int, default=256)
+    parser.add_argument("--max_vis_tokens", type=int, default=896)
+    parser.add_argument("--repetition_penalty", type=float, default=1.0,
+                        help="1.0 avoids penalizing valid repeated digits/units (pass 1.08 to reproduce V7)")
+    parser.add_argument("--merge_lora", action="store_true", default=False,
+                        help="Merge LoRA weights into base model before inference (faster on fp16/bf16)")
+    parser.add_argument("--use_4bit", action="store_true", default=False)
     parser.add_argument("--no_4bit", action="store_false", dest="use_4bit")
     parser.add_argument("--max_samples", type=int, default=0, help="0 = evaluate all 468 test pages")
     return parser.parse_args()
@@ -140,15 +171,15 @@ def main():
     out_path = Path(args.output_jsonl)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    # Set pixel resolution budget according to experiment configuration
     if args.exp_mode == "baseline_lowres_336":
         min_pixels = 16 * 28 * 28
-        max_pixels = 144 * 28 * 28  # 144 * 784 = 112,896 pixels (~336x336)
+        max_pixels = 144 * 28 * 28
     else:
-        min_pixels = 256 * 28 * 28
-        max_pixels = 896 * 28 * 28
+        min_pixels = args.min_vis_tokens * 28 * 28
+        max_pixels = args.max_vis_tokens * 28 * 28
 
     compute_dtype = detect_compute_dtype()
+    attn_impl = detect_attn_implementation()
     processor = AutoProcessor.from_pretrained(
         args.model_id, min_pixels=min_pixels, max_pixels=max_pixels
     )
@@ -162,16 +193,14 @@ def main():
             bnb_4bit_compute_dtype=compute_dtype,
         )
 
-    base_model = Qwen2VLForConditionalGeneration.from_pretrained(
-        args.model_id,
-        torch_dtype=compute_dtype,
-        quantization_config=quant_config,
-        device_map={"": 0} if torch.cuda.is_available() else "auto",
-    )
+    base_model = load_vlm_model(args.model_id, compute_dtype, quant_config, attn_impl)
 
     if args.exp_mode in ("ablation_lora_generic", "proposed_unconditioned", "proposed_controlled"):
         assert args.lora_adapter_dir, f"--lora_adapter_dir is required for {args.exp_mode}"
         model = PeftModel.from_pretrained(base_model, args.lora_adapter_dir)
+        if (args.merge_lora or not args.use_4bit) and not args.use_4bit:
+            print("[Optim] Merging LoRA adapter into base model for faster inference...")
+            model = model.merge_and_unload()
     else:
         model = base_model
     model.eval()
@@ -184,7 +213,6 @@ def main():
     if args.max_samples > 0:
         eval_rows = eval_rows[: args.max_samples]
 
-    # Resume check
     completed_ids = set()
     if out_path.exists():
         with open(out_path, "r", encoding="utf-8") as f:
@@ -210,6 +238,7 @@ def main():
                 system_prompt=row["system_prompt"],
                 user_prompt=row["prompt_short"],
                 max_new_tokens=140,
+                repetition_penalty=args.repetition_penalty,
             )
 
             detail_prompt = (
@@ -224,6 +253,7 @@ def main():
                 system_prompt=row["system_prompt"],
                 user_prompt=detail_prompt,
                 max_new_tokens=1050,
+                repetition_penalty=args.repetition_penalty,
             )
 
             result = {

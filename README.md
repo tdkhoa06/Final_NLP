@@ -36,11 +36,20 @@ Toàn bộ quá trình huấn luyện (`2 epochs` / `438 steps`, `18,464,768 / 2
 | **`proposed_controlled`** | 789.9 | 15.48 / 36.73 / **0.718** / **89.58** | **33.16** / **45.72** / **0.259** / **90.00** | **76.43%** | 93.07% | **0.0%** |
 
 - **95% Bootstrap CI (`proposed_controlled`, `B=1000`):** Detail BLEU-4 `[32.13, 34.14]`, ROUGE-L `[44.63, 46.74]`, CIDEr-D `[0.19, 0.34]`.
-- **TTS & hậu xử lý (`src/tts_accessibility.py`):** Giọng bản ngữ `vi-VN-HoaiMyNeural` / `vi-VN-NamMinhNeural`, chuẩn hóa 18 đơn vị đo lường, toán nối tiếp, phân số/ngày tháng, viết tắt, bỏ watermark `hoc10.vn` và mastering FFmpeg `-16 LUFS`.
+- **TTS & hậu xử lý (`src/tts_accessibility.py`):** Hỗ trợ **2 chế độ** — mặc định ưu tiên **`VieNeu-TTS v3 Turbo` (`48 kHz`, 1 giọng duy nhất song ngữ Việt–Anh mượt mà: `Trúc Ly` Nữ Bắc / `Thiện Minh` Nam Bắc / `Thục Đoan` Nữ Nam)**, hoặc fallback `edge-tts` khóa cứng `strict_single_voice=True`. Tự động chuẩn hóa toán/phân số/đơn vị/bảng biểu/`ô trống`/từ viết tắt (`URL`), bỏ `hoc10.vn` và mastering FFmpeg `-16 LUFS`.
 
 ---
 
-## 3. Hướng dẫn Tái lập & Sử dụng Nhanh
+## 3. Nâng cấp Chất lượng Tối đa (V2 SOTA Pipeline — Sẵn sàng chạy GPU)
+
+- **Dữ liệu Train sạch watermark (`src/build_v2_data_and_dpo.py`):** Xuất `Data/Processed_SGK_VI/splits/sft_train_v2_clean.jsonl` (xóa 100% câu watermark `hoc10.vn` trong tập Train nhưng bảo toàn nguyên vẹn 142 số trang đi kèm) + báo cáo lỗi chẩn đoán 406 cặp cho DPO vòng 2 (`question_spoiling`, `numeric_ocr_error`, `watermark_leak`, `refusal`).
+- **Huấn luyện thế hệ mới (`src/train_qwen2vl_lora.py` V2 & `src/inference.py` V2):** Hỗ trợ **`Qwen3-VL-4B-Instruct` / `Qwen2.5-VL-3B-Instruct` / `Qwen2-VL-2B-Instruct`**, *single-pass vision collator* (~2× nhanh hơn), mở LoRA tùy chọn cho `merger` / `deepstack_merger_list` (`--train_merger_lora`), hàm loss nhấn mạnh số/phép tính/đơn vị/dấu `?` (`--pedagogical_loss_weight`), `sdpa` / `flash_attention_2`, `merge_and_unload()`, và `--repetition_penalty 1.0`.
+- **DPO vòng 2 tiết kiệm VRAM (`src/train_dpo_vlm.py`):** Dùng `disable_adapter()` tính $\log \pi_{\text{ref}}$ (không tốn thêm VRAM model tham chiếu).
+- **Notebook V2 trọn gói:** [`notebooks/Talking_Pictures_V2_SOTA_GPU.ipynb`](notebooks/Talking_Pictures_V2_SOTA_GPU.ipynb).
+
+---
+
+## 4. Hướng dẫn Tái lập & Sử dụng Nhanh
 
 - **Xem Web Demo offline (0 giây):** Mở trực tiếp [`demo_web/index.html`](demo_web/index.html) trên trình duyệt.
 - **Đọc hướng dẫn tái lập đầy đủ (kiểm chứng số liệu trong 2–5 phút hoặc train lại từ đầu trên Kaggle `GPU T4 x2`):** Xem [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).

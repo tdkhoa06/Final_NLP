@@ -523,11 +523,18 @@ async def _synthesize_chunk_with_fallback(
     seg: SpeechSegment,
     fallback_voices: List[str],
     max_retries_primary: int = 6,
+    strict_single_voice: bool = True,
 ) -> Tuple[bytes, str]:
-    """Stream one segment to MP3 bytes, aggressively retrying the requested native voice first."""
+    """Stream one segment to MP3 bytes.
+
+    When `strict_single_voice=True`, never silently switches speaker identity/gender
+    on transient network errors — retries strictly on `seg.voice` for 100% single-voice consistency.
+    """
     import edge_tts
 
-    voices_to_try = [seg.voice] + [v for v in fallback_voices if v != seg.voice]
+    voices_to_try = [seg.voice] if strict_single_voice else (
+        [seg.voice] + [v for v in fallback_voices if v != seg.voice]
+    )
     last_err: Optional[Exception] = None
 
     for v_idx, v in enumerate(voices_to_try):
@@ -657,18 +664,28 @@ async def synthesize_vietnamese_tts_async(
     voice: str = "vi-VN-HoaiMyNeural",
     rate: str = "-3%",
     expressive: bool = True,
-    companion_voice: str = "vi-VN-NamMinhNeural",
+    companion_voice: Optional[str] = None,
     english_voice: Optional[str] = None,
     master_audio: bool = True,
+    strict_single_voice: bool = True,
 ) -> Dict:
-    """Synthesize native, expressive Vietnamese `.mp3` (+ optional seamless English terms)."""
+    """Synthesize native, expressive Vietnamese `.mp3` using Edge-TTS.
+
+    Defaults to `strict_single_voice=True` so one single narrator voice reads the entire
+    passage cleanly without jarring mid-sentence speaker/gender/accent switches.
+    """
     output_mp3.parent.mkdir(parents=True, exist_ok=True)
     spoken_text = normalize_text_for_vietnamese_tts(text)
 
-    # Prefer native Vietnamese voices first for Vietnamese segments; only fall back to
-    # multilingual if Microsoft's free vi-VN endpoint is completely unavailable after retries.
-    vi_fallbacks = ["vi-VN-HoaiMyNeural", "vi-VN-NamMinhNeural"]
-    en_fallbacks = ["en-US-AvaMultilingualNeural", "en-US-EmmaMultilingualNeural"]
+    if strict_single_voice:
+        eff_companion = voice
+        eff_english = None
+    else:
+        eff_companion = companion_voice or "vi-VN-NamMinhNeural"
+        eff_english = english_voice
+
+    vi_fallbacks = [voice] if strict_single_voice else ["vi-VN-HoaiMyNeural", "vi-VN-NamMinhNeural"]
+    en_fallbacks = [voice] if strict_single_voice else ["en-US-AvaMultilingualNeural", "en-US-EmmaMultilingualNeural"]
 
     t0 = time.perf_counter()
     voices_used = set()
@@ -677,8 +694,8 @@ async def synthesize_vietnamese_tts_async(
         segments = segment_for_expressive_tts(
             spoken_text,
             narrator_voice=voice,
-            companion_voice=companion_voice,
-            english_voice=english_voice,
+            companion_voice=eff_companion,
+            english_voice=eff_english,
         )
     else:
         segments = [
@@ -701,7 +718,9 @@ async def synthesize_vietnamese_tts_async(
         if idx > 0:
             await asyncio.sleep(0.28)
         fb = en_fallbacks if seg.role == "english_term" else vi_fallbacks
-        audio_bytes, used_v = await _synthesize_chunk_with_fallback(seg, fb)
+        audio_bytes, used_v = await _synthesize_chunk_with_fallback(
+            seg, fb, strict_single_voice=strict_single_voice
+        )
         voices_used.add(used_v)
         segment_items.append((audio_bytes, seg.pause_before_ms, seg.pause_after_ms))
 
@@ -746,11 +765,12 @@ def synthesize_vietnamese_tts(
     voice: str = "vi-VN-HoaiMyNeural",
     rate: str = "-3%",
     expressive: bool = True,
-    companion_voice: str = "vi-VN-NamMinhNeural",
+    companion_voice: Optional[str] = None,
     english_voice: Optional[str] = None,
     master_audio: bool = True,
+    strict_single_voice: bool = True,
 ) -> Dict:
-    """Synchronous wrapper for CLI scripts; inside Jupyter notebooks call `await synthesize_vietnamese_tts_async(...)`."""
+    """Synchronous wrapper for Edge-TTS CLI scripts (defaults to strict single-voice mode)."""
     return asyncio.run(
         synthesize_vietnamese_tts_async(
             text=text,
@@ -761,5 +781,200 @@ def synthesize_vietnamese_tts(
             companion_voice=companion_voice,
             english_voice=english_voice,
             master_audio=master_audio,
+            strict_single_voice=strict_single_voice,
         )
     )
+
+
+# ==============================================================================
+# VieNeu-TTS v3 Turbo — Studio 48 kHz Single-Voice Bilingual (VI + EN) Backend
+# ==============================================================================
+_VIENEU_ENGINE = None
+
+
+def list_vieneu_voices() -> List[Tuple[str, str]]:
+    """Return built-in VieNeu-TTS v3 Turbo `(label, voice_id)` pairs without loading GPU weights."""
+    import json
+
+    try:
+        import vieneu
+
+        vjson = Path(vieneu.__file__).parent / "assets" / "voices_v3_turbo.json"
+        if vjson.exists():
+            data = json.loads(vjson.read_text(encoding="utf-8"))
+            presets = data.get("presets", {})
+            ordered = sorted(
+                presets.items(),
+                key=lambda kv: (kv[1].get("featured") is None, kv[1].get("featured") or 0),
+            )
+            return [
+                (
+                    ("★ " if v.get("featured") is not None else "")
+                    + (f"{n} — {v['description']}" if v.get("description") else n),
+                    n,
+                )
+                for n, v in ordered
+            ]
+    except Exception:
+        pass
+    return []
+
+
+def _get_vieneu_engine(device: str = "auto", backend: str = "auto"):
+    """Lazily initialize and reuse one VieNeu-TTS v3 Turbo engine instance."""
+    global _VIENEU_ENGINE
+    if _VIENEU_ENGINE is None:
+        from vieneu import Vieneu
+
+        _VIENEU_ENGINE = Vieneu(device=device, backend=backend)
+    return _VIENEU_ENGINE
+
+
+def _master_wav_to_mp3_48k(ffmpeg_exe: str, wav_path: Path, output_mp3: Path) -> bool:
+    """Broadcast-master 48 kHz single-voice audio to warm, clear -16 LUFS 128 kbps MP3."""
+    try:
+        master_af = (
+            "highpass=f=70,"
+            "equalizer=f=210:t=q:w=1.1:g=1.4,"
+            "equalizer=f=3400:t=q:w=1.0:g=1.6,"
+            "acompressor=threshold=-21dB:ratio=2.0:attack=18:release=200:makeup=1.0dB,"
+            "loudnorm=I=-16:TP=-1.5:LRA=10"
+        )
+        subprocess.run(
+            [
+                ffmpeg_exe, "-y", "-hide_banner", "-loglevel", "error",
+                "-i", str(wav_path),
+                "-af", master_af,
+                "-ar", "48000", "-ac", "1", "-b:a", "128k",
+                str(output_mp3),
+            ],
+            check=True,
+        )
+        return output_mp3.exists() and output_mp3.stat().st_size > 0
+    except Exception:
+        return False
+
+
+def _prepare_text_for_vieneu(text: str) -> str:
+    """Normalize math/units/dates/acronyms/tables while keeping original English spelling intact."""
+    # VieNeu-TTS v3 Turbo handles native bilingual VI-EN code-switching on ONE voice!
+    spoken = normalize_text_for_vietnamese_tts(text, strip_scan_watermark=True)
+    # Turn table cell separators ("|") into natural spoken pauses and separate quoted rows cleanly
+    spoken = re.sub(r"\s*\|\s*", ", ", spoken)
+    spoken = re.sub(r"([\"”])\s+([\"“])", r"\1. \2", spoken)
+    # Strip quotes around short numbers/table labels (`"12", "45"` prevents `sea-g2p` reading `",` as "phẩy phẩy")
+    spoken = re.sub(r'["“”]([^"“”]{1,38})["“”]', r"\1", spoken)
+    # Expand bare table "?" cells (e.g. `, ?, ?, ?` or `,?,?,?`) so blind students hear every empty slot
+    for _ in range(8):
+        spoken = re.sub(r"([,:])\s*\?(?=\s*[,.\s]|$)", r"\1 ô trống", spoken)
+    spoken = re.sub(r"\bô trống\s+(?=(?:Số|Bài|Câu)\b)", "ô trống. ", spoken)
+    # Collapse repeated commas or trailing punctuation artifacts
+    spoken = re.sub(r"(?:,\s*){2,}", ", ", spoken)
+    # Break dense semicolon exercises into natural breathing sentences for engaging pacing
+    spoken = re.sub(r";\s+", ". ", spoken)
+    # Pronounce web acronym URL naturally in Vietnamese IT lessons (verified against sea-g2p "u giờ lờ")
+    spoken = re.sub(r"\bURL\b", "iu a eo", spoken)
+    spoken = re.sub(r"\s+([.,;:!?])", r"\1", spoken)
+    spoken = re.sub(r"\s{2,}", " ", spoken).strip()
+    return spoken
+
+
+def synthesize_vieneu_single_voice(
+    text: str,
+    output_path: Path,
+    voice: str = "Trúc Ly",
+    ref_audio: Optional[Path] = None,
+    temperature: float = 0.72,
+    top_k: int = 25,
+    top_p: float = 0.92,
+    repetition_penalty: float = 1.18,
+    max_chars: int = 240,
+    master_audio: bool = True,
+    device: str = "auto",
+    backend: str = "auto",
+    apply_watermark: bool = False,
+) -> Dict:
+    """Generate cohesive 48 kHz bilingual VI+EN speech with ONE single consistent voice.
+
+    Args:
+        voice: Built-in VieNeu preset name (e.g. "Trúc Ly", "Ngọc Linh", "Thiện Minh", "Thục Đoan").
+        ref_audio: Optional 3–8 s clean WAV clip to clone a single custom voice instead of a preset.
+    """
+    import soundfile as sf
+
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    spoken_text = _prepare_text_for_vieneu(text)
+
+    t0 = time.perf_counter()
+    engine = _get_vieneu_engine(device=device, backend=backend)
+
+    # Whole-passage synthesis preserves natural prosody, breathing, and identical speaker timbre
+    wav = engine.infer(
+        text=spoken_text,
+        voice=None if ref_audio is not None else voice,
+        ref_audio=str(ref_audio) if ref_audio is not None else None,
+        denoise=True,
+        temperature=temperature,
+        top_k=top_k,
+        top_p=top_p,
+        repetition_penalty=repetition_penalty,
+        max_chars=max_chars,
+        apply_watermark=apply_watermark,
+    )
+    sr = getattr(engine, "sample_rate", 48_000)
+
+    mastered = False
+    if output_path.suffix.lower() == ".mp3":
+        with tempfile.TemporaryDirectory(prefix="vieneu_master_") as tmp_dir:
+            tmp_wav = Path(tmp_dir) / "raw_48k.wav"
+            sf.write(str(tmp_wav), wav, sr)
+            ffmpeg_exe = _find_ffmpeg_exe() if master_audio else None
+            if ffmpeg_exe:
+                mastered = _master_wav_to_mp3_48k(ffmpeg_exe, tmp_wav, output_path)
+            if not mastered:
+                # Fallback: save lossless WAV next to requested path if ffmpeg missing
+                wav_fallback = output_path.with_suffix(".wav")
+                sf.write(str(wav_fallback), wav, sr)
+                output_path = wav_fallback
+    else:
+        sf.write(str(output_path), wav, sr)
+
+    elapsed = round(time.perf_counter() - t0, 3)
+    duration_sec = round(len(wav) / float(sr), 2) if sr else 0.0
+    return {
+        "engine": f"VieNeu-TTS-v3-Turbo ({getattr(engine, 'backend', backend)})",
+        "output_path": str(output_path),
+        "voice_requested": str(ref_audio) if ref_audio is not None else voice,
+        "voices_used": [str(ref_audio) if ref_audio is not None else voice],
+        "strict_single_voice": True,
+        "sample_rate": sr,
+        "duration_sec": duration_sec,
+        "mastered_with_ffmpeg": mastered,
+        "spoken_word_count": len(spoken_text.split()),
+        "audio_size_bytes": output_path.stat().st_size,
+        "tts_latency_sec": elapsed,
+        "spoken_text": spoken_text,
+    }
+
+
+def synthesize_best_single_voice(
+    text: str,
+    output_mp3: Path,
+    voice: str = "Trúc Ly",
+    edge_fallback_voice: str = "vi-VN-HoaiMyNeural",
+    **kwargs,
+) -> Dict:
+    """Preferred entry point: VieNeu-TTS v3 Turbo 48 kHz single-voice, else strict single-voice Edge-TTS."""
+    try:
+        import vieneu  # noqa: F401
+
+        return synthesize_vieneu_single_voice(text=text, output_path=output_mp3, voice=voice, **kwargs)
+    except Exception:
+        return synthesize_vietnamese_tts(
+            text=text,
+            output_mp3=output_mp3,
+            voice=edge_fallback_voice,
+            expressive=True,
+            strict_single_voice=True,
+        )
