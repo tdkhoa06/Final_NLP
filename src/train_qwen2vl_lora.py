@@ -80,6 +80,21 @@ def detect_attn_implementation() -> str:
     return "sdpa"
 
 
+def pixel_factor_for_model(model_id: str) -> int:
+    """Qwen3-VL uses 16x2=32 px/token; Qwen2-VL & Qwen2.5-VL use 14x2=28 px/token."""
+    return 32 if "qwen3" in model_id.lower() else 28
+
+
+def load_vlm_processor(model_id: str, min_pixels: int, max_pixels: int):
+    """Instantiate AutoProcessor with proper dynamic-resolution bounds across Qwen2/2.5/3-VL."""
+    try:
+        return AutoProcessor.from_pretrained(model_id, min_pixels=min_pixels, max_pixels=max_pixels)
+    except TypeError:
+        return AutoProcessor.from_pretrained(
+            model_id, size={"shortest_edge": min_pixels, "longest_edge": max_pixels}
+        )
+
+
 def load_vlm_model(model_id: str, compute_dtype: torch.dtype, quant_config: Optional[BitsAndBytesConfig], attn_impl: str):
     """Load Qwen2-VL, Qwen2.5-VL, or Qwen3-VL seamlessly across transformers versions."""
     kwargs: Dict[str, Any] = {
@@ -337,18 +352,15 @@ def main():
     compute_dtype = detect_compute_dtype()
     attn_impl = detect_attn_implementation()
     use_bf16 = compute_dtype == torch.bfloat16
-    min_pixels = args.min_vis_tokens * 28 * 28
-    max_pixels = args.max_vis_tokens * 28 * 28
+    px_unit = pixel_factor_for_model(args.model_id)
+    min_pixels = args.min_vis_tokens * px_unit * px_unit
+    max_pixels = args.max_vis_tokens * px_unit * px_unit
 
     print("=== Qwen-VL LoRA Fine-Tuning (V2) ===")
-    print(f"Model: {args.model_id} | 4-bit QLoRA: {args.use_4bit} | dtype: {compute_dtype} | attn: {attn_impl}")
+    print(f"Model: {args.model_id} | 4-bit QLoRA: {args.use_4bit} | dtype: {compute_dtype} | attn: {attn_impl} | px/tok: {px_unit}x{px_unit}")
     print(f"Visual Budget: [{args.min_vis_tokens}, {args.max_vis_tokens}] | Merger LoRA: {args.train_merger_lora} | PedWeight: {args.pedagogical_loss_weight}")
 
-    processor = AutoProcessor.from_pretrained(
-        args.model_id,
-        min_pixels=min_pixels,
-        max_pixels=max_pixels,
-    )
+    processor = load_vlm_processor(args.model_id, min_pixels=min_pixels, max_pixels=max_pixels)
 
     quant_config = None
     if args.use_4bit:

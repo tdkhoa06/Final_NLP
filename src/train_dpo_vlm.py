@@ -33,6 +33,8 @@ from src.train_qwen2vl_lora import (
     detect_compute_dtype,
     find_assistant_start_index,
     load_vlm_model,
+    load_vlm_processor,
+    pixel_factor_for_model,
 )
 
 
@@ -115,10 +117,11 @@ def main():
 
     compute_dtype = detect_compute_dtype()
     attn_impl = detect_attn_implementation()
-    processor = AutoProcessor.from_pretrained(
+    px_unit = pixel_factor_for_model(args.model_id)
+    processor = load_vlm_processor(
         args.model_id,
-        min_pixels=args.min_vis_tokens * 28 * 28,
-        max_pixels=args.max_vis_tokens * 28 * 28,
+        min_pixels=args.min_vis_tokens * px_unit * px_unit,
+        max_pixels=args.max_vis_tokens * px_unit * px_unit,
     )
     header_ids = processor.tokenizer.encode("<|im_start|>assistant\n", add_special_tokens=False)
 

@@ -50,6 +50,20 @@ def detect_attn_implementation() -> str:
     return "sdpa"
 
 
+def pixel_factor_for_model(model_id: str) -> int:
+    """Qwen3-VL uses 16x2=32 px/token; Qwen2-VL & Qwen2.5-VL use 14x2=28 px/token."""
+    return 32 if "qwen3" in model_id.lower() else 28
+
+
+def load_vlm_processor(model_id: str, min_pixels: int, max_pixels: int):
+    try:
+        return AutoProcessor.from_pretrained(model_id, min_pixels=min_pixels, max_pixels=max_pixels)
+    except TypeError:
+        return AutoProcessor.from_pretrained(
+            model_id, size={"shortest_edge": min_pixels, "longest_edge": max_pixels}
+        )
+
+
 def load_vlm_model(model_id: str, compute_dtype: torch.dtype, quant_config: Optional[BitsAndBytesConfig], attn_impl: str):
     kwargs: Dict[str, Any] = {
         "torch_dtype": compute_dtype,
@@ -171,18 +185,17 @@ def main():
     out_path = Path(args.output_jsonl)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
+    px_unit = pixel_factor_for_model(args.model_id)
     if args.exp_mode == "baseline_lowres_336":
-        min_pixels = 16 * 28 * 28
-        max_pixels = 144 * 28 * 28
+        min_pixels = 16 * px_unit * px_unit
+        max_pixels = 144 * px_unit * px_unit
     else:
-        min_pixels = args.min_vis_tokens * 28 * 28
-        max_pixels = args.max_vis_tokens * 28 * 28
+        min_pixels = args.min_vis_tokens * px_unit * px_unit
+        max_pixels = args.max_vis_tokens * px_unit * px_unit
 
     compute_dtype = detect_compute_dtype()
     attn_impl = detect_attn_implementation()
-    processor = AutoProcessor.from_pretrained(
-        args.model_id, min_pixels=min_pixels, max_pixels=max_pixels
-    )
+    processor = load_vlm_processor(args.model_id, min_pixels=min_pixels, max_pixels=max_pixels)
 
     quant_config: Optional[BitsAndBytesConfig] = None
     if args.use_4bit:
