@@ -44,22 +44,75 @@ _CONSEC_LOOP_RE = re.compile(
 
 
 def collapse_repetition_loops(text: str) -> Tuple[str, bool]:
-    """Collapse back-to-back greedy VLM repetition loops (e.g. `nồi đựng dầu` x100 -> 1x)."""
-    # Also catch comma/space-separated repeated exact short clauses (>= 3x consecutively)
+    """Collapse short AND long (2..45-word) consecutive VLM greedy repetition loops + dangling tails.
+
+    Catches both tight loops (`nồi đựng dầu` x100) and long alternating cycles
+    (`"Cây bọ xanh lá xanh đậm", "Cây bọ xanh lá xanh nhạt"` x50; `khớp cổ, ...` x33).
+    """
+    orig = text
+    # Pass 1: regex for tight 2..12-token repeating spans (preserves text after non-terminal loops)
     out = _CONSEC_LOOP_RE.sub(r"\1", text)
+
+    # Pass 2: general token-level long-cycle detector (period L = 2..45 words repeated >= 3x consecutively)
+    # Match exact character spans using token offsets so punctuation & diacritics stay intact.
+    matches = list(re.finditer(r"[\wÀ-ỹ]+", out))
+    toks = [m.group(0).lower() for m in matches]
+    n = len(toks)
+    cut_char = None
+    if n >= 12:
+        for i in range(n - 5):
+            # Try cycle lengths from short to long; skip trivial single-word filler
+            max_L = min(45, (n - i) // 3)
+            for L in range(2, max_L + 1):
+                pat = toks[i : i + L]
+                if toks[i + L : i + 2 * L] == pat and toks[i + 2 * L : i + 3 * L] == pat:
+                    # Keep the first clean cycle; cut starting at the 2nd repeat
+                    cut_char = matches[i + L].start()
+                    break
+            if cut_char is not None:
+                break
+    if cut_char is not None:
+        head = out[:cut_char].rstrip(" ,;:-→\"“”'")
+        # Snap cleanly back to the last complete sentence or close cleanly if we have enough context
+        if head and head[-1] not in ".!?\"”)]":
+            head += "."
+        out = head
+
     out = re.sub(r"\s{2,}", " ", out).strip()
-    return out, (out != text)
+    return out, (out != orig)
+
+
+def trim_dangling_tail(text: str) -> Tuple[str, bool]:
+    """If an output was truncated mid-sentence (`...một căn phòng có bàn`), snap back to last complete sentence."""
+    s = (text or "").strip()
+    if len(s.split()) < 60:
+        return s, False
+    if s and s[-1] in ".!?\"”)]":
+        return s, False
+    # Look for last sentence terminator in the final 35% of the text
+    cut_search_start = int(len(s) * 0.55)
+    m_all = list(re.finditer(r'[.!?](?:["”\)\]]+)?(?=\s|$)', s[cut_search_start:]))
+    if m_all:
+        end_pos = cut_search_start + m_all[-1].end()
+        return s[:end_pos].strip(), True
+    return s, False
 
 
 def detect_ngram_loop(text: str, n: int = 5, max_repeats: int = 4) -> bool:
-    """Detect REAL consecutive greedy VLM decoding loops (avoids flagging normal multi-panel layouts)."""
+    """Detect REAL consecutive greedy VLM decoding loops (2..45-word cycles repeated >= 3x)."""
     if _CONSEC_LOOP_RE.search(text or ""):
         return True
     toks = _WORD_RE.findall((text or "").lower())
-    if len(toks) < 20:
+    total = len(toks)
+    if total >= 12:
+        for i in range(total - 5):
+            max_L = min(45, (total - i) // 3)
+            for L in range(2, max_L + 1):
+                if toks[i : i + L] == toks[i + L : i + 2 * L] == toks[i + 2 * L : i + 3 * L]:
+                    return True
+    if total < 20:
         return False
-    cnt = Counter(tuple(toks[i : i + n]) for i in range(len(toks) - n + 1))
-    # Only flag non-consecutive n-gram if extreme (>=12x on one page, never normal "dưới hình ảnh này là")
+    cnt = Counter(tuple(toks[i : i + n]) for i in range(total - n + 1))
     return (cnt.most_common(1)[0][1] if cnt else 0) >= 12
 
 
@@ -112,11 +165,18 @@ def smart_clean_caption(text: str, granularity: str = "detail") -> Tuple[str, Li
             out = f4
             applied.append("fix_quang_duong")
 
-    # 6. Auto-collapse consecutive greedy VLM repetition loops (protects blind listeners from stuck loops!)
+    # 6. Auto-collapse consecutive short AND long (2..45w) greedy VLM repetition loops
     dedup_loop, loop_fixed = collapse_repetition_loops(out)
     if loop_fixed:
         out = dedup_loop
         applied.append("collapse_repetition_loop")
+
+    # 6b. For DETAIL outputs truncated mid-sentence by max_new_tokens, snap cleanly to last complete sentence
+    if granularity == "detail":
+        snapped, was_snapped = trim_dangling_tail(out)
+        if was_snapped:
+            out = snapped
+            applied.append("trim_truncated_tail")
 
     # 7. Strip duplicate trailing pipe or broken spaces before punctuation
     cleaned_tail = re.sub(r"\s*\|\s*$", "", out)

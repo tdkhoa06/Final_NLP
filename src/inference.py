@@ -169,6 +169,9 @@ def parse_args():
     parser.add_argument("--output_jsonl", type=str, required=True)
     parser.add_argument("--min_vis_tokens", type=int, default=256)
     parser.add_argument("--max_vis_tokens", type=int, default=896)
+    parser.add_argument("--max_new_tokens_short", type=int, default=160)
+    parser.add_argument("--max_new_tokens_detail", type=int, default=1536,
+                        help="1536 prevents cutting long ~770-word Vietnamese 4 / Ethics 1 descriptions mid-sentence")
     parser.add_argument("--repetition_penalty", type=float, default=1.0,
                         help="1.0 avoids penalizing valid repeated digits/units (pass 1.08 to reproduce V7)")
     parser.add_argument("--merge_lora", action="store_true", default=False,
@@ -251,7 +254,7 @@ def main():
                 pil_img=pil_img,
                 system_prompt=row["system_prompt"],
                 user_prompt=row["prompt_short"],
-                max_new_tokens=140,
+                max_new_tokens=args.max_new_tokens_short,
                 repetition_penalty=args.repetition_penalty,
             )
 
@@ -266,7 +269,7 @@ def main():
                 pil_img=pil_img,
                 system_prompt=row["system_prompt"],
                 user_prompt=detail_prompt,
-                max_new_tokens=1050,
+                max_new_tokens=args.max_new_tokens_detail,
                 repetition_penalty=args.repetition_penalty,
             )
 

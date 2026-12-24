@@ -323,6 +323,10 @@
         <h2>Phân tích lát cắt 4 môn học (Proposed Controlled vs Unconditioned)</h2>
         <div style="overflow-x:auto;"><table id="subjectTable"></table></div>
       </div>
+      <div class="card" id="smartGuardCard" style="display:none;">
+        <h2>Kiểm định Smart Pedagogical Guard trên 468 trang Test V7</h2>
+        <div id="smartGuardSummary" style="font-size:0.9rem;"></div>
+      </div>
     </section>
 
     <!-- TAB 3 -->
@@ -587,6 +591,21 @@
         });
       });
       document.getElementById("subjectTable").innerHTML = sHtml + "</tbody>";
+
+      if (D.smart_guard) {
+        const sg = D.smart_guard;
+        document.getElementById("smartGuardCard").style.display = "block";
+        const ib = sg.issues_before || {}, ia = sg.issues_after || {}, ra = sg.rules_applied || {};
+        document.getElementById("smartGuardSummary").innerHTML = `
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:8px;">
+            <div class="m-card best"><div class="m-stats">Điểm tuân thủ (0–100)</div><div style="font-size:1.25rem;font-weight:700;color:var(--navy);">${sg.mean_compliance_before} → ${sg.mean_compliance_after}</div></div>
+            <div class="m-card"><div class="m-stats">Rò hoc10.vn</div><div style="font-size:1.25rem;font-weight:700;color:var(--good);">${ib.watermark_leak || 0} → ${ia.watermark_leak || 0}</div></div>
+            <div class="m-card"><div class="m-stats">Vòng lặp greedy (2–45 từ)</div><div style="font-size:1.25rem;font-weight:700;color:var(--navy);">${ib.repetition_loop || 0} → ${ia.repetition_loop || 0}</div></div>
+            <div class="m-card"><div class="m-stats">Cụt giữa câu</div><div style="font-size:1.25rem;font-weight:700;color:var(--navy);">${ib.possible_truncation || 0} → ${ia.possible_truncation || 0}</div></div>
+          </div>
+          <p style="font-size:0.82rem;color:var(--muted);margin:10px 0 0;">Đã áp dụng: xóa watermark (${ra.strip_hoc10_watermark || 0}), cắt lặp (${ra.collapse_repetition_loop || 0}), chốt câu cụt (${ra.trim_truncated_tail || 0}), sửa khoảng trắng (${ra.fix_label_digit_space || 0}), sửa dấu ngữ cảnh toán (${(ra.fix_so_lon_math_ctx || 0) + (ra.fix_gap_may_lan || 0) + (ra.fix_quang_duong || 0)}). Còn gắn cờ rà soát: <b>${sg.pages_flagged_for_review}/468</b> trang.</p>
+        `;
+      }
     }
 
     function renderAudio() {

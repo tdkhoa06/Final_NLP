@@ -188,7 +188,7 @@ def run_stage2_caption(args) -> None:
             )
             pred_detail, lat_d, _ = generate_caption(
                 model, processor, pil_img, row["system_prompt"], detail_prompt,
-                max_new_tokens=1050, repetition_penalty=args.repetition_penalty,
+                max_new_tokens=1536, repetition_penalty=args.repetition_penalty,
             )
             out_f.write(
                 json.dumps(

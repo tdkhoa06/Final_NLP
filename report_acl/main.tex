@@ -110,7 +110,7 @@ Worldwide, millions of learners with moderate-to-severe vision impairment requir
 Applying general Vision-Language Models (VLMs) to Vietnamese textbooks reveals three bottlenecks: (1) fixed low-resolution encoders ($224^2$--$336^2$) squash portrait pages and blur tone diacritics; (2) zero-shot VLMs frequently \textit{solve} student exercises rather than preserving \texttt{?} blanks; and (3) cross-publisher annotator verbosity shifts (272 vs.\ 743 mean words) destabilize unconstrained decoding. Our contributions are threefold:
 \begin{itemize}
     \item \textbf{Leakage-Free Benchmark Audit:} From 2,589 scans across 20 books, we remove 5 blank pages and 1 cross-book SHA-256 duplicate colophon, yielding 2,583 unique pages split strictly by book with 0\% image/series leakage.
-    \item \textbf{Multi-Granularity QLoRA:} We adapt Qwen2-VL-2B-Instruct \cite{wang2024qwen2vl} via QLoRA \cite{hu2022lora,dettmers2023qlora} over $[256, 896]$ visual tokens, verbosity-conditioned SFT (20\% dropout), and an assistive Vietnamese TTS normalizer.
+    \item \textbf{Multi-Granularity QLoRA:} We adapt Qwen2-VL-2B-Instruct \cite{wang2024qwen2vl} via QLoRA \cite{hu2022lora,dettmers2023qlora} over $[256, 896]$ visual tokens, conditioned SFT (20\% dropout), and math-aware TTS normalization.
     \item \textbf{Pedagogical Evaluation Suite:} Alongside 95\% bootstrap confidence intervals on BLEU-4, ROUGE-L, CIDEr-D, and BERTScore-F1, we evaluate Numeric OCR Recall, Non-Spoiling Question Preservation, subject-slice robustness, and an 80-page accessibility rubric.
 \end{itemize}
 
@@ -331,5 +331,8 @@ VieNeu \vi{Thục Đoan} (48k, Yes) & Math+IT & 22.5 & 10.4 & \textbf{88.9} \\
 \caption{Synthetic handheld-camera robustness suite applied to unseen Test pages (blank-page guard: 0/25 false positives across all conditions).}
 \label{fig:robustness}
 \end{figure}
+
+\noindent\textbf{Smart Pedagogical Guard \& Negative OCR Result.}
+Auditing all 468 V7 \mdetail{} outputs with our rule-based \texttt{smart\_caption\_guard.py} revealed 102 \texttt{hoc10.vn} leaks, 26 consecutive greedy repetition loops (e.g., Math~3 p.~102: 827w $\rightarrow$ 100w; Ethics~1 p.~23: 696w $\rightarrow$ 338w), and 71 mid-sentence cutoffs at \texttt{max\_new\_tokens=1050}. Applying watermark stripping, long-cycle loop collapse (2--45w cycles), sentence-boundary tail snapping, and context-gated Vietnamese math fixes (\textit{``\vi{Số lợn}''} $\rightarrow$ \textit{``\vi{Số lớn}''} while preserving animal \textit{``\vi{con lợn}''}) lifts accessibility compliance from \textbf{92.71 $\rightarrow$ 98.66/100} (\texttt{hoc10.vn}: 102 $\rightarrow$ 0, truncations: 71 $\rightarrow$ 1, loops: 26 $\rightarrow$ 3; flagged pages: 31/468). Separately, our V2/V3 code raises \texttt{max\_new\_tokens\_detail} to 1,536 to prevent cutoffs at decoding time. Finally, testing untuned \texttt{PaddleOCR-VL-1.5} base (0.9B, BF16, 3.47\,GB VRAM) on 5 unseen Test pages yielded severe Vietnamese diacritic errors (42.1\% numeric recall on Math~3 p.~83 vs.\ 80.7\% for fine-tuned Qwen2-VL-2B V7), confirming generic untuned OCR should \textit{not} replace fine-tuned VLMs without Vietnamese adaptation.
 
 \end{document}

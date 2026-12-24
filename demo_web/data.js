@@ -1211,5 +1211,34 @@ window.DEMO_DATA = {
         "asr_transcript": "Tài 1, ôm tạp về số và phép tính tính nhẩm 1 phần 2m cộng 1 phần 4m bằng 3 phần 4m, 1 ngìn găm cộng 2.500g bằng ô trống chấm hỏi găm 12,3 bằng ô trống chấm hỏi găm. Mỗi ngày em uống 1 lít sửa và đi bộ khoảng 2-3km. Diện tích hình vuông là 24cm vuông, số chấm hỏi 15 trừ ô trống chấm hỏi bằng 7. Bài 2, thực hành sách giáo khoa tin học 4 em mở scratch hoặc powerpoint trên window Truy cặp Google Chrome để xem video hướng dẫn và nhập URL. Khi gõ sai chữ, em nhấn phíng Backspace hoặc Delete, muốn viết hoa thì bật Caps Lock rồi nhấn Enter. Cô giáo dặn, các em nhớ liền tập đúng từ thế để bảo vệ Mac nhé. Em đã biết cách mở tẹp bài tập trên máy tính chưa?"
       }
     ]
+  },
+  "smart_guard": {
+    "input_jsonl": "D:\\HK1-Year3\\NLP\\FINAL_PROJECT\\outputs\\predictions\\proposed_controlled.jsonl",
+    "output_jsonl": "D:\\HK1-Year3\\NLP\\FINAL_PROJECT\\outputs\\predictions\\proposed_controlled_smart.jsonl",
+    "total_pages": 468,
+    "mean_compliance_before": 92.71,
+    "mean_compliance_after": 98.66,
+    "issues_before": {
+      "possible_truncation": 71,
+      "repetition_loop": 26,
+      "possible_question_spoiling": 26,
+      "watermark_leak": 102
+    },
+    "issues_after": {
+      "possible_question_spoiling": 27,
+      "repetition_loop": 3,
+      "possible_truncation": 1
+    },
+    "rules_applied": {
+      "trim_truncated_tail": 58,
+      "collapse_repetition_loop": 23,
+      "cleanup_punctuation": 18,
+      "strip_hoc10_watermark": 102,
+      "fix_so_lon_math_ctx": 1,
+      "fix_gap_may_lan": 1,
+      "fix_quang_duong": 1,
+      "fix_label_digit_space": 15
+    },
+    "pages_flagged_for_review": 31
   }
 };
