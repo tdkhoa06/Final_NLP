@@ -23,20 +23,22 @@
 % =========================================================================
 % EXPERIMENTAL RESULT MACROS (Auto-filled by src/fill_paper_results.py)
 % =========================================================================
-\newcommand{\DriveRepoURL}{\url{https://drive.google.com/drive/folders/YOUR_PROJECT_FOLDER_ID}}
+\newcommand{\DriveRepoURL}{\url{https://github.com/tdkhoa06/Final_NLP}}
+% Add shared Google Drive folder URL here before final submission:
+% \newcommand{\DriveFolderURL}{\url{https://drive.google.com/drive/folders/YOUR_PROJECT_FOLDER_ID}}
 
 % Short Caption Metrics: {BLEU-4}{ROUGE-L}{CIDEr-D}{BERTScore-F1}
-\newcommand{\BOneShortB}{--} \newcommand{\BOneShortR}{--} \newcommand{\BOneShortC}{--} \newcommand{\BOneShortBS}{--}
-\newcommand{\BTwoShortB}{--} \newcommand{\BTwoShortR}{--} \newcommand{\BTwoShortC}{--} \newcommand{\BTwoShortBS}{--}
-\newcommand{\AblShortB}{--}  \newcommand{\AblShortR}{--}  \newcommand{\AblShortC}{--}  \newcommand{\AblShortBS}{--}
-\newcommand{\PropUShortB}{--}\newcommand{\PropUShortR}{--}\newcommand{\PropUShortC}{--}\newcommand{\PropUShortBS}{--}
+\newcommand{\BOneShortB}{3.12} \newcommand{\BOneShortR}{16.93} \newcommand{\BOneShortC}{0.009} \newcommand{\BOneShortBS}{84.80}
+\newcommand{\BTwoShortB}{3.91} \newcommand{\BTwoShortR}{18.96} \newcommand{\BTwoShortC}{0.020} \newcommand{\BTwoShortBS}{85.60}
+\newcommand{\AblShortB}{15.73}  \newcommand{\AblShortR}{36.75}  \newcommand{\AblShortC}{0.657}  \newcommand{\AblShortBS}{89.53}
+\newcommand{\PropUShortB}{15.48}\newcommand{\PropUShortR}{36.73}\newcommand{\PropUShortC}{0.718}\newcommand{\PropUShortBS}{89.58}
 
 % Detail Caption Metrics: {BLEU-4}{ROUGE-L}{CIDEr-D}{BERTScore-F1}{NumRec%}{QKeep%}
-\newcommand{\BOneDetB}{--} \newcommand{\BOneDetR}{--} \newcommand{\BOneDetC}{--} \newcommand{\BOneDetBS}{--} \newcommand{\BOneDetNum}{--} \newcommand{\BOneDetQ}{--}
-\newcommand{\BTwoDetB}{--} \newcommand{\BTwoDetR}{--} \newcommand{\BTwoDetC}{--} \newcommand{\BTwoDetBS}{--} \newcommand{\BTwoDetNum}{--} \newcommand{\BTwoDetQ}{--}
-\newcommand{\AblDetB}{--}  \newcommand{\AblDetR}{--}  \newcommand{\AblDetC}{--}  \newcommand{\AblDetBS}{--}  \newcommand{\AblDetNum}{--}  \newcommand{\AblDetQ}{--}
-\newcommand{\PropUDetB}{--}\newcommand{\PropUDetR}{--}\newcommand{\PropUDetC}{--}\newcommand{\PropUDetBS}{--}\newcommand{\PropUDetNum}{--}\newcommand{\PropUDetQ}{--}
-\newcommand{\PropCDetB}{--}\newcommand{\PropCDetR}{--}\newcommand{\PropCDetC}{--}\newcommand{\PropCDetBS}{--}\newcommand{\PropCDetNum}{--}\newcommand{\PropCDetQ}{--}
+\newcommand{\BOneDetB}{0.86} \newcommand{\BOneDetR}{6.49} \newcommand{\BOneDetC}{0.002} \newcommand{\BOneDetBS}{78.10} \newcommand{\BOneDetNum}{16.2} \newcommand{\BOneDetQ}{31.9}
+\newcommand{\BTwoDetB}{10.53} \newcommand{\BTwoDetR}{20.14} \newcommand{\BTwoDetC}{0.022} \newcommand{\BTwoDetBS}{83.23} \newcommand{\BTwoDetNum}{59.2} \newcommand{\BTwoDetQ}{88.9}
+\newcommand{\AblDetB}{32.90}  \newcommand{\AblDetR}{45.53}  \newcommand{\AblDetC}{0.164}  \newcommand{\AblDetBS}{89.87}  \newcommand{\AblDetNum}{73.0}  \newcommand{\AblDetQ}{95.5}
+\newcommand{\PropUDetB}{31.39}\newcommand{\PropUDetR}{42.08}\newcommand{\PropUDetC}{0.161}\newcommand{\PropUDetBS}{89.06}\newcommand{\PropUDetNum}{76.3}\newcommand{\PropUDetQ}{96.7}
+\newcommand{\PropCDetB}{33.16}\newcommand{\PropCDetR}{45.72}\newcommand{\PropCDetC}{0.259}\newcommand{\PropCDetBS}{90.00}\newcommand{\PropCDetNum}{76.4}\newcommand{\PropCDetQ}{93.1}
 
 \title{Talking Pictures for the Blind: Multi-Granularity Vietnamese Textbook Image Captioning via Dynamic-Resolution VLM Adaptation}
 
@@ -51,7 +53,7 @@
 \maketitle
 
 \begin{abstract}
-Visually impaired elementary students face steep accessibility barriers in modern textbooks, where pedagogical meaning couples dense Vietnamese typography, multi-panel illustrations, and fill-in-the-blank exercises (\texttt{?}). Generic captioners trained on natural scenes distort fine diacritics at low fixed resolutions and overwhelm blind listeners with unstructured prose. Grounded in cognitive accessibility theory, we formulate \textit{Multi-Granularity Vietnamese Textbook Image Captioning}, mapping a page scan to both a concise overview (\mshort{}) and an on-demand comprehensive description (\mdetail{}) paired with neural Text-to-Speech (TTS). We audit 2,589 raw scans across 20 Vietnamese textbooks (Grades 1--4), constructing a 2,583-page (5,166-pair) leakage-free stratified book-level split. We adapt Qwen2-VL-2B-Instruct via LLM-targeted 4-bit QLoRA (18.46M / 0.829\% trainable parameters) with bounded dynamic visual token budgeting ($[256, 896]$ tokens), verbosity-conditioned prompting with 20\% generic dropout, assistant-only loss masking, and an assistive TTS normalizer. We establish a controlled evaluation protocol against fixed-resolution ($336^2$) and zero-shot baselines across BLEU-4, ROUGE-L, CIDEr-D, BERTScore-F1, numeric OCR recall, non-spoiling blank preservation, and an 80-page accessibility rubric.
+Visually impaired elementary students face steep accessibility barriers in modern textbooks, where pedagogical meaning couples dense Vietnamese typography, multi-panel illustrations, and fill-in-the-blank exercises (\texttt{?}). Generic captioners distort fine diacritics at low fixed resolutions and overwhelm blind listeners with unstructured prose. Grounded in cognitive accessibility theory, we formulate \textit{Multi-Granularity Vietnamese Textbook Image Captioning}, mapping a page scan to a concise overview (\mshort{}) and an on-demand description (\mdetail{}) paired with assistive Text-to-Speech (TTS). Auditing 2,589 scans across 20 textbooks (Grades 1--4) yields a 2,583-page (5,166-pair) leakage-free book-level split. We adapt Qwen2-VL-2B-Instruct via LLM-targeted 4-bit QLoRA (18.46M / 0.829\% trainable parameters) with bounded dynamic visual tokens ($[256, 896]$), verbosity-conditioned prompting with 20\% generic dropout, assistant-only loss masking, and a Vietnamese math-aware TTS normalizer. On 468 unseen test pages, dynamic resolution slashes low-res refusal failures from 59.4\% to 0.4\% (+43.0 pp numeric OCR recall). Our Multi-Granularity LoRA eliminates refusals (0.0\%), reaches 0.718 \mshort{} CIDEr-D (vs.\ 0.020 zero-shot), 33.16 \mdetail{} BLEU-4, 45.72 ROUGE-L, 90.00 BERTScore-F1, 76.4\% numeric recall, and 93.1\% non-spoiling \texttt{?} preservation (96.7\% unconditioned), outperforming generic-prompt LoRA by +57.9\% \mdetail{} CIDEr-D (0.259 vs.\ 0.164) and +3.4 pp numeric recall.
 \end{abstract}
 
 \section{Introduction}
@@ -108,7 +110,7 @@ Worldwide, millions of learners with moderate-to-severe vision impairment requir
 Applying general Vision-Language Models (VLMs) to Vietnamese textbooks reveals three bottlenecks: (1) fixed low-resolution encoders ($224^2$--$336^2$) squash portrait pages and blur tone diacritics; (2) zero-shot VLMs frequently \textit{solve} student exercises rather than preserving \texttt{?} blanks; and (3) cross-publisher annotator verbosity shifts (272 vs.\ 743 mean words) destabilize unconstrained decoding. Our contributions are threefold:
 \begin{itemize}
     \item \textbf{Leakage-Free Benchmark Audit:} From 2,589 scans across 20 books, we remove 5 blank pages and 1 cross-book SHA-256 duplicate colophon, yielding 2,583 unique pages split strictly by book with 0\% image/series leakage.
-    \item \textbf{Multi-Granularity Dynamic-Res QLoRA:} We adapt Qwen2-VL-2B-Instruct \cite{wang2024qwen2vl} via QLoRA \cite{hu2022lora,dettmers2023qlora} over $[256, 896]$ visual tokens, verbosity-conditioned SFT with 20\% generic dropout, and an assistive Vietnamese TTS post-processor.
+    \item \textbf{Multi-Granularity QLoRA:} We adapt Qwen2-VL-2B-Instruct \cite{wang2024qwen2vl} via QLoRA \cite{hu2022lora,dettmers2023qlora} over $[256, 896]$ visual tokens, verbosity-conditioned SFT (20\% dropout), and an assistive Vietnamese TTS normalizer.
     \item \textbf{Pedagogical Evaluation Suite:} Alongside 95\% bootstrap confidence intervals on BLEU-4, ROUGE-L, CIDEr-D, and BERTScore-F1, we evaluate Numeric OCR Recall, Non-Spoiling Question Preservation, subject-slice robustness, and an 80-page accessibility rubric.
 \end{itemize}
 
@@ -138,7 +140,7 @@ Figure~\ref{fig:architecture} illustrates our four-stage pipeline integrating dy
 \mathcal{L}(\Delta\theta) = -\sum_{t=1}^{T} \log P_{\theta_0 + \Delta\theta}(y_t \mid y_{<t}, I, g)
 \end{equation}
 
-\textbf{Assistive Audio Post-Processing.} Before Edge-TTS (\texttt{vi-VN-HoaiMyNeural}) synthesis, normalizer $\phi(Y)$ strips scan watermarks (\texttt{hoc10.vn}), verbalizes math expressions (\texttt{+}, $\times$, \texttt{:}, \texttt{= ?} $\rightarrow$ \textit{``\vi{bằng chấm hỏi}''}, \texttt{[?]} $\rightarrow$ \textit{``\vi{ô trống dấu chấm hỏi}''}), and guards against blank pages via pixel variance.
+\textbf{Assistive Audio Post-Processing.} Before neural TTS synthesis (\texttt{edge-tts}), our normalizer $\phi(Y)$ strips scan watermarks (\texttt{hoc10.vn}), expands 18 metric/currency units (even post-blank, e.g., \texttt{[?] g}), chains arithmetic operators (\texttt{+}, $-$, \texttt{–}, $\times$, \texttt{ : }, \texttt{=}) while sparing label colons (\vi{Ví dụ 1:}) and age ranges (\vi{7-10 tuổi}), verbalizes dates, fractions, and 16 acronyms (\texttt{SGK}, \texttt{NXB}, \texttt{TP.HCM}), preserves non-spoiling blanks, applies semantic prosody with gender-aware dialogue cues and MPEG/FFmpeg pauses ($-16$ LUFS), and guards blank scans via pixel variance.
 
 \section{Experimental Setup}
 \textbf{Dataset Audit and Stratified Split.} Our corpus spans 2,589 scans from 20 books across three Vietnamese curricula: \textit{\vi{Chân Trời Sáng Tạo}} (CTST), \textit{\vi{Kết Nối Tri Thức}} (KNTT), and \textit{\vi{Cánh Diều}} (CD). Automated auditing identified 5 blank CD pages and 1 byte-identical SHA-256 duplicate colophon between KNTT Informatics 4 and Math 4, leaving \textbf{2,583 clean pages} (5,166 SFT pairs). Across clean pages, 67.3\% (1,739) contain interactive \texttt{?} blanks, 303 contain \texttt{hoc10.vn} watermarks, and resolutions span $8.6\times$ pixel area ($558\times 777$ to $1700\times 2200$). We enforce a strict book-level split (Table~\ref{tab:dataset}) with 0\% book and SHA-256 overlap; the 4-book Test set spans all three curricula and Grades 1--4.
@@ -184,27 +186,30 @@ Abl: Generic LoRA    & \AblDetB  & \AblDetR  & \AblDetC  & \AblDetBS  & \AblDetN
 \textbf{Ours (Control.)} & \textbf{\PropCDetB} & \textbf{\PropCDetR} & \textbf{\PropCDetC} & \textbf{\PropCDetBS} & \textbf{\PropCDetNum} & \textbf{\PropCDetQ} \\
 \bottomrule
 \end{tabular*}
-\caption{Quantitative comparison on 468 unseen test pages (B-4: BLEU-4, R-L: ROUGE-L, BERT: BERTScore-F1, Num: Numeric Recall \%, Q-Kp: Non-Spoiling \texttt{?} \%; ``--'' awaiting active Kaggle T4$\times$2 evaluation).}
+\caption{Quantitative comparison on 468 unseen test pages (B-4: BLEU-4, R-L: ROUGE-L, BERT: BERTScore-F1, Num: Numeric Recall \%, Q-Kp: Non-Spoiling \texttt{?} \%). Bold marks the best score within each task block; 95\% bootstrap CIs are in Table~\ref{tab:subject_slices}.}
 \label{tab:main_results}
 \end{table}
 
-\textbf{Baselines and Training Setup.} Since English-centric BLIP-2 lacks native Vietnamese generation, we compare controlled Qwen2-VL-2B-Instruct variants: (1) \textbf{B1 (Fixed $336^2$)}, capped at 144 visual tokens; (2) \textbf{B2 (Zero-Shot Dyn)}, $[256, 896]$ visual tokens without fine-tuning; (3) \textbf{Ablation (Generic LoRA)}, trained without verbosity tags; and (4) \textbf{Ours (Multi-Gran LoRA)}, evaluated under unconditioned (\textsc{Detail}) and verbosity-controlled prompting. Fine-tuning uses AdamW ($\text{lr}=2\times 10^{-4}$, cosine schedule, 3 epochs, effective batch 16, max sequence length 2,816). On Kaggle Tesla T4 (14.56GB VRAM) FP16 inference across all 468 test pages, B1 averaged $\sim$13.6s/page while B2 averaged $\sim$29.1s/page prior to capping detail decoding at 1,050 tokens.
+\textbf{Baselines and Training Setup.} Since English-centric BLIP-2 lacks native Vietnamese generation, we compare controlled Qwen2-VL-2B-Instruct variants: (1) \textbf{B1 (Fixed $336^2$)}, capped at 144 visual tokens (mean 137.3); (2) \textbf{B2 (Zero-Shot Dyn)}, $[256, 896]$ visual tokens (mean 789.9) without fine-tuning; (3) \textbf{Ablation (Generic LoRA)}, trained without verbosity tags; and (4) \textbf{Ours (Multi-Gran LoRA)}, evaluated under unconditioned (\textsc{Detail}) and verbosity-controlled prompting. Fine-tuning uses AdamW ($\text{lr}=2\times 10^{-4}$, cosine schedule, \textbf{2 epochs / 438 steps}, effective batch 16, max sequence length 2,816) on Kaggle Tesla T4 (14.56GB VRAM): proposed LoRA converged in 302.4 min (8.66GB peak, final train loss 0.9011), generic LoRA in 291.6 min (8.65GB, 0.9033). Mean FP16 inference latency (short + detail) is 12.6s (B1), 27.8s (B2), 49.7s (Ablation), 57.2s (Ours-Uncond.), and 49.5s (Ours-Control.).
 
-\textbf{Evaluation Metrics.} We report Vietnamese word-tokenized corpus BLEU-4 \cite{papineni2002bleu}, ROUGE-L \cite{lin2004rouge}, CIDEr-D \cite{vedantam2015cider}, and BERTScore-F1 (XLM-RoBERTa-base) \cite{zhang2020bertscore} with 1,000-resample 95\% bootstrap CIs, plus Numeric OCR Recall (\%) and Non-Spoiling Question Preservation (\%), alongside an 80-page (20/book) 5-criterion Accessibility Rubric \cite{zheng2023judging}.
+\textbf{Evaluation Metrics.} We report Vietnamese word-tokenized corpus BLEU-4 \cite{papineni2002bleu}, ROUGE-L \cite{lin2004rouge}, CIDEr-D \cite{vedantam2015cider}, and BERTScore-F1 (XLM-RoBERTa-base) \cite{zhang2020bertscore} with 1,000-resample 95\% bootstrap CIs, plus Numeric OCR Recall (\%) and Non-Spoiling Question Preservation (\%), alongside an 80-page (20/book) 5-criterion Accessibility Rubric \cite{zheng2023judging} archived in our repository.
 
 \section{Results and Analysis}
-\textbf{Quantitative Protocol.} Table~\ref{tab:main_results} compares all configurations on the 468 held-out test pages (populated directly from our aggregated evaluation report once the active Kaggle T4$\times$2 commit finishes). Our ablation isolates three hypotheses: (H1) dynamic resolution (B2 vs.\ B1) improves numeric OCR recall on dense scripts; (H2) LLM-LoRA aligns reading order and non-spoiling rules; and (H3) verbosity conditioning resolves the 272w vs.\ 743w stylistic mismatch.
+\textbf{Main Findings.} Table~\ref{tab:main_results} confirms all three hypotheses on the 468 held-out test pages (visualized in Appendix Figure~\ref{fig:comparison}):
+(H1) \textbf{Dynamic Resolution (B1 $\rightarrow$ B2):} Expanding tokens from 137.3 to 789.9 collapses \mdetail{} refusal failures (\textit{``Sorry, but I can't assist...''}) from \textbf{278/468 (59.4\%)} to \textbf{2/468 (0.4\%)}, lifting Numeric Recall by +43.0 pp ($16.2\% \rightarrow 59.2\%$), \texttt{?} Preservation by +56.9 pp ($31.9\% \rightarrow 88.9\%$), and \mdetail{} BLEU-4 by $12.2\times$ ($0.86 \rightarrow 10.53$).
+(H2) \textbf{LLM-Targeted LoRA (B2 $\rightarrow$ Ours):} Adaptation drives refusals to \textbf{0/468 (0.0\%)}, boosts \mshort{} CIDEr-D by $35.9\times$ ($0.020 \rightarrow 0.718$), triples \mdetail{} BLEU-4 ($10.53 \rightarrow 33.16$), doubles ROUGE-L ($20.14 \rightarrow 45.72$), raises BERTScore-F1 from 83.23 to 90.00, and lifts Numeric Recall to 76.4\% (with \mshort{} avg.\ length aligned to 39.4 vs.\ 34.9 reference words).
+(H3) \textbf{Verbosity Conditioning (Abl $\rightarrow$ Ours-Control.):} Conditioned decoding outperforms generic LoRA on \textit{every} \mdetail{} and OCR metric: \textbf{+57.9\% relative CIDEr-D} ($0.164 \rightarrow 0.259$), \textbf{+3.4 pp Numeric Recall} ($73.0\% \rightarrow 76.4\%$), higher BLEU-4 (33.16 vs.\ 32.90), ROUGE-L (45.72 vs.\ 45.53), and BERTScore-F1 (90.00 vs.\ 89.87). Generic LoRA edges \mshort{} BLEU-4 (+0.25) and ROUGE-L (+0.02), while Ours-Uncond.\ peaks on \texttt{?} preservation (96.7\% vs.\ 93.1\%) at higher latency (52.7s vs.\ 45.1s detail) because unconditioned outputs average 525.0 words on concise \vi{Cánh Diều} books.
 
-\textbf{Subject-Slice \& Error Analysis.} Across the four held-out test books (\textit{Ethics 1}, \textit{Science \& Society 2}, \textit{Math 3}, \textit{Vietnamese 4}), \textit{Vietnamese 4} prioritizes continuous paragraph OCR, whereas \textit{Math 3} challenges table parsing and blank preservation, and \textit{Ethics 1} tests multi-panel comic reading order. From zero-shot baseline inspection and dataset auditing, residual errors organize into four taxonomy classes: (1) \textbf{Answer Spoiling}, where unadapted VLMs solve \texttt{?} equations instead of reading blanks; (2) \textbf{Dense Counting Drift ($\pm 1$)} on $>10$ small items; (3) \textbf{Non-Linear Comic Bubble Ordering}; and (4) \textbf{Scan Watermark Leakage} (\texttt{hoc10.vn}), explicitly mitigated at the audio layer by $\phi(Y)$.
+\textbf{Subject-Slice, Error \& TTS Analysis.} Appendix Table~\ref{tab:subject_slices} shows controlled prompting prevents verbosity overshoot on concise curricula: on \textit{Math~3} (ref.\ 294.0w), unconditioned output drifts to 467.8w (25.63 B-4, 0.092 CIDEr-D), whereas controlled prompting matches 315.2w (\textbf{38.77 B-4, 52.03 R-L, 0.309 CIDEr-D, 80.7\% NumRec, 97.9\% Q-Kp}); \textit{Sci.\ \& Soc.~2} similarly jumps from 26.97 to \textbf{37.37 B-4}. Residual errors follow four patterns: (1) \textbf{Refusals / Semantic Drift} in unadapted VLMs (e.g., B2 misgrades Math~3 p.~83 as \textit{Grade 10} and alters \textit{``heavier by how many times''} to \textit{``heavier than''}); (2) \textbf{Dense Counting Drift ($\pm 1$)}; (3) \textbf{Comic Panel Ordering} on \textit{Ethics~1} (25.15 B-4); and (4) \textbf{Watermark Leakage}: fine-tuned LoRA faithfully transcribes \texttt{hoc10.vn} on 98--102/468 test pages, validating $\phi(Y)$. Empirically, raw unnormalized math (\texttt{1/2 m + 1/4 m}) causes multilingual Edge-TTS (\texttt{AvaMultilingual}) to drift into Lithuanian/English; $\phi(Y)$ restores 100\% Vietnamese math speech, while \texttt{vi-VN-HoaiMyNeural} synthesized end-to-end Kaggle demos in 13.1s (\mshort{}) and 35.0s (\mdetail{}).
 
 \section{Conclusion and Future Work}
-We formulated Multi-Granularity Vietnamese Textbook Image Captioning and designed a reproducible VLM-LoRA + Neural TTS system grounded in accessibility science. Guided by our error taxonomy, future work will explore bounding-box OCR/object grounding for dense counting, Direct Preference Optimization (DPO) to penalize answer spoiling, and 4-bit mobile quantization for offline classroom use.
+We presented Multi-Granularity Vietnamese Textbook Image Captioning with dynamic-resolution Qwen2-VL-2B QLoRA and math-aware neural TTS. Adapting just 0.829\% of parameters eliminated low-res refusals (59.4\% $\rightarrow$ 0.0\%), aligned \mshort{}/\mdetail{} verbosity (+57.9\% \mdetail{} CIDEr-D), and achieved 76.4\% numeric OCR recall and up to 96.7\% non-spoiling \texttt{?} preservation. Future work will add bounding-box grounding for dense counting, DPO to further suppress answer spoiling, full human grading of our 80-page rubric, and offline 48 kHz Vietnamese TTS (e.g., VieNeu-TTS) plus 4-bit mobile deployment.
 
 \section{Summary of Proposed Method}
-Our improvements over standard zero-shot captioning comprise: (1) SHA-256 + blank-page dataset auditing with leakage-free book-level splits; (2) dynamic visual token budgeting ($[256, 896]$) preserving Vietnamese diacritics within 16GB VRAM; (3) LLM-targeted QLoRA (0.829\% params) with verbosity conditioning, 20\% generic dropout, and assistant-only loss masking; and (4) an assistive Vietnamese TTS normalizer.
+Our four-part contribution comprises: (1) SHA-256 + blank-page dataset auditing with leakage-free book splits; (2) dynamic visual token budgeting ($[256, 896]$) slashing refusals and preserving diacritics on 16GB GPUs; (3) LLM-targeted QLoRA (0.829\%) with verbosity conditioning, 20\% generic dropout, and assistant-only loss masking; and (4) an assistive bilingual TTS normalizer eliminating watermark leakage and multilingual math-drift errors.
 
 \section{Data, Source Code, and Notebook}
-All audited dataset splits, training/evaluation scripts, GPU notebooks, LoRA checkpoints, and synthesized \texttt{.mp3} audio samples are archived at: \DriveRepoURL.
+All audited split scripts, training, inference, and evaluation code, GPU notebooks, reproducibility guide, interactive offline web demo, and synthesized \texttt{.mp3} samples are available at: \DriveRepoURL. (Archived full checkpoints and raw predictions are packaged in \texttt{NLP\_Final\_Results\_Download.zip}.)
 
 \bibliography{references}
 
@@ -212,45 +217,73 @@ All audited dataset splits, training/evaluation scripts, GPU notebooks, LoRA che
 \appendix
 \twocolumn[{%
 \centering
-\includegraphics[width=\textwidth]{figures/fig1_dataset_eda.pdf}
+\includegraphics[width=0.95\textwidth]{figures/fig2_model_comparison.pdf}
+\captionof{figure}{Empirical test comparison across 468 unseen Vietnamese textbook pages (\mdetail{}): (a) ROUGE-L and CIDEr-D ($\times 10$), and (b) Numeric OCR Recall (\%) and Non-Spoiling Question Preservation (\%).}
+\label{fig:comparison}
+\vspace{0.45em}
+\includegraphics[width=0.95\textwidth]{figures/fig1_dataset_eda.pdf}
 \captionof{figure}{Audited 2,583-page benchmark statistics: (a) leakage-free stratified book-level split across three national curricula, (b) subject distribution across splits, and (c) mean caption word length across granularity branches.}
 \label{fig:eda}
-\vspace{1.0em}
+\vspace{0.55em}
 }]
 
-\section{Dataset Exploratory Analysis and Sample}
+\section{Subject Slices, Confidence Intervals \& Qualitative Sample}
 \label{app:eda_sample}
-Figure~\ref{fig:eda} summarizes the audited 2,583-page benchmark across curricula, subjects, and verbosity branches. Table~\ref{tab:sample} presents an authentic unseen Test page (\textit{\vi{Cánh Diều} Math 3}, p.~83, $1700\times 2200$) demonstrating dual-granularity targets and preserved \texttt{?} blanks.
+Table~\ref{tab:subject_slices} reports per-subject \mdetail{} performance for our proposed model (unconditioned vs.\ controlled) alongside overall 95\% bootstrap confidence intervals ($B=1{,}000$) and empirical refusal/watermark audits. Table~\ref{tab:sample} compares real model outputs on unseen Test page \textit{\vi{Cánh Diều} Math~3} (p.~83).
 
 \begin{table}[!ht]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{3.0pt}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+\textbf{Subject (N, Ref w)} & \textbf{Mode} & \textbf{B-4} & \textbf{R-L} & \textbf{CIDEr} & \textbf{N/Q (\%)} \\
+\midrule
+Viet.\ 4 (147, 767) & Ctrl & 31.12 & 40.87 & 0.113 & 66.6/89.0 \\
+Math 3 (126, 294) & Uncd & 25.63 & 42.08 & 0.092 & 80.3/96.8 \\
+\textbf{Math 3 (126, 294)} & \textbf{Ctrl} & \textbf{38.77} & \textbf{52.03} & \textbf{0.309} & \textbf{80.7/97.9} \\
+Sci.\&Soc.\ 2 (130, 260) & Uncd & 26.97 & 44.00 & 0.294 & 78.8/98.9 \\
+\textbf{Sci.\&Soc.\ 2 (130, 260)} & \textbf{Ctrl} & \textbf{37.37} & \textbf{50.43} & \textbf{0.393} & 79.4/92.5 \\
+Ethics 1 (65, 770) & Ctrl & 25.15 & 35.06 & 0.091 & 67.5/92.6 \\
+\midrule
+\multicolumn{6}{@{}p{\columnwidth}@{}}{\textbf{Overall 95\% CI (Ctrl):} B-4 [32.13, 34.14], R-L [44.63, 46.74], CIDEr [0.19, 0.34].} \\
+\multicolumn{6}{@{}p{\columnwidth}@{}}{\textbf{Refusals (\mdetail{}):} B1 278 (59.4\%), B2 2 (0.4\%), LoRA/Ours \textbf{0 (0.0\%)}.} \\
+\multicolumn{6}{@{}p{\columnwidth}@{}}{\textbf{\texttt{hoc10.vn}:} B1/B2 2, Abl 100, Uncd 98, Ctrl 102 (stripped by $\phi$).} \\
+\bottomrule
+\end{tabular*}
+\caption{Per-subject \mdetail{} slices on 468 unseen test pages, 95\% bootstrap CIs, and refusal/watermark audits (N/Q: Numeric Recall / Non-Spoiling \texttt{?} \%).}
+\label{tab:subject_slices}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}p{0.21\columnwidth}p{0.75\columnwidth}@{}}
 \toprule
-\textbf{Field} & \textbf{Unseen Test Content (\textit{\vi{Cánh Diều Toán 3}}, p.~83)} \\
+\textbf{System} & \textbf{Unseen Test Output (\textit{\vi{Cánh Diều Toán 3}}, p.~83)} \\
 \midrule
-Input & Math 3 (\textit{\vi{Cánh Diều}}), $1700{\times}2200$ PNG, \texttt{?} blanks, \texttt{hoc10.vn}. \\
-\mshort{} & \textit{\vi{Trang bài tập Toán gồm các bài toán đố về so sánh số lớn gấp mấy lần số bé, bảng điền số và bài toán dựa trên sơ đồ khoảng cách.}} \\
-\mdetail{} (excerpt) & \textit{\vi{Bài 4 có tiêu đề ``Số ?'' và một bảng dữ liệu gồm 4 hàng, 6 cột... Hàng 3 ``Số lớn gấp mấy lần số bé?'' có ô đầu tiên điền số ``3'', các ô còn lại là dấu hỏi chấm... Bài 5: Khoảng cách giữa Nhà ông bà nội và Nhà Dung là ``9 km''... ``Đọc sách tại hoc10.vn''.}} \\
-TTS $\phi(Y)$ & Strips \textit{``\vi{Đọc sách tại hoc10.vn}''}; verbalizes math \& \texttt{?} for \texttt{vi-VN-HoaiMyNeural}. \\
+B1 ($336^2$) & \mshort{}: \textit{``\vi{Quản sát so đồ sau nhà hàng...}''} (hallucination). \mdetail{}: \textit{``Sorry, but I can't assist with that.''} (refusal). \\
+B2 (ZS Dyn) & \mshort{}: \textit{``...\vi{toán học dành cho học sinh lớp 10... hai con lợn}''} (wrong grade/count). \mdetail{}: \textit{``\vi{nặng hơn con gà?}''} (wrong op). \\
+\textbf{Ours (Ctrl)} & \mshort{}: \textit{``\vi{SGK Toán gồm 5 bài tập thực hành về so sánh số lượng, đơn vị, dãy số và đường đi.}''} \mdetail{}: \textit{``\vi{Một con lợn cân nặng 40 kg, một con gà cân nặng 4 kg...}''} (exact OCR, preserves \texttt{?}). \\
+TTS $\phi(Y)$ & Strips \texttt{hoc10.vn}; reads fractions, units, \texttt{?} cleanly without Lithuanian/English drift. \\
 \bottomrule
 \end{tabular}
-\caption{Unseen Test sample illustrating sequential OCR layout, preserved \texttt{?} blanks, and watermark sanitization.}
+\caption{Real qualitative outputs on unseen Test Math~3 p.~83 ($1700\times 2200$ PNG, ID \texttt{page\_084}).}
 \label{tab:sample}
 \end{table}
 
 \section{Prompts, Hyperparameters, and Rubric}
-Table~\ref{tab:hyperparams} lists QLoRA hyperparameters verified in Kaggle logs (18,464,768 of 2,227,450,368 params = 0.8290\%). Prompt templates enforce top-down reading order and non-spoiling \texttt{?} preservation:
-\begin{itemize}\setlength{\itemsep}{2pt}
-    \item \mshort{}: \textit{\vi{[CHẾ ĐỘ: TỔNG QUAN NGẮN] Hãy mô tả ngắn gọn nội dung tổng quan của trang sách giáo khoa này trong khoảng 1 đến 3 câu để học sinh khiếm thị nắm nhanh chủ đề và cấu trúc chính của trang.}}
-    \item \mdetail{}: \textit{\vi{[CHẾ ĐỘ: CHI TIẾT] Hãy mô tả chi tiết toàn bộ nội dung trang sách giáo khoa này theo trình tự hợp lý cho học sinh khiếm thị, bao gồm tiêu đề, văn bản bài học hoặc đề bài tập, các hình ảnh minh họa, bố cục không gian và các ô trống/dấu hỏi cần làm.}}
+Table~\ref{tab:hyperparams} lists verified QLoRA hyperparameters (18,464,768 / 2,227,450,368 = 0.8290\% trainable). Prompt templates enforce top-down reading order and non-spoiling \texttt{?} preservation:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+    \item \mshort{}: {\scriptsize\textit{\vi{[CHẾ ĐỘ: TỔNG QUAN NGẮN] Hãy mô tả ngắn gọn nội dung tổng quan của trang sách giáo khoa này trong khoảng 1 đến 3 câu để học sinh khiếm thị nắm nhanh chủ đề và cấu trúc chính của trang.}}}
+    \item \mdetail{}: {\scriptsize\textit{\vi{[CHẾ ĐỘ: CHI TIẾT] Hãy mô tả chi tiết toàn bộ nội dung trang sách giáo khoa này theo trình tự hợp lý cho học sinh khiếm thị, bao gồm tiêu đề, văn bản bài học hoặc đề bài tập, các hình ảnh minh họa, bố cục không gian và các ô trống/dấu hỏi cần làm.}}}
 \end{itemize}
-Our 80-page stratified Accessibility Rubric scores 1 (flawed) to 5 (classroom-ready) across: (1) \textit{OCR Faithfulness}, (2) \textit{Counting \& Spatial Accuracy}, (3) \textit{Logical Reading Order}, (4) \textit{Non-Spoiling \& Groundedness}, and (5) \textit{TTS Listenability}.
+{\small Our 80-page stratified Accessibility Rubric scores 1--5 across: (1) \textit{OCR Faithfulness}, (2) \textit{Counting \& Spatial Accuracy}, (3) \textit{Logical Reading Order}, (4) \textit{Non-Spoiling \& Groundedness}, and (5) \textit{TTS Listenability}.}
 
 \begin{table}[!ht]
 \centering
-\footnotesize
+\scriptsize
 \setlength{\tabcolsep}{1.5pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}ll@{}}
 \toprule
@@ -260,11 +293,12 @@ Backbone & Qwen2-VL-2B-Instruct (4-bit NF4) \\
 Visual Budget & $[256, 896]$ tokens ($28\times 28$ px/token) \\
 LoRA Config & $r=16$, $\alpha=32$, dropout $0.05$ (0.8290\%) \\
 Target Modules & LLM $W_{q,k,v,o}$, $W_{\text{gate,up,down}}$ \\
-Optimizer & AdamW, $\text{lr}=2\times 10^{-4}$, Cosine, 5\% warm. \\
-Batch / Epochs & Eff.\ 16 ($1 \times 16$), Len 2,816, 3 Epochs \\
+Optimizer & AdamW, $\text{lr}=2\times 10^{-4}$, cosine, 5\% warmup \\
+Batch / Epochs & Eff.\ 16 ($1{\times}16$), Len 2,816, \textbf{2 Ep (438 steps)} \\
+Compute / VRAM & Kaggle T4, 302.4 min (8.66GB peak) \\
 \bottomrule
 \end{tabular*}
-\caption{Reproducible QLoRA training hyperparameters.}
+\caption{Verified QLoRA training hyperparameters.}
 \label{tab:hyperparams}
 \end{table}
 
