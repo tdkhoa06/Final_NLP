@@ -45,10 +45,10 @@ from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 LORA_LLM_TARGET_REGEX = (
     r"^(?!.*visual).*(?:q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$"
 )
-# Also adapts vision->LLM projector/merger MLP layers while keeping ViT blocks frozen
+# Also adapts vision->LLM projector/merger Linear layers while keeping ViT blocks & container modules frozen
 LORA_LLM_AND_MERGER_TARGET_REGEX = (
     r"^(?:(?!.*visual).*(?:q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)"
-    r"|.*(?:merger|deepstack_merger_list).*\.(?:linear_fc1|linear_fc2|0|2))$"
+    r"|.*(?:merger|deepstack_merger_list)(?:\.\d+)?\.(?:linear_fc1|linear_fc2|mlp\.0|mlp\.2))$"
 )
 
 # Digits, math operators, blanks, and core Vietnamese metric units for pedagogical weighting
