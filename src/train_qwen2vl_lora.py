@@ -321,6 +321,54 @@ class PedagogicalWeightedTrainer(Trainer):
         return (loss, outputs) if return_outputs else loss
 
 
+def find_latest_complete_checkpoint(output_dir: str) -> Optional[str]:
+    """Return the highest-step checkpoint-* containing valid trainer, adapter, and optimizer state."""
+    root = Path(output_dir)
+    if not root.exists():
+        return None
+    candidates: List[tuple[int, Path]] = []
+    for p in sorted(root.iterdir()):
+        if not p.is_dir():
+            continue
+        m = re.fullmatch(r"checkpoint-(\d+)", p.name)
+        if not m:
+            continue
+        step = int(m.group(1))
+        required_files = [
+            p / "trainer_state.json",
+            p / "adapter_config.json",
+            p / "optimizer.pt",
+            p / "scheduler.pt",
+        ]
+        missing = [f.name for f in required_files if not f.is_file() or f.stat().st_size == 0]
+        if (p / "optimizer.pt").is_file() and (p / "optimizer.pt").stat().st_size <= 1024:
+            missing.append("optimizer.pt (truncated)")
+        adapter_ok = any(
+            (p / fname).is_file() and (p / fname).stat().st_size > 1024
+            for fname in ("adapter_model.safetensors", "adapter_model.bin")
+        )
+        if not adapter_ok:
+            missing.append("adapter_model.safetensors/bin")
+        if missing:
+            print(f"[Resume] Skipping incomplete checkpoint {p.name}: missing/empty {missing}")
+            continue
+        try:
+            state = json.loads((p / "trainer_state.json").read_text(encoding="utf-8"))
+            json.loads((p / "adapter_config.json").read_text(encoding="utf-8"))
+            if "global_step" not in state:
+                raise ValueError("missing global_step")
+        except Exception as exc:
+            print(f"[Resume] Skipping corrupted checkpoint {p.name}: {exc}")
+            continue
+        candidates.append((step, p))
+    if not candidates:
+        print("[Resume] No valid complete checkpoint-* found; starting from scratch.")
+        return None
+    best_step, best_path = max(candidates, key=lambda item: item[0])
+    print(f"[Resume] Resuming from latest complete checkpoint: {best_path} (step {best_step})")
+    return str(best_path)
+
+
 def parse_args():
     parser = argparse.ArgumentParser(description="Fine-tune Qwen2/2.5/3-VL with LoRA on Vietnamese Textbooks")
     parser.add_argument("--model_id", type=str, default="Qwen/Qwen2-VL-2B-Instruct")
@@ -481,8 +529,8 @@ def main():
     )
 
     t0 = time.time()
-    existing_ckpts = list(Path(args.output_dir).glob("checkpoint-*"))
-    train_result = trainer.train(resume_from_checkpoint=bool(existing_ckpts))
+    resume_ckpt = find_latest_complete_checkpoint(args.output_dir)
+    train_result = trainer.train(resume_from_checkpoint=resume_ckpt or False)
     elapsed_min = (time.time() - t0) / 60.0
 
     final_adapter_dir = Path(args.output_dir) / "final_lora_adapter"

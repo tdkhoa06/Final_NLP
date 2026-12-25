@@ -359,7 +359,10 @@ def export_stratified_human_and_llm_audit_sheet(
         with open(pf, "r", encoding="utf-8") as f:
             rows = [json.loads(line) for line in f if line.strip()]
             if rows:
-                loaded[rows[0]["exp_mode"]] = {r["page_id"]: r for r in rows}
+                mode_key = rows[0]["exp_mode"]
+                if mode_key in loaded:
+                    mode_key = pf.stem
+                loaded[mode_key] = {r["page_id"]: r for r in rows}
 
     if not loaded:
         return
@@ -443,6 +446,9 @@ def main():
     for pf in pred_paths:
         rep = evaluate_prediction_file(pf, run_bertscore=args.run_bertscore, n_boot=args.n_boot)
         mode = rep["exp_mode"]
+        if mode in all_reports:
+            mode = pf.stem
+            rep["exp_mode"] = mode
         all_reports[mode] = rep
         s = rep["overall_short"]
         d = rep["overall_detail"]
