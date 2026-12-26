@@ -9,11 +9,11 @@ Dựa trên ảnh chụp yêu cầu mục `6. Hình thức nộp` và phản h�
 ```text
 NLP_Final_VN03_TalkingPictures/
 ├── 01_Report/
-│   └── main.pdf                         # Báo cáo chuẩn ACL Short Paper (đã điền đủ tên/MSSV + kết quả V7 & V2!)
+│   └── main.pdf                         # Báo cáo chuẩn ACL ĐÚNG 4 TRANG TỔNG (đủ tên/MSSV + V7 & V2 + 6 bảng + 4 biểu đồ!)
 ├── 02_Slides/
 │   └── Talking_Pictures_Slides.pdf      # Xuất từ Canva (≤ 20 trang, cập nhật theo PRESENTATION_SCRIPT_AND_SLIDE_UPDATES.md)
 ├── 03_Demo_Web_And_Audio/
-│   ├── demo_web/                        # Mở trực tiếp index.html (offline, WCAG 2.1 AA, đủ V7 + V2 + 9 file .mp3 48 kHz!)
+│   ├── demo_web/                        # Mở trực tiếp index.html (offline, vuông góc, Times New Roman, đủ V7 + V2 + 9 file .mp3!)
 │   └── audio_demos/                     # Nằm sẵn trong demo_web/assets/audio/ (có V2 Toán 3 tr.83 SHORT/DETAIL)
 ├── 04_Code_And_Reproducibility/
 │   ├── README.md                        # Link GitHub: https://github.com/tdkhoa06/Final_NLP
@@ -25,7 +25,8 @@ NLP_Final_VN03_TalkingPictures/
 │   │   └── Talking_Pictures_V2_SOTA_GPU.ipynb         # V2 (Qwen3-VL-4B)
 │   ├── Data/Processed_SGK_VI/           # Hoặc SGK_VI_Cloud_Bundle.zip (1.5 GB)
 │   └── NLP_V2_Results_Download.zip      # Full V2 outputs + final_lora_adapter + metrics (1.26 GB)
-└── 05_Video_Demo_Optional/              # (Optional) Video quay màn hình 2 phút theo kịch bản
+└── 05_Video_Demo_Optional/
+    └── Talking_Pictures_Demo_VN03_1080p.mp4  # Video demo 1080p (2:10, 6.69 MB, thuyết minh Trúc Ly 48 kHz + âm thanh thật!)
 ```
 
 ## 2. Trạng thái trước hạn **28/12/2026**

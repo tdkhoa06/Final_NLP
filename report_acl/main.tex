@@ -1,4 +1,4 @@
-% Official ACL Short Paper Template (use unmodified acl.sty and acl_natbib.bst)
+% Official ACL Short Paper Template — STRICT 4-PAGE TOTAL EDITION
 \documentclass[11pt]{article}
 \usepackage[final]{acl}
 \def\UrlBreaks{\do\/\do-\do\_}
@@ -13,27 +13,28 @@
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{graphicx}
-\usepackage{multirow}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 
 \newcommand{\mshort}{\textsc{Short}}
 \newcommand{\mdetail}{\textsc{Detail}}
-
-% =========================================================================
-% VERIFIED EXPERIMENTAL RESULT MACROS (N = 468 Unseen Test Pages)
-% =========================================================================
 \newcommand{\DriveRepoURL}{\url{https://github.com/tdkhoa06/Final_NLP}}
 \newcommand{\DriveFolderURL}{\url{https://drive.google.com/drive/folders/1r1AVLiBZQ5-kXX_d0d930fnoLYZB7bFX}}
 
-% Short Caption Metrics: {BLEU-4}{ROUGE-L}{CIDEr-D}{BERTScore-F1}
+% Tight spacing strictly for 4-page total submission compliance
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{2pt}
+
+% Verified Experimental Macros (N = 468 Unseen Test Pages)
 \newcommand{\BOneShortB}{3.12}   \newcommand{\BOneShortR}{16.93}  \newcommand{\BOneShortC}{0.009}  \newcommand{\BOneShortBS}{84.80}
 \newcommand{\BTwoShortB}{3.91}   \newcommand{\BTwoShortR}{18.96}  \newcommand{\BTwoShortC}{0.020}  \newcommand{\BTwoShortBS}{85.60}
 \newcommand{\AblShortB}{15.73}   \newcommand{\AblShortR}{36.75}   \newcommand{\AblShortC}{0.657}   \newcommand{\AblShortBS}{89.53}
 \newcommand{\PropUShortB}{15.48} \newcommand{\PropUShortR}{36.73} \newcommand{\PropUShortC}{0.718} \newcommand{\PropUShortBS}{89.58}
 \newcommand{\VTwoShortB}{26.98}  \newcommand{\VTwoShortR}{48.89}  \newcommand{\VTwoShortC}{1.536}  \newcommand{\VTwoShortBS}{91.52}
 
-% Detail Caption Metrics: {BLEU-4}{ROUGE-L}{CIDEr-D}{BERTScore-F1}{NumRec%}{QKeep%}
 \newcommand{\BOneDetB}{0.86}   \newcommand{\BOneDetR}{6.49}   \newcommand{\BOneDetC}{0.002}  \newcommand{\BOneDetBS}{78.10} \newcommand{\BOneDetNum}{16.2} \newcommand{\BOneDetQ}{31.9}
 \newcommand{\BTwoDetB}{10.53}  \newcommand{\BTwoDetR}{20.14}  \newcommand{\BTwoDetC}{0.022}  \newcommand{\BTwoDetBS}{83.23} \newcommand{\BTwoDetNum}{59.2} \newcommand{\BTwoDetQ}{88.9}
 \newcommand{\AblDetB}{32.90}   \newcommand{\AblDetR}{45.53}   \newcommand{\AblDetC}{0.164}   \newcommand{\AblDetBS}{89.87}  \newcommand{\AblDetNum}{73.0}  \newcommand{\AblDetQ}{95.5}
@@ -43,7 +44,7 @@
 \newcommand{\VTwoCDetB}{41.65} \newcommand{\VTwoCDetR}{56.68} \newcommand{\VTwoCDetC}{0.394} \newcommand{\VTwoCDetBS}{91.53}\newcommand{\VTwoCDetNum}{86.9}\newcommand{\VTwoCDetQ}{99.4}
 \newcommand{\VTwoSDetB}{41.34} \newcommand{\VTwoSDetR}{56.61} \newcommand{\VTwoSDetC}{0.373} \newcommand{\VTwoSDetBS}{91.48}\newcommand{\VTwoSDetNum}{86.3}\newcommand{\VTwoSDetQ}{99.4}
 
-\title{Talking Pictures for the Blind: Multi-Granularity Vietnamese Textbook Image Captioning via Dynamic-Resolution VLM Adaptation}
+\title{Talking Pictures for the Blind: Multi-Granularity Vietnamese Textbook\\Image Captioning via Dynamic-Resolution VLM Adaptation}
 
 \author{
   \vi{Trần Đăng Khoa} (24127425) \and \vi{Dương Bảo Nhi} (24127096) \\
@@ -54,95 +55,76 @@
 \begin{document}
 \maketitle
 
-\begin{abstract}
-Visually impaired elementary students face steep accessibility barriers in textbooks that couple dense Vietnamese typography, multi-panel illustrations, and fill-in-the-blank exercises (\texttt{?}). Generic captioners distort diacritics at low fixed resolutions and overwhelm blind listeners with unstructured prose. We formulate \textit{Multi-Granularity Vietnamese Textbook Image Captioning}, mapping each page scan to a concise overview (\mshort{}) and an on-demand description (\mdetail{}) paired with assistive Text-to-Speech (TTS). Auditing 2,589 scans across 20 textbooks (Grades 1--4) yields a 2,583-page (5,166-pair) leakage-free book-level split. First, our Qwen2-VL-2B-Instruct QLoRA system (V7, 0.829\% params, $[256,896]$ visual tokens) eliminates low-res refusal failures (59.4\% $\rightarrow$ 0.0\%) and proves verbosity conditioning gains +57.9\% \mdetail{} CIDEr-D over generic LoRA. Second, our V2 upgrade adapts Qwen3-VL-4B-Instruct via single-pass QLoRA (0.760\% params, \texttt{fp16} ViT, merger adapters, watermark-clean training split, pedagogical token weighting $\times 1.8$), pushing \mshort{} CIDEr-D to \textbf{1.536} (+113.9\% vs.\ V7), \mdetail{} BLEU-4 to \textbf{41.65} (+8.49), ROUGE-L to \textbf{56.68} (+10.96), BERTScore-F1 to \textbf{91.53}, numeric OCR recall to \textbf{86.9\%} (+10.5 pp), and non-spoiling \texttt{?} preservation to \textbf{99.4\%} (+6.3 pp). Combined with our Smart Pedagogical Guard (99.72/100 compliance, 0 watermarks) and single-voice 48\,kHz VieNeu-TTS v3 Turbo (9.0\% CER), the system delivers end-to-end accessible Vietnamese textbook reading.
+\begin{abstract}\small
+Visually impaired elementary students face steep barriers in Vietnamese textbooks that combine dense typography, multi-panel illustrations, and fill-in-the-blank exercises (\texttt{?}). Generic captioners distort diacritics at low fixed resolutions and overwhelm listeners with unstructured prose. We formulate \textit{Multi-Granularity Vietnamese Textbook Image Captioning}, mapping each page to a concise overview (\mshort{}) and on-demand description (\mdetail{}) paired with single-voice 48\,kHz bilingual TTS. Auditing 2,589 scans across 20 textbooks (Grades 1--4) yields a 2,583-page (5,166-pair) leakage-free book-level split. Adapting Qwen2-VL-2B via QLoRA (V7, 0.829\% params) eliminates low-res refusals (59.4\%$\rightarrow$0.0\%) and proves verbosity conditioning gains +57.9\% \mdetail{} CIDEr-D over generic LoRA. Our V2 upgrade adapts Qwen3-VL-4B (0.760\% params, \texttt{fp16} ViT, merger LoRA, watermark-clean SFT, pedagogical loss $\times 1.8$), achieving \textbf{1.536} \mshort{} CIDEr-D (+113.9\% vs.\ V7), \textbf{41.65} \mdetail{} BLEU-4 (+8.49), \textbf{56.68} ROUGE-L (+10.96), \textbf{91.53} BERTScore-F1, \textbf{86.9\%} numeric OCR recall, \textbf{99.4\%} non-spoiling \texttt{?} rate, \textbf{99.72/100} Guard compliance (0 watermarks), and \textbf{9.0\%} TTS CER.
 \end{abstract}
 
-\section{Introduction}
-Elementary textbooks weave reading passages together with multi-panel comics, counting grids, and arithmetic fill-in-the-blank prompts (\texttt{?}). On VizWiz-Captions \cite{gurari2020captioning}, 68\% of blind-user images require reading text, where object-centric captioners fail. Moreover, \citet{lundgard2021accessible} show blind readers suffer cognitive overload from exhaustive upfront descriptions, preferring concise overviews followed by on-demand detail \cite{w3c2018wcag21}.
+\section{Introduction \& Scope}\vspace{-2pt}
+On VizWiz-Captions \cite{gurari2020captioning}, 68\% of blind-user images require reading scene text, causing object-centric captioners to fail. Accessibility theory \cite{lundgard2021accessible} establishes that blind readers suffer overload from exhaustive upfront descriptions, preferring concise overviews followed by on-demand detail \cite{w3c2018wcag21}. Elementary textbooks amplify this challenge by coupling dense Vietnamese diacritics, arithmetic tables, comics, and \texttt{?} blanks. Given a page scan $I\in\mathbb{R}^{H\times W\times 3}$ and granularity tag $g\in\{\mshort{},\mdetail{}\}$, we generate $Y=f_{\theta_0+\Delta\theta}(I,g)$ and synthesize audio $A=\text{TTS}(\phi(Y))$ covering printed Grades 1--4 scans (cursive handwriting and live video are out-of-scope). Our contributions are:
+\textbf{(1) Leakage-Free Audit:} 2,589$\rightarrow$2,583 unique pages (removing 5 blanks, 1 SHA-256 duplicate) split strictly by book, plus a watermark-clean V2 training split preserving 142 page numbers.
+\textbf{(2) Two-Generation QLoRA (V7$\rightarrow$V2):} Qwen2-VL-2B (0.829\%) to Qwen3-VL-4B (0.760\%) with lossless \texttt{fp16} ViT, cross-modal merger LoRA, and pedagogical token-weighted loss ($\times 1.8$).
+\textbf{(3) Guard \& 48\,kHz TTS:} Smart Pedagogical Guard (99.72/100 compliance) and single-voice VieNeu-TTS v3 Turbo (9.0\% CER, 88.9\% IT recall).
+
+\section{Related Work}\vspace{-2pt}
+\textbf{Assistive \& Vietnamese Captioning.} \citet{gurari2020captioning} showed blind users prioritize legible text; \citet{lundgard2021accessible} motivated progressive short-to-detail disclosure. UIT-OpenViIC \cite{bui2023uitopenviic} targets open-domain Vietnamese scenes without structured reading order, dense OCR, or blank preservation.
+\textbf{Dynamic VLMs \& PEFT.} Fixed bridges like BLIP-2 \cite{li2023blip2} compress pages into 32 tokens, blurring diacritics. Qwen2-VL \cite{wang2024qwen2vl} introduces \textit{Naive Dynamic Resolution} ($28^2$ px/token) and M-RoPE; Qwen3-VL upgrades to $32^2$ px/token with DeepStack fusion. We freeze the ViT tower and apply 4-bit QLoRA \cite{hu2022lora,dettmers2023qlora} for 16\,GB GPUs.
 
 \begin{figure*}[t]
 \centering
 \begin{tikzpicture}[
     x=1cm, y=1cm,
-    box/.style={draw=black!80, line width=0.55pt, rounded corners=1.5pt, fill=white, align=center, font=\footnotesize},
-    frozen/.style={draw=black!80, line width=0.55pt, rounded corners=1.5pt, fill=black!6, align=center, font=\footnotesize},
-    trainable/.style={draw=blue!55!black, line width=0.7pt, rounded corners=1.5pt, fill=blue!7, align=center, font=\footnotesize},
-    arr/.style={-{Stealth[length=4pt,width=3pt]}, line width=0.55pt, draw=black!80}
+    box/.style={draw=black!80, line width=0.5pt, rounded corners=1pt, fill=white, align=center, font=\scriptsize},
+    frozen/.style={draw=black!80, line width=0.5pt, rounded corners=1pt, fill=black!6, align=center, font=\scriptsize},
+    trainable/.style={draw=red!45!black, line width=0.65pt, rounded corners=1pt, fill=red!6, align=center, font=\scriptsize},
+    arr/.style={-{Stealth[length=3.5pt,width=2.6pt]}, line width=0.5pt, draw=black!80}
 ]
-\node[box, minimum width=2.05cm, minimum height=0.86cm] (img) at (1.03, 2.02) {Page Image $I$\\{\scriptsize Portrait RGB}};
-\node[box, minimum width=2.05cm, minimum height=0.86cm] (prm) at (1.03, 0.68) {Prompt $g$\\{\scriptsize \mshort{} / \mdetail{}}};
-
-\node[frozen, minimum width=2.75cm, minimum height=0.86cm] (vis) at (3.95, 2.02) {ViT Encoder (\texttt{fp16})\\{\scriptsize M-RoPE, DeepStack}};
-\node[frozen, minimum width=2.75cm, minimum height=0.86cm] (txt) at (3.95, 0.68) {Text Embedding\\{\scriptsize Prompt Mask ($-100$)}};
-
-\node[box, minimum width=1.28cm, minimum height=2.16cm] (tok) at (6.45, 1.35) {Tokens $x$\\{\scriptsize 256--1024}\\{\scriptsize vis + text}};
-
-\draw[dashed, draw=black!50, line width=0.55pt, rounded corners=2pt] (7.50, 0.06) rectangle (12.25, 2.78);
-\node[font=\scriptsize\bfseries, text=black!85] at (9.88, 2.58) {Qwen2-2B / Qwen3-4B Decoder};
-
-\node[frozen, minimum width=3.15cm, minimum height=0.78cm] (w0) at (9.32, 1.92) {Pretrained $W_0 x$\\{\scriptsize 4-bit NF4 (Frozen)}};
-\node[trainable, minimum width=3.15cm, minimum height=0.84cm] (lora) at (9.32, 0.62) {LoRA $\frac{\alpha}{r}BAx$ (+Merger)\\{\scriptsize $0.83\%$ (V7) / $0.76\%$ (V2)}};
-\node[draw=black!80, line width=0.55pt, circle, inner sep=1.1pt, fill=white, font=\footnotesize] (sum) at (11.65, 1.30) {$+$};
-
-\node[box, minimum width=3.20cm, minimum height=0.86cm] (cap) at (14.32, 2.02) {Caption $Y$ + Guard\\{\scriptsize Zero \texttt{hoc10.vn}, keeps \texttt{?}}};
-\node[box, minimum width=3.20cm, minimum height=0.86cm] (tts) at (14.32, 0.68) {Normalizer $\phi(Y)$ + TTS\\{\scriptsize 48\,kHz 1-Voice (\texttt{.mp3})}};
-
-\draw[arr] (img.east) -- (vis.west);
-\draw[arr] (prm.east) -- (txt.west);
-\draw[arr] (vis.east) -- (vis.east -| tok.west);
-\draw[arr] (txt.east) -- (txt.east -| tok.west);
-\draw[arr] (tok.east) -- (7.36, 1.35) |- (w0.west);
-\draw[arr] (tok.east) -- (7.36, 1.35) |- (lora.west);
-\draw[arr] (w0.east) -| (sum.north);
-\draw[arr] (lora.east) -| (sum.south);
-\draw[arr] (sum.east) -- (12.40, 1.30) |- (cap.west);
-\draw[arr] (cap.south) -- (tts.north);
+\node[box, minimum width=1.95cm, minimum height=0.72cm] (img) at (0.98, 1.55) {Page Image $I$\\{\tiny Portrait RGB}};
+\node[box, minimum width=1.95cm, minimum height=0.72cm] (prm) at (0.98, 0.52) {Prompt $g$\\{\tiny \mshort{} / \mdetail{}}};
+\node[frozen, minimum width=2.55cm, minimum height=0.72cm] (vis) at (3.70, 1.55) {ViT Encoder (\texttt{fp16})\\{\tiny M-RoPE, DeepStack}};
+\node[frozen, minimum width=2.55cm, minimum height=0.72cm] (txt) at (3.70, 0.52) {Text Embedding\\{\tiny Prompt Mask ($-100$)}};
+\node[box, minimum width=1.22cm, minimum height=1.75cm] (tok) at (6.05, 1.03) {Tokens $x$\\{\tiny 256--1024}\\{\tiny vis+text}};
+\draw[dashed, draw=black!50, line width=0.5pt] (7.02, 0.04) rectangle (11.75, 2.12);
+\node[font=\tiny\bfseries, text=black!85] at (9.38, 1.96) {Qwen2-2B / Qwen3-4B Decoder};
+\node[frozen, minimum width=3.02cm, minimum height=0.64cm] (w0) at (8.80, 1.46) {Pretrained $W_0 x$\\{\tiny 4-bit NF4 (Frozen)}};
+\node[trainable, minimum width=3.02cm, minimum height=0.68cm] (lora) at (8.80, 0.48) {LoRA $\frac{\alpha}{r}BAx$ (+Merger)\\{\tiny 0.83\% (V7) / 0.76\% (V2)}};
+\node[draw=black!80, line width=0.5pt, circle, inner sep=0.9pt, fill=white, font=\scriptsize] (sum) at (11.12, 0.99) {$+$};
+\node[box, minimum width=3.05cm, minimum height=0.72cm] (cap) at (13.68, 1.55) {Caption $Y$ + Guard\\{\tiny 0 \texttt{hoc10.vn}, keeps \texttt{?}}};
+\node[box, minimum width=3.05cm, minimum height=0.72cm] (tts) at (13.68, 0.52) {Normalizer $\phi(Y)$ + TTS\\{\tiny 48\,kHz 1-Voice (\texttt{.mp3})}};
+\draw[arr] (img.east) -- (vis.west); \draw[arr] (prm.east) -- (txt.west);
+\draw[arr] (vis.east) -- (vis.east -| tok.west); \draw[arr] (txt.east) -- (txt.east -| tok.west);
+\draw[arr] (tok.east) -- (6.88, 1.03) |- (w0.west); \draw[arr] (tok.east) -- (6.88, 1.03) |- (lora.west);
+\draw[arr] (w0.east) -| (sum.north); \draw[arr] (lora.east) -| (sum.south);
+\draw[arr] (sum.east) -- (11.90, 0.99) |- (cap.west); \draw[arr] (cap.south) -- (tts.north);
 \end{tikzpicture}
-\caption{Overview of our V7 (Qwen2-VL-2B) and V2 (Qwen3-VL-4B) framework. Gray blocks are frozen; the light blue block trains low-rank adapters (with V2 cross-modal merger LoRA and pedagogical loss weighting $\times 1.8$).}
+\caption{End-to-end V7 (Qwen2-VL-2B) and V2 (Qwen3-VL-4B) pipeline. Shaded blocks are frozen; the tinted block trains low-rank adapters (plus V2 cross-modal merger LoRA and pedagogical loss weighting $\times 1.8$).}
 \label{fig:architecture}
 \end{figure*}
 
-Adapting general Vision-Language Models (VLMs) to Vietnamese textbooks exposes three bottlenecks: (1) fixed low-res encoders ($224^2$--$336^2$) blur tone diacritics; (2) zero-shot VLMs frequently \textit{solve} exercises instead of preserving \texttt{?} blanks; and (3) cross-publisher verbosity shifts (272 vs.\ 743 mean words) destabilize unconstrained decoding. Our contributions are:
-\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{2pt}
-    \item \textbf{Leakage-Free Audit \& Watermark-Clean SFT:} We audit 2,589 scans across 20 books (removing 5 blank pages + 1 SHA-256 duplicate) into a 2,583-page book-level split and build a watermark-clean V2 training set preserving 142 page numbers.
-    \item \textbf{Two-Generation Dynamic QLoRA (V7 $\rightarrow$ V2):} We progress from Qwen2-VL-2B (V7, 0.829\%) to Qwen3-VL-4B (V2, 0.760\%) with lossless \texttt{fp16} ViT, cross-modal merger LoRA, and pedagogical token-weighted loss ($\times 1.8$).
-    \item \textbf{Accessibility Guard \& 48\,kHz TTS:} We pair 95\% CI evaluation, Numeric OCR Recall, and Non-Spoiling \texttt{?} rate with a rule-based Smart Guard (99.72/100 compliance) and single-voice 48\,kHz bilingual TTS (9.0\% CER).
-\end{itemize}
+\section{Method}\vspace{-2pt}
+\textbf{Dynamic Budgeting \& LoRA.} Unbounded $1700{\times}2200$ scans exceed 4,700 tokens. We cap visual tokens to $[256,896]$ in V7 ($28^2$ px/token, mean 789.9) and $[256,1024]$ in V2 ($32^2$ px/token, mean 718.1, \textbf{$-$9.1\% tokens}). V7 freezes ViT, merger, and 4-bit LLM weights, training LoRA ($r{=}16,\alpha{=}32$, dropout 0.05) on LLM $W_{q,k,v,o,\text{gate,up,down}}$ (\textbf{18.46M / 0.829\%}). V2 keeps ViT in lossless \texttt{fp16} (\texttt{llm\_int8\_skip\_modules=["visual","lm\_head"]}) and also adapts \texttt{merger} and \texttt{deepstack\_merger\_list} (\textbf{33.98M / 0.760\%}).
 
-\section{Problem Description and Scope}
-Given a printed textbook page image $I \in \mathbb{R}^{H \times W \times 3}$ and granularity tag $g \in \{\mshort{}, \mdetail{}\}$, our VLM outputs a Vietnamese caption $Y = f_{\theta_0 + \Delta\theta}(I, g)$, refined by a Smart Guard and normalizer $\phi(\cdot)$ into spoken audio $A = \text{TTS}(\phi(Y))$.
-\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
-    \item \textbf{In-Scope:} Printed Vietnamese elementary textbooks (Grades 1--4, five subjects), dual-granularity captioning (\mshort{}: 1--3 sentence topic overview; \mdetail{}: top-down, left-to-right OCR, diagrams, and preserved \texttt{?} blanks), and neural TTS.
-    \item \textbf{Out-of-Scope:} Cursive handwriting, live video tracking, and open-world scenes outside instructional pages.
-\end{itemize}
-
-\section{Related Work}
-\textbf{Assistive \& Vietnamese Captioning.} VizWiz-Captions \cite{gurari2020captioning} showed blind users prioritize legible text, while \citet{lundgard2021accessible} motivated progressive short-to-detail disclosure. UIT-OpenViIC \cite{bui2023uitopenviic} advances open-domain Vietnamese captioning but lacks structured reading order, dense OCR, and blank-preservation rules.
-
-\textbf{Dynamic-Resolution VLMs \& PEFT.} Fixed-grid bridges like BLIP-2 \cite{li2023blip2} compress pages into 32 query tokens, losing small script. Qwen2-VL \cite{wang2024qwen2vl} introduces \textit{Naive Dynamic Resolution} ($28{\times}28$ px/token) and M-RoPE; Qwen3-VL upgrades to $32{\times}32$ px/token with DeepStack multi-level fusion. We freeze the ViT tower and apply 4-bit QLoRA \cite{hu2022lora,dettmers2023qlora} to preserve pretrained perception on 16\,GB GPUs.
-
-\section{Method}
-Figure~\ref{fig:architecture} illustrates our pipeline from dynamic-resolution perception through Smart Guard and 48\,kHz TTS.
-
-\textbf{Dynamic Visual Token Budgeting.} Unbounded $1700{\times}2200$ scans exceed 4,700 tokens and risk OOM. We cap visual tokens to $[256, 896]$ in V7 ($28^2$ px/token) and $[256, 1024]$ in V2 ($32^2$ px/token), keeping native portrait aspect ratios ($\sim 1{:}1.38$) while using 9.1\% fewer tokens on average in V2 (718.1 vs.\ 789.9).
-
-\textbf{LoRA Adaptation (V7 vs.\ V2).} In V7 (Qwen2-VL-2B), we freeze the ViT, merger, and 4-bit NF4 weights, attaching LoRA ($r{=}16, \alpha{=}32$, dropout $0.05$) to LLM $W_{q,k,v,o}$ and $W_{\text{gate,up,down}}$ (\textbf{18.46M / 0.829\%} trainable). In V2 (Qwen3-VL-4B), we keep the ViT in lossless \texttt{fp16} (\texttt{llm\_int8\_skip\_modules=["visual","lm\_head"]}) to prevent T4 \texttt{CUBLAS} faults and OCR quantization noise, and additionally adapt cross-modal \texttt{merger} and \texttt{deepstack\_merger\_list} projections (\textbf{33.98M / 0.760\%} trainable).
-
-\textbf{Verbosity-Conditioned Pedagogical SFT.} To reconcile dual-style \mdetail{} lengths (272w vs.\ 743w), we train with tags (\textsc{Short}, \textsc{Detail-Concise}, \textsc{Detail-Full}) plus \textbf{20\% generic dropout} (\textsc{Detail}) and assistant-only loss masking ($-100$ on prompt/image tokens). V2 removes 179 \texttt{hoc10.vn} watermark strings from Train while preserving 142 page numbers, and upweights digits, operators, units, and \texttt{?} tokens by $w_t = 1.8$ (6,124 tokens):
-\begin{equation}
+\textbf{Pedagogical Conditioned SFT.} To reconcile dual-style \mdetail{} lengths (272w vs.\ 743w), we train with explicit tags (\textsc{Short}, \textsc{Detail-Concise}, \textsc{Detail-Full}), \textbf{20\% generic dropout}, and assistant-only loss masking ($-100$). V2 cleans 179 \texttt{hoc10.vn} strings from Train while keeping 142 page numbers, and weights digits, operators, units, and \texttt{?} by $w_t{=}1.8$ (6,124 tokens):
+\vspace{-4pt}
+\begin{equation}\small
 \mathcal{L}(\Delta\theta) = -\frac{\sum_{t=1}^{T} w_t \log P_{\theta_0 + \Delta\theta}(y_t \mid y_{<t}, I, g)}{\sum_{t=1}^{T} w_t}
+\vspace{-4pt}
 \end{equation}
 
-\textbf{Smart Guard \& Single-Voice 48\,kHz TTS.} Decoding sets \texttt{repetition\_penalty=1.0} and \texttt{max\_new\_tokens\_detail=1536} in V2 to avoid digit penalties and mid-sentence cutoffs. Post-decoding, \texttt{smart\_caption\_guard.py} strips residual \texttt{hoc10.vn} leaks, collapses 2--45w repetition cycles, snaps dangling tails to sentence boundaries, and applies context-gated math diacritic fixes. Normalizer $\phi(Y)$ expands 18 units, chained operators, fractions, tables (\texttt{,} / \vi{\texttt{ô trống}}), and acronyms before 48\,kHz single-voice VieNeu-TTS v3 Turbo synthesis ($-16$\,LUFS).
+\textbf{Smart Guard \& Single-Voice TTS.} V2 decodes with \texttt{rep\_pen=1.0} and \texttt{max\_new\_tokens\_detail=1536}. Post-decoding, \texttt{smart\_caption\_guard.py} removes residual \texttt{hoc10.vn}, collapses 2--45w repetition loops, snaps dangling tails, and fixes math diacritics by context (e.g., \vi{``Số lợn''}$\rightarrow$\vi{``Số lớn''} while preserving animal \vi{``con lợn''}). Normalizer $\phi(Y)$ expands 18 units, operators, fractions, table blanks (\vi{\texttt{ô trống}}), and strips quotes before 48\,kHz VieNeu-TTS v3 Turbo synthesis ($-16$\,LUFS).
 
-\section{Experimental Setup}
-\textbf{Dataset Audit.} Across 2,589 scans from 20 books (\vi{Chân Trời Sáng Tạo}, \vi{Kết Nối Tri Thức}, \vi{Cánh Diều}), auditing removes 5 blank scans and 1 SHA-256 duplicate colophon, yielding \textbf{2,583 clean pages} (Table~\ref{tab:dataset}; 67.3\% contain \texttt{?} blanks; $8.6{\times}$ pixel area span). Strict book-level splits enforce 0\% book and hash leakage.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig1_dataset_eda.pdf}
+\caption{Audited 2,583-page benchmark statistics: (a) leakage-free stratified book-level split across three curricula, (b) subject distribution across splits, and (c) mean caption word length across granularity branches.}
+\label{fig:eda}
+\end{figure*}
+
+\section{Experimental Setup}\vspace{-2pt}
+Auditing 2,589 scans from 20 books (\vi{Chân Trời Sáng Tạo}, \vi{Kết Nối Tri Thức}, \vi{Cánh Diều}) yields \textbf{2,583 clean pages} (Table~\ref{tab:dataset}; 67.3\% with \texttt{?} blanks; $8.6{\times}$ pixel area span) split strictly by book (0\% hash/book leakage). Both V7 and V2 train 2 epochs (438 steps, eff.\ batch 16, cosine) on Kaggle Tesla T4 (Table~\ref{tab:hyper}). Metrics use corpus BLEU-4 \cite{papineni2002bleu}, ROUGE-L \cite{lin2004rouge}, CIDEr-D \cite{vedantam2015cider}, BERTScore-F1 \cite{zhang2020bertscore} ($B{=}1{,}000$ 95\% CIs), Numeric OCR Recall, Non-Spoiling \texttt{?} rate, and an exported 80-page rubric \cite{zheng2023judging}.
 
 \begin{table}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{1.5pt}
+\centering\scriptsize
+\setlength{\tabcolsep}{1.2pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
 \toprule
 \textbf{Split} & \textbf{Books} & \textbf{Pages (Pairs)} & \textbf{Short / Detail} & \textbf{B1 / B2 (\%)} \\
@@ -150,17 +132,15 @@ Figure~\ref{fig:architecture} illustrates our pipeline from dynamic-resolution p
 Train & 13 & 1,750 (3,500) & 37.0w / 514.1w & 52.8 / 47.2 \\
 Val   & 3  & 365 (730)     & 36.5w / 567.8w & 58.9 / 41.1 \\
 Test  & 4  & 468 (936)     & 34.9w / 499.3w & 45.3 / 54.7 \\
-\midrule
 \textbf{Total} & \textbf{20} & \textbf{2,583 (5,166)} & \textbf{36.5w / 518.9w} & \textbf{52.3 / 47.7} \\
 \bottomrule
 \end{tabular*}
-\caption{Stratified book-level dataset split (B1: CTST/KNTT 743.3w detail mean; B2: CD 272.0w).}
+\caption{Stratified book-level dataset split (B1: CTST/KNTT 743w; B2: CD 272w).}
 \label{tab:dataset}
 \end{table}
 
 \begin{table}[t]
-\centering
-\footnotesize
+\centering\scriptsize
 \setlength{\tabcolsep}{1.0pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccccc@{}}
 \toprule
@@ -184,170 +164,46 @@ V2: 4B Uncond.       & \VTwoUDetB & \VTwoUDetR & \VTwoUDetC & \VTwoUDetBS & \VTw
 V2: 4B+Guard$^\dagger$ & \VTwoSDetB & \VTwoSDetR & \VTwoSDetC & \VTwoSDetBS & \VTwoSDetNum & \VTwoSDetQ \\
 \bottomrule
 \end{tabular*}
-\caption{Results on 468 unseen test pages (Num: Numeric Recall \%, Q-Kp: Non-Spoiling \texttt{?} \%). Bold marks highest score. $^\dagger$Smart Guard strips \texttt{hoc10.vn}, slightly lowering raw n-gram overlap against uncleaned test refs.}
+\caption{Test results on 468 unseen pages. Bold: best. $^\dagger$Guard strips \texttt{hoc10.vn} present in uncleaned refs.}
 \label{tab:main_results}
 \end{table}
 
-\textbf{Training \& Metrics.} All models train for 2 epochs (438 steps, eff.\ batch 16, cosine schedule) on Kaggle Tesla T4 (Table~\ref{tab:hyperparams}). V7 converged in 302.4 min (8.66\,GB peak, final train loss 0.9011); V2 ($\text{lr}=1.5{\times}10^{-4}$, single-pass collator) used 12.26\,GB peak, reducing validation loss across steps $110{\rightarrow}220{\rightarrow}330$ from $0.842{\rightarrow}0.787{\rightarrow}\mathbf{0.773}$ (step-430 train loss 0.5915; Appendix Figure~\ref{fig:v2curve}). We evaluate corpus BLEU-4 \cite{papineni2002bleu}, ROUGE-L \cite{lin2004rouge}, CIDEr-D \cite{vedantam2015cider}, and BERTScore-F1 \cite{zhang2020bertscore} with $B{=}1{,}000$ 95\% bootstrap CIs, Numeric OCR Recall, Non-Spoiling \texttt{?} rate, and an 80-page 5-criterion rubric \cite{zheng2023judging}.
-
-\section{Results and Analysis}
-\textbf{Core Hypotheses (Table~\ref{tab:main_results}, Figure~\ref{fig:comparison}).}
-\textbf{(H1) Dynamic Resolution (B1 $\rightarrow$ B2):} Raising tokens from 137.3 to 789.9 slashes \mdetail{} refusals from \textbf{278/468 (59.4\%)} to \textbf{2/468 (0.4\%)}, lifting Numeric Recall +43.0 pp and \texttt{?} rate +56.9 pp.
-\textbf{(H2) LLM-Targeted LoRA (B2 $\rightarrow$ V7):} Refusals drop to \textbf{0.0\%}, \mshort{} CIDEr-D jumps $35.9{\times}$ ($0.020{\rightarrow}0.718$), and \mdetail{} BLEU-4 triples ($10.53{\rightarrow}33.16$).
-\textbf{(H3) Verbosity Conditioning:} On both V7 and V2, controlled prompting outperforms unconditioned output decisively---in V2, \mdetail{} BLEU-4 jumps $34.67{\rightarrow}\mathbf{41.65}$ (+6.98), ROUGE-L $52.22{\rightarrow}\mathbf{56.68}$, CIDEr-D doubles ($0.191{\rightarrow}\mathbf{0.394}$), and \textit{Math~3} avoids overshoot (425.9w $\rightarrow$ 277.6w vs.\ 294.0w ref).
-\textbf{(H4) V2 Qwen3-VL-4B Upgrade (V7 $\rightarrow$ V2 Ctrl.):} Every metric improves beyond 95\% CI overlap: \mshort{} CIDEr-D \textbf{+113.9\%} ($0.718{\rightarrow}\mathbf{1.536}$), BLEU-4 \textbf{+11.50} ($15.48{\rightarrow}\mathbf{26.98}$), ROUGE-L \textbf{+12.16} ($36.73{\rightarrow}\mathbf{48.89}$); \mdetail{} BLEU-4 \textbf{+8.49} ($[40.56, 42.69]$ vs.\ $[32.13, 34.14]$), ROUGE-L \textbf{+10.96} ($[55.48, 57.69]$ vs.\ $[44.63, 46.74]$), CIDEr-D \textbf{+52.1\%} ($0.259{\rightarrow}\mathbf{0.394}$), BERTScore-F1 \textbf{+1.53} ($90.00{\rightarrow}\mathbf{91.53}$), Numeric Recall \textbf{+10.5 pp} ($76.4\%{\rightarrow}\mathbf{86.9\%}$), and \texttt{?} rate \textbf{+6.3 pp} ($93.1\%{\rightarrow}\mathbf{99.4\%}$).
-
-\textbf{Slices, Guard, TTS \& Latency Trade-Off.} Appendix Table~\ref{tab:subject_slices} shows V2 excels across all four test subjects: \textit{Math~3} reaches \textbf{50.92 B-4 / 65.45 R-L / 88.1\% NumRec}, \textit{Sci.\&Soc.~2} \textbf{49.15 B-4 / 62.98 R-L / 89.4\% NumRec / 100.0\% Q-Kp}, \textit{Viet.~4} \textbf{40.39 B-4 / 83.5\% NumRec} (+16.9 pp vs.\ V7), and \textit{Ethics~1} \textbf{30.74 B-4 / 83.4\% NumRec / 100.0\% Q-Kp}. Watermark-clean training cut raw \texttt{hoc10.vn} leaks by 75.5\% (102 $\rightarrow$ 25/468), and Smart Guard eliminates the rest (0 leaks, 0 truncations, 2 loops, \textbf{99.72/100 compliance}; flagged pages fall $31{\rightarrow}\mathbf{6/468}$). Minor n-gram dip after Guard (41.65 $\rightarrow$ 41.34 B-4) arises solely from stripping \texttt{hoc10.vn} present in uncleaned references. The sole trade-off is inference latency on 4-bit T4 (85.9s vs.\ 45.1s \mdetail{}), acceptable for pre-rendered offline study packs. On audio, VieNeu-TTS v3 Turbo (\vi{Trúc Ly}, 48\,kHz single voice) cuts CER from 66.0\% (raw Edge-TTS Lithuanian drift) to \textbf{9.0\%} with \textbf{88.9\% IT-term recall} (Table~\ref{tab:tts_bench}).
-
-\section{Conclusion and Future Work}
-We delivered an end-to-end accessible Vietnamese textbook captioning and TTS system progressing from Qwen2-VL-2B (V7) to Qwen3-VL-4B (V2). V2 achieves 0.0\% refusals, 1.536 \mshort{} CIDEr-D, 41.65 \mdetail{} BLEU-4, 56.68 ROUGE-L, 91.53 BERTScore-F1, 86.9\% numeric OCR recall, 99.4\% non-spoiling \texttt{?} preservation, 99.72/100 Guard compliance (only 6/468 pages flagged), and 9.0\% TTS CER. Future work focuses on completing dual-annotator grading on our exported 80-page rubric, optional DPO refinement on residual failure pairs, and quantized GPU/edge serving to reduce latency.
-
-\section{Summary of Proposed Method}
-Our four-part contribution comprises: (1) SHA-256 + blank-page dataset audit with watermark-clean SFT; (2) dynamic visual token budgeting ($[256, 896/1024]$) with lossless \texttt{fp16} ViT; (3) verbosity-conditioned QLoRA (0.83\%/0.76\%) adding merger adapters and $\times 1.8$ pedagogical loss weighting; and (4) Smart Pedagogical Guard + single-voice 48\,kHz Vietnamese--English TTS.
-
-\section{Data, Source Code, and Notebook}
-All split scripts, V7/V2 training, inference, Guard, TTS, evaluation code, GPU notebooks, reproducibility guide, offline WCAG 2.1 AA web demo, and 48\,kHz audio demos are available at \DriveRepoURL{} and archived in our submission folder: \DriveFolderURL. Full V2 outputs and adapters are packaged in \texttt{NLP\_V2\_Results\_Download.zip} (1.26\,GB).
-
-\bibliography{references}
-
-\clearpage
-\appendix
-\twocolumn[{%
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/fig2_model_comparison.pdf}
-\captionof{figure}{Empirical \mdetail{} comparison across 468 unseen test pages from B1 ($336^2$) through V7 (Qwen2-VL-2B) and V2 (Qwen3-VL-4B): (a) ROUGE-L and CIDEr-D ($\times 100$), and (b) Numeric OCR Recall (\%) and Non-Spoiling \texttt{?} Preservation (\%).}
+\includegraphics[width=0.92\textwidth]{figures/fig2_model_comparison.pdf}
+\caption{Empirical \mdetail{} progression across 468 unseen test pages from B1 ($336^2$) through V7 (Qwen2-VL-2B) and V2 (Qwen3-VL-4B): (a) ROUGE-L and CIDEr-D ($\times 100$); (b) Numeric OCR Recall and Non-Spoiling \texttt{?} Preservation (\%).}
 \label{fig:comparison}
-\vspace{0.45em}
-\includegraphics[width=0.95\textwidth]{figures/fig1_dataset_eda.pdf}
-\captionof{figure}{Audited 2,583-page benchmark statistics: (a) leakage-free stratified book-level split across three national curricula, (b) subject distribution across splits, and (c) mean caption word length across granularity branches.}
-\label{fig:eda}
-\vspace{0.55em}
-}]
+\end{figure*}
 
-\section{Subject Slices, Convergence \& Qualitative Sample}
-\label{app:eda_sample}
-Table~\ref{tab:subject_slices} compares V7 and V2 \mdetail{} slices across all four test books, 95\% bootstrap CIs ($B{=}1{,}000$), and refusal/watermark audits. Figure~\ref{fig:v2curve} plots V2's exact convergence from \texttt{checkpoint-438/trainer\_state.json}. Table~\ref{tab:sample} shows real outputs on unseen Test page \textit{\vi{Cánh Diều} Math~3} p.~83.
+\section{Results and Analysis}\vspace{-2pt}
+Table~\ref{tab:main_results} and Figure~\ref{fig:comparison} verify all four hypotheses on 468 unseen pages:
+\textbf{(H1) Dynamic Res (B1$\rightarrow$B2):} \mdetail{} refusals drop from \textbf{278/468 (59.4\%)} to \textbf{2/468 (0.4\%)}, Numeric Recall rises +43.0 pp, and \texttt{?} rate rises +56.9 pp.
+\textbf{(H2) LLM-Targeted LoRA (B2$\rightarrow$V7):} Refusals hit \textbf{0.0\%}, \mshort{} CIDEr-D jumps $35.9{\times}$ ($0.020{\rightarrow}0.718$), and \mdetail{} BLEU-4 triples ($10.53{\rightarrow}33.16$).
+\textbf{(H3) Conditioning:} On V2, controlled prompting jumps \mdetail{} BLEU-4 $34.67{\rightarrow}\mathbf{41.65}$ (+6.98), ROUGE-L $52.22{\rightarrow}\mathbf{56.68}$, and doubles CIDEr-D ($0.191{\rightarrow}\mathbf{0.394}$), curbing Math~3 overshoot (425.9w$\rightarrow$277.6w vs.\ 294.0w ref).
+\textbf{(H4) V7$\rightarrow$V2 (Qwen3-VL-4B):} Every metric beats V7 beyond 95\% CI overlap: \mshort{} CIDEr-D \textbf{+113.9\%} ($0.718{\rightarrow}\mathbf{1.536}$), \mdetail{} BLEU-4 \textbf{+8.49} ($[40.56,42.69]$ vs.\ $[32.13,34.14]$), ROUGE-L \textbf{+10.96} ($[55.48,57.69]$ vs.\ $[44.63,46.74]$), BERTScore-F1 \textbf{+1.53} ($91.53$), Numeric Recall \textbf{+10.5 pp} ($86.9\%$), and \texttt{?} rate \textbf{+6.3 pp} ($99.4\%$).
 
-\begin{table}[!ht]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{1.2pt}
+\textbf{Slices, Guard, TTS \& Trade-Offs.} Table~\ref{tab:slices} shows V2 excels across all four books (Math~3: \textbf{50.92 B-4 / 65.45 R-L / 88.1\% NumRec}; Sci.\&Soc.~2: \textbf{49.15 B-4 / 100\% Q-Kp}; Viet.~4: \textbf{40.39 B-4 / 83.5\% NumRec}). Clean training cuts raw \texttt{hoc10.vn} leaks by 75.5\% ($102{\rightarrow}25$); Smart Guard drops leaks and cutoffs to \textbf{0}, loops $12{\rightarrow}2$, lifting compliance from $92.71{\rightarrow}98.66$ (V7, 31 flags) to \textbf{98.22$\rightarrow$99.72/100 (V2, 6 flags)}. Untuned \texttt{PaddleOCR-VL-1.5} base scored only 42.1\% NumRec on Math~3 p.~83 (vs.\ 88.1\% V2), validating fine-tuned VLMs. Sole trade-off: 4-bit T4 \mdetail{} latency increases from 45.1s to 85.9s (acceptable for offline study packs). On audio (\texttt{faster-whisper small}, VAD, loop-free), single-voice 48\,kHz VieNeu-TTS v3 Turbo (\vi{Trúc Ly}) cuts CER from \textbf{66.0\%} (raw Edge-TTS Lithuanian drift) to \textbf{9.0\%} with \textbf{88.9\%} IT-term recall (Table~\ref{tab:tts}), and our blank-page guard achieves \textbf{0/25 false positives} across 5 camera degradations. On Math~3 p.~83 (\texttt{page\_084}), V2 transcribes 40\,kg/4\,kg problems, the $4{\times}6$ table (\texttt{12,45,35,24,42}/\texttt{4,5,7,3,6}), and every \texttt{?} blank cleanly (100/100 compliance).
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{1.0pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc@{}}
 \toprule
-\textbf{Subject (N, Ref w)} & \textbf{Sys.} & \textbf{B-4} & \textbf{R-L} & \textbf{CIDEr} & \textbf{N/Q (\%)} \\
+\textbf{Subject (N, Ref w)} & \textbf{V7 B-4} & \textbf{V2 B-4} & \textbf{V2 R-L} & \textbf{V2 CIDEr} & \textbf{V2 N/Q\%} \\
 \midrule
-Viet.\ 4 (147, 767) & V7 C & 31.12 & 40.87 & 0.113 & 66.6/89.0 \\
-\textbf{Viet.\ 4 (147, 767)} & \textbf{V2 C} & \textbf{40.39} & \textbf{49.84} & 0.093 & \textbf{83.5/98.9} \\
-Math 3 (126, 294)   & V7 C & 38.77 & 52.03 & 0.309 & 80.7/97.9 \\
-Math 3 (126, 294)   & V2 U & 36.28 & 56.26 & 0.073 & \textbf{90.9/100} \\
-\textbf{Math 3 (126, 294)} & \textbf{V2 C} & \textbf{50.92} & \textbf{65.45} & \textbf{0.509} & 88.1/98.9 \\
-Sci.\&Soc.\ 2 (130, 260) & V7 C & 37.37 & 50.43 & 0.393 & 79.4/92.5 \\
-\textbf{Sci.\&Soc.\ 2 (130, 260)} & \textbf{V2 C} & \textbf{49.15} & \textbf{62.98} & \textbf{0.715} & \textbf{89.4/100} \\
-Ethics 1 (65, 770)  & V7 C & 25.15 & 35.06 & 0.091 & 67.5/92.6 \\
-\textbf{Ethics 1 (65, 770)} & \textbf{V2 C} & \textbf{30.74} & \textbf{42.52} & 0.062 & \textbf{83.4/100} \\
-\midrule
-\multicolumn{6}{@{}p{\columnwidth}@{}}{\textbf{95\% CI (V2 Ctrl.):} B-4 [40.56, 42.69], R-L [55.48, 57.69], CIDEr [0.29, 0.51].} \\
-\multicolumn{6}{@{}p{\columnwidth}@{}}{\textbf{Refusals (\mdetail{}):} B1 278 (59.4\%), B2 2 (0.4\%), V7/V2 \textbf{0 (0.0\%)}.} \\
-\multicolumn{6}{@{}p{\columnwidth}@{}}{\textbf{\texttt{hoc10.vn}:} V7 Ctrl 102$\rightarrow$0; V2 Uncd 62; \textbf{V2 Ctrl 25$\rightarrow$0} (Guard).} \\
+Viet.\ 4 (147, 767)      & 31.12 & \textbf{40.39} & 49.84 & 0.093 & 83.5/98.9 \\
+Math 3 (126, 294)        & 38.77 & \textbf{50.92} & 65.45 & 0.509 & 88.1/98.9 \\
+Sci.\&Soc.\ 2 (130, 260) & 37.37 & \textbf{49.15} & 62.98 & 0.715 & 89.4/100 \\
+Ethics 1 (65, 770)       & 25.15 & \textbf{30.74} & 42.52 & 0.062 & 83.4/100 \\
 \bottomrule
 \end{tabular*}
-\caption{Per-subject \mdetail{} slices on 468 test pages (N/Q: Numeric Recall / Non-Spoiling \texttt{?} \%; U: Unconditioned, C: Controlled).}
-\label{tab:subject_slices}
+\caption{Per-subject \mdetail{} controlled slices (V7 vs.\ V2, N=468).}
+\label{tab:slices}
 \end{table}
 
-\begin{figure}[!ht]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig4_v2_training_curve.pdf}
-\caption{V2 Qwen3-VL-4B training and validation loss over 2 epochs (438 steps; val 730 pairs: $0.842{\rightarrow}0.787{\rightarrow}\mathbf{0.773}$).}
-\label{fig:v2curve}
-\end{figure}
-
-\begin{table}[!ht]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}p{0.21\columnwidth}p{0.75\columnwidth}@{}}
-\toprule
-\textbf{System} & \textbf{Unseen Test Output (\textit{\vi{Cánh Diều Toán 3}}, p.~83)} \\
-\midrule
-B1 ($336^2$) & \mshort{}: \textit{``\vi{Quản sát so đồ sau nhà hàng...}''} (hallucination). \mdetail{}: \textit{``Sorry, but I can't assist with that.''} (refusal). \\
-B2 (ZS Dyn) & \mshort{}: \textit{``...\vi{lớp 10... hai con lợn}''} (wrong grade/count). \mdetail{}: \textit{``\vi{nặng hơn con gà?}''} (wrong op). \\
-V7 2B (Ctrl) & \mdetail{}: \textit{``\vi{Một con lợn cân nặng 40 kg...}''} (correct OCR; emits \texttt{hoc10.vn}, stripped by Guard). \\
-\textbf{V2 4B (Smart)} & \mshort{}: \textit{``\vi{Trang bài tập Toán gồm các bài toán về so sánh số lượng, điền số vào bảng và giải toán có lời văn...}''} \mdetail{}: exact $4{\times}6$ table (\texttt{12,45,35,24,42} / \texttt{4,5,7,3,6} / \texttt{3,?,?,?,?} / \texttt{8,?,?,?,?}), \textbf{100/100 compliance, 0 leaks}. \\
-\bottomrule
-\end{tabular}
-\caption{Real qualitative outputs on unseen Test Math~3 p.~83 (\texttt{page\_084}, $1700{\times}2200$ PNG).}
-\label{tab:sample}
-\end{table}
-
-\section{Hyperparameters, Prompts, and Rubric}
-Table~\ref{tab:hyperparams} compares verified V7 and V2 QLoRA setups side-by-side. Prompt templates enforce top-down reading order and non-spoiling \texttt{?} preservation:
-\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
-    \item \mshort{}: {\scriptsize\textit{\vi{[CHẾ ĐỘ: TỔNG QUAN NGẮN] Hãy mô tả ngắn gọn nội dung tổng quan của trang sách giáo khoa này trong khoảng 1 đến 3 câu để học sinh khiếm thị nắm nhanh chủ đề và cấu trúc chính của trang.}}}
-    \item \mdetail{}: {\scriptsize\textit{\vi{[CHẾ ĐỘ: CHI TIẾT] Hãy mô tả chi tiết toàn bộ nội dung trang sách giáo khoa này theo trình tự hợp lý cho học sinh khiếm thị, bao gồm tiêu đề, văn bản bài học hoặc đề bài tập, các hình ảnh minh họa, bố cục không gian và các ô trống/dấu hỏi cần làm.}}}
-\end{itemize}
-{\small Our exported 80-page rubric (\texttt{accessibility\_audit\_80pages\_v2.json}) scores 1--5 across: (1) \textit{OCR Faithfulness}, (2) \textit{Counting \& Spatial Accuracy}, (3) \textit{Logical Reading Order}, (4) \textit{Non-Spoiling \& Groundedness}, and (5) \textit{TTS Listenability}, analyzed with \texttt{src/human\_eval\_stats.py} (Cohen's $\kappa$ / QWK).}
-
-\begin{table}[!ht]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{1.2pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lll@{}}
-\toprule
-\textbf{Setting} & \textbf{V7 (2B)} & \textbf{V2 (4B)} \\
-\midrule
-Backbone & Qwen2-VL-2B & Qwen3-VL-4B \\
-Quantization & 4-bit NF4 & 4-bit LLM + \texttt{fp16} ViT \\
-Visual Budget & $[256, 896]$ ($28^2$) & $[256, 1024]$ ($32^2$) \\
-Trainable Params & 18.46M (0.829\%) & 33.98M (0.760\%) \\
-LoRA Targets & LLM 7 projs & LLM + Merger/DeepStack \\
-Train Split / Weight & Raw / 1.0 & Clean / PedWeight 1.8 \\
-LR / Epochs / Steps & $2{\times}10^{-4}$ / 2 / 438 & $1.5{\times}10^{-4}$ / 2 / 438 \\
-Max Detail Tokens & 1,050 & 1,536 (\texttt{rep\_pen=1.0}) \\
-Peak VRAM (T4) & 8.66\,GB & 12.26\,GB \\
-\bottomrule
-\end{tabular*}
-\caption{Verified QLoRA hyperparameters (V7 vs.\ V2).}
-\label{tab:hyperparams}
-\end{table}
-
-\section{Single-Voice TTS Benchmark, Guard \& Robustness}
-Table~\ref{tab:tts_bench} reports loop-free ASR round-trip evaluation (\texttt{faster-whisper small}, \texttt{temperature=0.0}, VAD enabled) comparing Edge-TTS against single-voice 48\,kHz VieNeu-TTS v3 Turbo (CUDA RTX 4050, 3.3--7.0\,s synthesis). Across 5 camera degradations (Figure~\ref{fig:robustness}), our blank-page guard achieved \textbf{0/25 false positives (0.0\%)}.
-
-\begin{table}[!ht]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{1.5pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc@{}}
-\toprule
-\textbf{TTS System (Hz, 1-Voice?)} & \textbf{Passage} & \textbf{WER\%} & \textbf{CER\%} & \textbf{IT\%} \\
-\midrule
-Edge-TTS raw (24k, Yes) & Math 3 & 81.0 & 66.0 & -- \\
-Edge-TTS + TN (24k, Yes) & Math 3 & 33.3 & 15.7 & -- \\
-Edge-TTS mixed (24k, No) & IT 4 & 17.3 & 12.1 & 66.7 \\
-\textbf{VieNeu \vi{Trúc Ly} (48k, Yes)} & Math+IT & \textbf{19.6} & \textbf{9.0} & \textbf{88.9} \\
-VieNeu \vi{Thiện Minh} (48k, Yes) & Math+IT & 21.0 & 9.8 & \textbf{88.9} \\
-VieNeu \vi{Thục Đoan} (48k, Yes) & Math+IT & 22.5 & 10.4 & \textbf{88.9} \\
-\bottomrule
-\end{tabular*}
-\caption{ASR round-trip TTS intelligibility benchmark (\texttt{faster-whisper small}; IT\%: 9 English Informatics terms recalled).}
-\label{tab:tts_bench}
-\end{table}
-
-\begin{figure}[!ht]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig3_robustness_conditions.png}
-\caption{Synthetic handheld-camera robustness suite on unseen Test pages (blank-page guard: 0/25 false positives).}
-\label{fig:robustness}
-\end{figure}
-
-\noindent\textbf{Smart Pedagogical Guard (V7 vs.\ V2) \& Negative OCR Result.}
-Table~\ref{tab:guard} summarizes \texttt{smart\_caption\_guard.py} across all 468 test pages. Combining V2's clean training split and 1,536-token budget with post-decoding guard rules drops flagged pages from 31 (V7) to just \textbf{6/468 (1.3\%)}, achieving \textbf{99.72/100} compliance. Separately, testing untuned \texttt{PaddleOCR-VL-1.5} base (0.9B, BF16, 3.47\,GB VRAM) on 5 unseen test pages produced severe diacritic errors (42.1\% numeric recall on Math~3 p.~83 vs.\ 80.7\% V7 / 88.1\% V2), confirming untuned generic OCR should not replace adapted VLMs.
-
-\begin{table}[!ht]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{1.5pt}
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{1.1pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc@{}}
 \toprule
 \textbf{Run (N=468)} & \textbf{Comp.\ B$\rightarrow$A} & \textbf{WM} & \textbf{Loops} & \textbf{Trunc.} & \textbf{Flag} \\
@@ -356,8 +212,55 @@ V7 2B Ctrl. & 92.71$\rightarrow$98.66 & 102$\rightarrow$0 & 26$\rightarrow$3 & 7
 \textbf{V2 4B Ctrl.} & \textbf{98.22$\rightarrow$99.72} & \textbf{25$\rightarrow$0} & \textbf{12$\rightarrow$2} & \textbf{8$\rightarrow$0} & \textbf{6} \\
 \bottomrule
 \end{tabular*}
-\caption{Smart Pedagogical Guard audit (Before$\rightarrow$After). WM: \texttt{hoc10.vn} leaks; Trunc.: mid-sentence cutoffs; Flag: pages $<100$.}
+\caption{Smart Pedagogical Guard audit (Before$\rightarrow$After). WM: \texttt{hoc10.vn}; Trunc.: mid-sentence cutoffs; Flag: pages $<100$.}
 \label{tab:guard}
 \end{table}
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{1.1pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Setting} & \textbf{V7 (2B)} & \textbf{V2 (4B)} \\
+\midrule
+Backbone / Quant. & Qwen2-VL / NF4 & Qwen3-VL / NF4+\texttt{fp16} ViT \\
+Visual Tokens     & $[256,896]$ ($28^2$) & $[256,1024]$ ($32^2$) \\
+Trainable LoRA    & 18.46M (0.829\%) & 33.98M (0.760\%, +Merger) \\
+Data / Loss / LR  & Raw / 1.0 / $2{\times}10^{-4}$ & Clean / $\times 1.8$ / $1.5{\times}10^{-4}$ \\
+Detail Max / VRAM & 1,050 / 8.66\,GB & 1,536 / 12.26\,GB \\
+\bottomrule
+\end{tabular*}
+\caption{QLoRA setup (2 epochs, 438 steps, T4; V2 val loss 0.842$\rightarrow$0.787$\rightarrow$0.773).}
+\label{tab:hyper}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.90\columnwidth]{figures/fig4_v2_training_curve.pdf}
+\caption{V2 Qwen3-VL-4B loss curve (438 steps, 730 val pairs).}
+\label{fig:v2curve}
+\end{figure}
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{1.1pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+\textbf{TTS System (Hz, 1-Voice)} & \textbf{WER\%} & \textbf{CER\%} & \textbf{IT\%} \\
+\midrule
+Edge-TTS raw (24k, Yes; Math~3)       & 81.0 & 66.0 & -- \\
+Edge-TTS + TN (24k, Yes; Math~3)      & 33.3 & 15.7 & -- \\
+Edge-TTS mixed (24k, No; IT~4)        & 17.3 & 12.1 & 66.7 \\
+\textbf{VieNeu \vi{Trúc Ly} (48k, Yes; M+IT)} & \textbf{19.6} & \textbf{9.0} & \textbf{88.9} \\
+\bottomrule
+\end{tabular*}
+\caption{Whisper ASR round-trip TTS intelligibility benchmark.}
+\label{tab:tts}
+\end{table}
+
+\section{Conclusion, Artifacts \& Future Work}\vspace{-2pt}
+We presented an end-to-end accessible Vietnamese textbook captioning and TTS pipeline advancing from Qwen2-VL-2B (V7) to Qwen3-VL-4B (V2). V2 achieves 0.0\% refusals, 1.536 \mshort{} CIDEr-D, 41.65 \mdetail{} BLEU-4, 56.68 ROUGE-L, 86.9\% numeric OCR recall, 99.4\% non-spoiling \texttt{?} rate, 99.72/100 Guard compliance (only 6/468 flagged), and 9.0\% TTS CER. Future work covers dual-annotator scoring on our 80-page rubric CSV, DPO on residual failure pairs, and quantized serving to reduce latency. Code, offline WCAG 2.1 AA web demo, and 48\,kHz audio demos: \DriveRepoURL. Full submission bundle (\texttt{NLP\_V2\_Results\_Download.zip}, 1.26\,GB): \DriveFolderURL.
+
+{\small\bibliography{references}}
 
 \end{document}

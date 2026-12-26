@@ -6,33 +6,35 @@
   <title>Talking Pictures for the Blind — Accessible Demo (VN03)</title>
   <style>
     :root {
-      --bg: #f6f8fb;
+      --bg: #f6f2eb;
       --surface: #ffffff;
-      --border: #d5dce6;
-      --navy: #173052;
-      --steel: #2f5b8a;
-      --ice: #e9eff7;
-      --text: #161d27;
-      --muted: #4b586a;
-      --good: #0b635c;
-      --good-bg: #e5f5f3;
-      --warn: #92400e;
-      --warn-bg: #fef3e2;
-      --bad: #991b1b;
-      --bad-bg: #fdecec;
-      --focus: #d97706;
-      --radius: 12px;
-      --shadow: 0 2px 10px rgba(23, 48, 82, 0.06);
+      --tint: #efe9df;
+      --highlight: #f7eef0;
+      --border: #bdb4a6;
+      --border-dark: #2c2420;
+      --primary: #6b1d2a;
+      --primary-dark: #4a121c;
+      --accent: #1b4d3e;
+      --accent-bg: #ebf2ef;
+      --gold: #a67c3b;
+      --text: #1a1614;
+      --muted: #574f49;
+      --bad: #8b1e1e;
+      --bad-bg: #fbecec;
+      --focus: #b45309;
     }
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
     body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Times New Roman", Times, Georgia, serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.5;
+      font-size: 16px;
     }
-    /* WCAG 2.1 AA high-contrast focus & skip link */
     :focus-visible {
       outline: 3px solid var(--focus);
       outline-offset: 2px;
@@ -40,122 +42,138 @@
     .skip-link {
       position: absolute;
       left: -9999px;
-      top: 8px;
+      top: 0;
       z-index: 1000;
-      background: #111827;
+      background: var(--border-dark);
       color: #fff;
       padding: 10px 16px;
-      border-radius: 8px;
       font-weight: 700;
       text-decoration: none;
     }
-    .skip-link:focus { left: 12px; }
+    .skip-link:focus { left: 10px; top: 10px; }
     .sr-only {
       position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
       overflow: hidden;
       clip: rect(0, 0, 0, 0);
       white-space: nowrap;
       border: 0;
     }
     header {
-      background: linear-gradient(125deg, #132540 0%, #1b3659 55%, #2d5582 100%);
-      color: #fff;
-      padding: 24px 24px 18px;
-      border-bottom: 3px solid #7ea6d6;
+      background: var(--primary);
+      color: #faf6f0;
+      padding: 22px 28px 18px;
+      border-bottom: 4px solid var(--gold);
     }
-    .wrap { max-width: 1280px; margin: 0 auto; }
-    header h1 { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: -0.01em; }
-    header p { margin: 0; color: #e2ecf7; font-size: 0.94rem; }
+    .wrap { max-width: 1320px; margin: 0 auto; }
+    header .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e6d5b8;
+      margin-bottom: 4px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    header p { margin: 0; color: #f1e8dc; font-size: 0.98rem; }
     .kpi-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0;
+      margin-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.28);
+      border-left: 1px solid rgba(255,255,255,0.28);
     }
     .kpi {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.24);
-      border-radius: 10px;
-      padding: 9px 13px;
+      background: rgba(255,255,255,0.06);
+      border-right: 1px solid rgba(255,255,255,0.28);
+      border-bottom: 1px solid rgba(255,255,255,0.28);
+      padding: 10px 14px;
     }
-    .kpi .v { font-size: 1.3rem; font-weight: 700; color: #fff; }
-    .kpi .l { font-size: 0.78rem; color: #e0ebf7; }
+    .kpi .v { font-size: 1.38rem; font-weight: 700; color: #fff; line-height: 1.2; }
+    .kpi .l { font-size: 0.8rem; color: #e8ded0; margin-top: 2px; }
     .shortcut-bar {
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 12px auto 0;
-      padding: 0 24px;
-      font-size: 0.82rem;
+      padding: 6px 28px;
+      font-size: 0.86rem;
       color: var(--muted);
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       align-items: center;
+      border-bottom: 1px solid var(--border);
     }
     kbd {
-      background: #fff;
-      border: 1px solid #9aa8bc;
-      border-bottom-width: 2px;
-      border-radius: 4px;
-      padding: 1px 6px;
-      font-size: 0.76rem;
-      font-family: ui-monospace, Consolas, monospace;
-      color: var(--navy);
+      background: var(--surface);
+      border: 1px solid var(--border-dark);
+      padding: 0 5px;
+      font-size: 0.8rem;
+      font-family: "Times New Roman", Times, serif;
+      color: var(--primary);
       font-weight: 700;
     }
     nav.tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 0;
       margin: 14px auto 16px;
-      padding: 0 24px;
-      max-width: 1280px;
+      padding: 0 28px;
+      max-width: 1320px;
     }
     nav.tabs button {
-      border: 1px solid var(--border);
+      font-family: "Times New Roman", Times, serif;
+      border: 1px solid var(--border-dark);
+      border-right-width: 0;
       background: var(--surface);
-      color: var(--navy);
-      padding: 10px 16px;
-      border-radius: 9px;
-      font-weight: 600;
-      font-size: 0.92rem;
+      color: var(--text);
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.96rem;
       cursor: pointer;
-      transition: 0.15s;
     }
-    nav.tabs button:hover { background: var(--ice); }
+    nav.tabs button:last-child { border-right-width: 1px; }
+    nav.tabs button:hover { background: var(--tint); }
     nav.tabs button[aria-selected="true"] {
-      background: var(--navy);
+      background: var(--primary);
       color: #fff;
-      border-color: var(--navy);
-      box-shadow: var(--shadow);
+      border-color: var(--primary-dark);
     }
-    main { max-width: 1280px; margin: 0 auto 40px; padding: 0 24px; }
+    main { max-width: 1320px; margin: 0 auto 36px; padding: 0 28px; }
     .panel { display: none; }
     .panel.active { display: block; }
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
+      border: 1px solid var(--border-dark);
+      padding: 18px 20px;
       margin-bottom: 16px;
     }
-    .card h2 { margin: 0 0 10px; font-size: 1.12rem; color: var(--navy); }
-    .pill-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.22rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 5px;
+      font-weight: 700;
+    }
+    .pill-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center; }
     .pill {
+      font-family: "Times New Roman", Times, serif;
       padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid #b9c4d4;
-      background: #f4f6fa;
+      border: 1px solid var(--border-dark);
+      background: var(--bg);
       color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
     }
-    .pill.active { background: var(--steel); color: #fff; border-color: var(--steel); }
+    .pill:hover { background: var(--tint); }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .inline-player {
       display: flex;
       flex-wrap: wrap;
@@ -163,81 +181,94 @@
       align-items: center;
       padding: 10px 12px;
       margin-bottom: 14px;
-      border-radius: 9px;
-      background: #eef4fc;
-      border: 1px solid #bfd2eb;
+      background: var(--tint);
+      border: 1px solid var(--border-dark);
     }
-    .inline-player audio { height: 34px; flex: 1; min-width: 220px; }
-    .compare-grid { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start; }
+    .inline-player audio { height: 34px; flex: 1; min-width: 240px; }
+    .compare-grid { display: grid; grid-template-columns: 335px 1fr; gap: 18px; align-items: start; }
     @media (max-width: 920px) { .compare-grid { grid-template-columns: 1fr; } }
     .img-box {
       position: sticky;
       top: 12px;
-      background: #f8fafd;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border-dark);
       padding: 10px;
       text-align: center;
     }
     .img-box img {
       max-width: 100%;
       max-height: 520px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border-dark);
       cursor: zoom-in;
     }
-    .img-meta { font-size: 0.82rem; color: var(--muted); margin-top: 8px; text-align: left; }
-    .model-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
-    .m-card { border: 1px solid var(--border); border-radius: 10px; padding: 13px; background: #fff; }
-    .m-card.best { border: 2px solid var(--navy); background: #f8fbff; }
-    .m-card.bad { border-color: #eab5b5; background: #fffafa; }
-    .m-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
-    .m-title { font-weight: 700; font-size: 0.92rem; color: var(--navy); }
+    .img-meta { font-size: 0.86rem; color: var(--muted); margin-top: 8px; text-align: left; }
+    .model-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 10px; }
+    .m-card { border: 1px solid var(--border); padding: 12px 13px; background: #fff; }
+    .m-card.best { border: 2px solid var(--accent); background: var(--accent-bg); }
+    .m-card.bad { border: 1px solid var(--bad); background: var(--bad-bg); }
+    .m-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    .m-title { font-weight: 700; font-size: 0.96rem; color: var(--primary); }
+    .m-card.best .m-title { color: var(--accent); }
     .badge {
-      font-size: 0.72rem; padding: 2px 7px; border-radius: 6px;
-      font-weight: 600; background: var(--ice); color: var(--navy); white-space: nowrap;
+      font-size: 0.75rem; padding: 1px 6px;
+      font-weight: 700; background: var(--tint); color: var(--text);
+      border: 1px solid var(--border);
+      white-space: nowrap;
     }
-    .badge.good { background: var(--good-bg); color: var(--good); }
-    .badge.bad { background: var(--bad-bg); color: var(--bad); }
-    .m-stats { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
-    .m-text { font-size: 0.88rem; white-space: pre-wrap; max-height: 290px; overflow-y: auto; padding-right: 4px; }
-    mark.wm { background: #fde68a; padding: 0 3px; border-radius: 3px; color: #1f2937; }
-    mark.qm { background: #bae6fd; padding: 0 3px; border-radius: 3px; font-weight: 700; color: #0c4a6e; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; }
+    .badge.good { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .badge.bad { background: var(--bad); color: #fff; border-color: var(--bad); }
+    .m-stats { font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; font-style: italic; }
+    .m-text { font-size: 0.92rem; white-space: pre-wrap; max-height: 270px; overflow-y: auto; padding-right: 4px; }
+    mark.wm { background: #f3e0b5; padding: 0 3px; border: 1px solid #a67c3b; color: #1a1614; }
+    mark.qm { background: #dceae4; padding: 0 3px; border: 1px solid #1b4d3e; font-weight: 700; color: #0e2e24; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
+    th, td { padding: 7px 9px; border: 1px solid var(--border); text-align: right; }
     th:first-child, td:first-child, th.left, td.left { text-align: left; }
-    th { background: #f1f5fa; color: var(--navy); font-weight: 700; }
-    tr.highlight td { background: #eef4fc; font-weight: 600; }
-    .bar-row { display: grid; grid-template-columns: 165px 1fr 64px; gap: 10px; align-items: center; margin: 7px 0; font-size: 0.84rem; }
-    .bar-track { height: 18px; background: #edf1f7; border-radius: 6px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 6px; background: var(--steel); }
-    .bar-fill.best { background: var(--navy); }
-    .bar-fill.bad { background: #b91c1c; }
-    .audio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
-    .audio-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: #fafcff; }
-    .audio-card.featured { border: 2px solid var(--steel); background: #f4f8ff; }
-    .audio-card audio { width: 100%; margin: 10px 0 6px; }
+    th { background: var(--tint); color: var(--primary); font-weight: 700; border-bottom: 2px solid var(--border-dark); }
+    tr.highlight td { background: var(--accent-bg); font-weight: 700; }
+    .bar-row { display: grid; grid-template-columns: 165px 1fr 64px; gap: 10px; align-items: center; margin: 7px 0; font-size: 0.88rem; }
+    .bar-track { height: 18px; background: var(--tint); border: 1px solid var(--border); overflow: hidden; }
+    .bar-fill { height: 100%; background: #8c8277; }
+    .bar-fill.best { background: var(--accent); }
+    .bar-fill.bad { background: var(--bad); }
+    .audio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
+    .audio-card { border: 1px solid var(--border-dark); padding: 13px 14px; background: var(--bg); }
+    .audio-card.featured { border: 2px solid var(--primary); background: var(--highlight); }
+    .audio-card audio { width: 100%; margin: 9px 0 6px; }
     textarea {
-      width: 100%; min-height: 110px; padding: 12px;
-      border-radius: 9px; border: 1px solid #9aa8bc;
-      font-family: inherit; font-size: 0.94rem;
+      width: 100%; min-height: 112px; padding: 12px;
+      border: 1px solid var(--border-dark);
+      font-family: "Times New Roman", Times, serif;
+      font-size: 0.98rem;
+      background: #fff;
     }
     .out-box {
-      background: #f3f7fc; border: 1px solid #b8cce4; border-radius: 9px;
-      padding: 14px; font-size: 0.96rem; min-height: 76px;
+      background: var(--tint); border: 1px solid var(--border-dark);
+      padding: 14px; font-size: 0.98rem; min-height: 76px;
     }
     .btn {
-      background: var(--navy); color: #fff; border: none; border-radius: 8px;
-      padding: 8px 14px; font-weight: 600; cursor: pointer; font-size: 0.86rem;
+      font-family: "Times New Roman", Times, serif;
+      background: var(--primary); color: #fff; border: 1px solid var(--primary-dark);
+      padding: 8px 16px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
     }
-    .btn.secondary { background: var(--ice); color: var(--navy); border: 1px solid #b5c3d6; }
+    .btn:hover { background: var(--primary-dark); }
+    .btn.secondary { background: var(--surface); color: var(--primary); border: 1px solid var(--primary); }
+    .btn.secondary:hover { background: var(--highlight); }
     .modal {
-      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.84);
+      display: none; position: fixed; inset: 0; background: rgba(20,14,12,0.88);
       z-index: 999; align-items: center; justify-content: center; padding: 20px;
     }
     .modal.open { display: flex; }
-    .modal img { max-width: 95vw; max-height: 92vh; border-radius: 8px; background: #fff; }
-    footer { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 16px 20px 30px; }
+    .modal img { max-width: 95vw; max-height: 92vh; border: 2px solid #fff; background: #fff; }
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 16px 20px 28px;
+      border-top: 2px solid var(--border-dark);
+      max-width: 1320px;
+      margin: 0 auto;
+    }
   </style>
 </head>
 <body>
@@ -246,8 +277,9 @@
 
   <header>
     <div class="wrap">
+      <div class="eyebrow">University of Science, VNU-HCM · Faculty of Information Technology · Group VN03</div>
       <h1>Talking Pictures for the Blind — Interactive Accessible Demo</h1>
-      <p>Multi-Granularity Vietnamese Textbook Captioning (V7 Qwen2-VL-2B → <b>V2 Qwen3-VL-4B</b> + Smart Guard + VieNeu-TTS v3 Turbo 48 kHz) · Trần Đăng Khoa &amp; Dương Bảo Nhi</p>
+      <p>Multi-Granularity Vietnamese Textbook Captioning: V7 (Qwen2-VL-2B) → <b>V2 (Qwen3-VL-4B)</b> + Smart Pedagogical Guard + VieNeu-TTS v3 Turbo 48 kHz · <b>Trần Đăng Khoa (24127425)</b> &amp; <b>Dương Bảo Nhi (24127096)</b></p>
       <div class="kpi-row">
         <div class="kpi"><div class="v">2,583</div><div class="l">Trang SGK sạch (0% rò rỉ sách)</div></div>
         <div class="kpi"><div class="v">59.4% → 0.0%</div><div class="l">Tỷ lệ từ chối mô tả (Refusal)</div></div>
@@ -260,7 +292,7 @@
   </header>
 
   <div class="shortcut-bar" aria-label="Phím tắt hỗ trợ học sinh khiếm thị">
-    <span><b>Phím tắt WCAG:</b></span>
+    <span><b>Phím tắt WCAG 2.1 AA:</b></span>
     <span><kbd>S</kbd> Nghe SHORT</span>
     <span><kbd>D</kbd> Nghe DETAIL</span>
     <span><kbd>P</kbd> Phát/Tạm dừng</span>
@@ -271,7 +303,7 @@
 
   <nav class="tabs" role="tablist" aria-label="Điều hướng chính">
     <button role="tab" id="tabbtn-compare" aria-selected="true" aria-controls="tab-compare" data-tab="compare">1. So sánh trang Test thật</button>
-    <button role="tab" id="tabbtn-metrics" aria-selected="false" aria-controls="tab-metrics" data-tab="metrics">2. Biểu đồ &amp; Lát cắt 4 môn</button>
+    <button role="tab" id="tabbtn-metrics" aria-selected="false" aria-controls="tab-metrics" data-tab="metrics">2. Bảng số liệu &amp; Lát cắt 4 môn</button>
     <button role="tab" id="tabbtn-audio" aria-selected="false" aria-controls="tab-audio" data-tab="audio">3. Giọng 48 kHz &amp; Điểm Whisper</button>
     <button role="tab" id="tabbtn-playground" aria-selected="false" aria-controls="tab-playground" data-tab="playground">4. Thử Bộ chuẩn hóa TTS</button>
   </nav>
@@ -282,19 +314,19 @@
       <div class="card">
         <div class="pill-bar" id="pagePills" aria-label="Chọn trang sách kiểm thử"></div>
         <div class="pill-bar">
-          <span style="font-size:0.84rem;color:var(--muted);font-weight:600;">Cấp độ mô tả:</span>
+          <span style="font-size:0.88rem;color:var(--muted);font-weight:700;">Cấp độ mô tả:</span>
           <button class="pill active" data-gran="detail" aria-pressed="true">DETAIL (Đọc học chi tiết)</button>
           <button class="pill" data-gran="short" aria-pressed="false">SHORT (Tổng quan 1–3 câu)</button>
-          <span style="margin-left:auto;font-size:0.78rem;color:var(--muted);">
-            <mark class="wm">hoc10.vn</mark> watermark (TTS tự xóa) · <mark class="qm">?</mark> bảo toàn bài tập
+          <span style="margin-left:auto;font-size:0.82rem;color:var(--muted);">
+            <mark class="wm">hoc10.vn</mark> watermark (Guard tự xóa) · <mark class="qm">?</mark> bảo toàn bài tập
           </span>
         </div>
 
         <div class="inline-player" aria-label="Nghe nhanh kết quả mô hình đề xuất">
-          <button class="btn" onclick="listenCurrent('short')" aria-label="Nghe bản tóm tắt SHORT của trang hiện tại">▶ Nghe SHORT (S)</button>
-          <button class="btn secondary" onclick="listenCurrent('detail')" aria-label="Nghe bản chi tiết DETAIL của trang hiện tại">▶ Nghe DETAIL (D)</button>
+          <button class="btn" onclick="listenCurrent('short')" aria-label="Nghe bản tóm tắt SHORT của trang hiện tại">Phát SHORT (S)</button>
+          <button class="btn secondary" onclick="listenCurrent('detail')" aria-label="Nghe bản chi tiết DETAIL của trang hiện tại">Phát DETAIL (D)</button>
           <audio id="quickPlayer" controls preload="none" aria-label="Trình phát âm thanh 48 kHz của trang đang chọn"></audio>
-          <span id="quickStatus" style="font-size:0.8rem;color:var(--muted);"></span>
+          <span id="quickStatus" style="font-size:0.84rem;color:var(--muted);"></span>
         </div>
 
         <div class="compare-grid">
@@ -314,34 +346,34 @@
         <div style="overflow-x:auto;"><table id="mainMetricsTable"></table></div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;">
-        <div class="card"><h2>Detail Refusal Rate — Tỷ lệ từ chối (thấp hơn tốt hơn)</h2><div id="refusalBars"></div></div>
-        <div class="card"><h2>Detail Numeric OCR Recall (%) — Độ chính xác chữ số</h2><div id="numBars"></div></div>
-        <div class="card"><h2>Detail CIDEr-D — Hiệu quả điều khiển độ dài (H3)</h2><div id="ciderBars"></div></div>
+        <div class="card"><h2>Detail Refusal Rate — Tỷ lệ từ chối (thấp tốt hơn)</h2><div id="refusalBars"></div></div>
+        <div class="card"><h2>Detail Numeric OCR Recall (%)</h2><div id="numBars"></div></div>
+        <div class="card"><h2>Detail CIDEr-D — Điều khiển độ dài (H3) &amp; V2 (H4)</h2><div id="ciderBars"></div></div>
         <div class="card"><h2>Non-Spoiling Question Preservation (%)</h2><div id="qBars"></div></div>
       </div>
       <div class="card">
-        <h2>Phân tích lát cắt 4 môn học (V7 2B vs V2 4B Controlled)</h2>
+        <h2>Phân tích lát cắt 4 môn học (V7 2B vs V2 4B)</h2>
         <div style="overflow-x:auto;"><table id="subjectTable"></table></div>
       </div>
       <div class="card" id="smartGuardCard" style="display:none;">
         <h2>Kiểm định Smart Pedagogical Guard — V2 (4B) so với V7 (2B) trên 468 trang Test</h2>
-        <div id="smartGuardSummary" style="font-size:0.9rem;"></div>
+        <div id="smartGuardSummary" style="font-size:0.94rem;"></div>
       </div>
     </section>
 
     <!-- TAB 3 -->
     <section id="tab-audio" class="panel" role="tabpanel" aria-labelledby="tabbtn-audio">
       <div class="card" id="ttsBenchCard" style="display:none;">
-        <h2>Đánh giá định lượng TTS bằng ASR Round-Trip (faster-whisper)</h2>
-        <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">
-          Đo tự động trên cùng đoạn Toán + Tin học 4: <b>WER / CER</b> (thấp hơn tốt hơn), <b>IT-Term Recall</b> (9 thuật ngữ tiếng Anh), <b>watermark <code>hoc10.vn</code></b> và tính nhất quán <b>1 giọng duy nhất</b>.
+        <h2>Đánh giá định lượng TTS bằng ASR Round-Trip (faster-whisper small)</h2>
+        <p style="font-size:0.88rem;color:var(--muted);margin-top:0;">
+          Đo tự động trên cùng đoạn Toán + Tin học 4: <b>WER / CER</b> (thấp tốt hơn), <b>IT-Term Recall</b> (9 thuật ngữ tiếng Anh), <b>watermark <code>hoc10.vn</code></b> và nhất quán <b>1 giọng duy nhất</b>.
         </p>
         <div style="overflow-x:auto;"><table id="ttsBenchTable"></table></div>
       </div>
       <div class="card">
-        <h2>Nghe so sánh trực tiếp: VieNeu-TTS v3 Turbo 48 kHz (1 giọng duy nhất) vs Edge-TTS cũ</h2>
-        <p style="font-size:0.88rem;color:var(--muted);margin-top:0;">
-          Khuyên nghe theo thứ tự: (1) <b>math3_flat.mp3</b> (bản thô lỗi nhảy tiếng Lithuania/Anh) → (2) <b>Trúc Ly / Thiện Minh / Thục Đoan</b> (48 kHz, <b>1 giọng duy nhất</b> xuyên suốt cả Toán, bảng lẫn tiếng Anh Tin học) → (3) <b>End-to-End thật Toán 3 tr.83</b>.
+        <h2>Nghe đối chiếu trực tiếp: V2 Qwen3-VL-4B → VieNeu-TTS 48 kHz vs Edge-TTS cũ</h2>
+        <p style="font-size:0.92rem;color:var(--muted);margin-top:0;">
+          Thứ tự nghe đề xuất: (1) <b>math3_flat.mp3</b> (bản thô lỗi nhảy tiếng Lithuania/Anh) → (2) <b>V2 Toán 3 tr.83 SHORT / DETAIL</b> (Trúc Ly 48 kHz, 100/100 tuân thủ, đọc bảng 4×6 &amp; mọi dấu ?) → (3) Các giọng 48 kHz khác.
         </p>
         <div class="audio-grid" id="audioGrid"></div>
       </div>
@@ -352,15 +384,15 @@
       <div class="card">
         <h2>Thử nghiệm trực tiếp Bộ chuẩn hóa Văn bản Sách giáo khoa → Giọng đọc</h2>
         <div class="pill-bar" id="presetBar"></div>
-        <label for="rawInput" style="font-size:0.84rem;font-weight:600;color:var(--navy);">Văn bản đầu vào (từ VLM / SGK):</label>
+        <label for="rawInput" style="font-size:0.88rem;font-weight:700;color:var(--primary);">Văn bản đầu vào (từ VLM / SGK):</label>
         <textarea id="rawInput">Bài 1. Tính nhẩm: 1/2 m + 1/4 m = 3/4 m; 1 000 g + 2 500 g = [?] g; 12 : 3 = ? Cột STT: 1 | "Số lớn" | "12" | "45" | ?. Mở Scratch, Google Chrome, nhập URL. Đọc sách tại hoc10.vn.</textarea>
         <div style="display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap;">
           <button class="btn" onclick="runNormalizer()">Chuẩn hóa ngay</button>
           <button class="btn secondary" onclick="speakBrowser()">Đọc thử bằng trình duyệt (vi-VN)</button>
         </div>
-        <div style="font-size:0.84rem;font-weight:600;color:var(--navy);margin-bottom:6px;">Văn bản sau chuẩn hóa φ(Y) (tương thích VieNeu-TTS v3 Turbo):</div>
+        <div style="font-size:0.88rem;font-weight:700;color:var(--primary);margin-bottom:6px;">Văn bản sau chuẩn hóa φ(Y) (tương thích VieNeu-TTS v3 Turbo):</div>
         <div class="out-box" id="normOutput" aria-live="polite"></div>
-        <div style="font-size:0.78rem;color:var(--muted);margin-top:8px;" id="normMeta"></div>
+        <div style="font-size:0.82rem;color:var(--muted);margin-top:8px;" id="normMeta"></div>
       </div>
     </section>
   </main>
@@ -370,7 +402,7 @@
   </div>
 
   <footer>
-    Offline-first WCAG 2.1 AA Interactive Demo · Không cần Internet hay GPU · V7 (Qwen2-VL-2B) &amp; V2 (Qwen3-VL-4B, <code>scriptVersionId=388324955</code>) + VieNeu-TTS v3 Turbo 48 kHz · Trần Đăng Khoa (24127425) &amp; Dương Bảo Nhi (24127096)
+    Offline-first WCAG 2.1 AA Interactive Demo · Editorial Print Style (Times New Roman) · Không cần Internet hay GPU · V7 (Qwen2-VL-2B) &amp; V2 (Qwen3-VL-4B, scriptVersionId=388324955) + VieNeu-TTS v3 Turbo 48 kHz · Trần Đăng Khoa (24127425) &amp; Dương Bảo Nhi (24127096)
   </footer>
 
   <script src="data.js"></script>
@@ -382,7 +414,7 @@
       { key: "ablation_lora_generic", label: "Ablation: Generic LoRA", cls: "", note: "Không thẻ độ dài" },
       { key: "proposed_controlled", label: "V7: Qwen2-VL-2B Ctrl", cls: "", note: "0.829% params" },
       { key: "v2_proposed_controlled", label: "V2: Qwen3-VL-4B Ctrl", cls: "", note: "0.760% params" },
-      { key: "v2_proposed_controlled_smart", label: "V2: Qwen3-VL-4B + Guard ★", cls: "best", note: "Đề xuất tốt nhất" },
+      { key: "v2_proposed_controlled_smart", label: "V2: Qwen3-VL-4B + Guard", cls: "best", note: "Đề xuất tốt nhất" },
     ];
     const TAB_ORDER = ["compare", "metrics", "audio", "playground"];
     let curPageIdx = 0;
@@ -432,7 +464,6 @@
       document.getElementById("zoomModal").classList.add("open");
     }
 
-    // Tab 1 page pills
     const pagePills = document.getElementById("pagePills");
     function setPage(idx) {
       curPageIdx = (idx + D.pages.length) % D.pages.length;
@@ -505,7 +536,7 @@
 
       const quickStatus = document.getElementById("quickStatus");
       quickStatus.textContent = p.page_id === "SGK_CanhDieu_Toan_3_Tap1_page_084"
-        ? "Sẵn sàng file studio 48 kHz (Trúc Ly) cho cả SHORT & DETAIL"
+        ? "Sẵn sàng file studio V2 48 kHz (Trúc Ly) cho cả SHORT & DETAIL"
         : "Dùng Web Speech vi-VN để nghe nhanh (hoặc sang Tab 3 nghe file studio 48 kHz)";
 
       const cards = document.getElementById("modelCards");
@@ -513,7 +544,7 @@
       const refText = curGran === "short" ? p.reference_short : p.reference_detail;
       const refDiv = document.createElement("div");
       refDiv.className = "m-card";
-      refDiv.style.background = "#f8faf8";
+      refDiv.style.background = "#faf8f4";
       refDiv.innerHTML = `
         <div class="m-head"><span class="m-title">Ground Truth Reference</span><span class="badge good">Chuẩn gốc</span></div>
         <div class="m-stats">${refText.trim().split(/\s+/).length} từ · Nhấn Enter hoặc click ảnh để phóng to</div>
@@ -528,7 +559,7 @@
         const isRefusal = /sorry,?\s*(?:but\s*)?i\s*can't|i cannot assist/i.test(txt);
         const div = document.createElement("div");
         div.className = "m-card " + (isRefusal ? "bad" : mm.cls);
-        const badgeCls = isRefusal ? "bad" : (mm.key === "proposed_controlled" ? "good" : "");
+        const badgeCls = isRefusal ? "bad" : (mm.key === "v2_proposed_controlled_smart" ? "good" : "");
         const badgeTxt = isRefusal ? "TỪ CHỐI (Refusal)" : mm.note;
         div.innerHTML = `
           <div class="m-head"><span class="m-title">${mm.label}</span><span class="badge ${badgeCls}">${badgeTxt}</span></div>
@@ -547,7 +578,7 @@
         ["proposed_unconditioned", "V7 2B (Uncond.)"],
         ["proposed_controlled", "V7 2B (Controlled)"],
         ["v2_proposed_unconditioned", "V2 4B (Uncond.)"],
-        ["v2_proposed_controlled", "V2 4B (Controlled) ★"],
+        ["v2_proposed_controlled", "V2 4B (Controlled)"],
         ["v2_proposed_controlled_smart", "V2 4B Ctrl.+Guard"],
       ];
       let html = `<thead><tr>
@@ -585,7 +616,7 @@
       const subjs = ["Toán", "Tự nhiên và Xã hội", "Tiếng Việt", "Đạo đức"];
       let sHtml = `<thead><tr><th class="left">Môn học (Số trang, Ref w)</th><th>Hệ thống</th><th>Avg Words</th><th>B-4</th><th>R-L</th><th>CIDEr-D</th><th>NumRec%</th><th>Q-Keep%</th></tr></thead><tbody>`;
       subjs.forEach(sn => {
-        [["proposed_controlled", "V7 2B Ctrl."], ["v2_proposed_unconditioned", "V2 4B Uncond."], ["v2_proposed_controlled", "V2 4B Ctrl. ★"]].forEach(([mk, lbl]) => {
+        [["proposed_controlled", "V7 2B Ctrl."], ["v2_proposed_unconditioned", "V2 4B Uncond."], ["v2_proposed_controlled", "V2 4B Ctrl."]].forEach(([mk, lbl]) => {
           if (!D.metrics[mk]) return;
           const info = D.metrics[mk].by_subject[sn].detail;
           sHtml += `<tr class="${mk === 'v2_proposed_controlled' ? 'highlight' : ''}">
@@ -606,12 +637,12 @@
         const v7cmp = sg7 ? ` (V7 cũ: ${sg7.mean_compliance_before} → ${sg7.mean_compliance_after}, ${sg7.pages_flagged_for_review}/468 cờ, ${(sg7.issues_before || {}).watermark_leak || 0} → 0 watermark)` : "";
         document.getElementById("smartGuardSummary").innerHTML = `
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:8px;">
-            <div class="m-card best"><div class="m-stats">V2 Điểm tuân thủ (0–100)</div><div style="font-size:1.25rem;font-weight:700;color:var(--navy);">${sg.mean_compliance_before} → ${sg.mean_compliance_after}</div></div>
-            <div class="m-card"><div class="m-stats">V2 Rò hoc10.vn</div><div style="font-size:1.25rem;font-weight:700;color:var(--good);">${ib.watermark_leak || 0} → ${ia.watermark_leak || 0}</div></div>
-            <div class="m-card"><div class="m-stats">V2 Vòng lặp greedy (2–45 từ)</div><div style="font-size:1.25rem;font-weight:700;color:var(--navy);">${ib.repetition_loop || 0} → ${ia.repetition_loop || 0}</div></div>
-            <div class="m-card"><div class="m-stats">V2 Cụt giữa câu</div><div style="font-size:1.25rem;font-weight:700;color:var(--navy);">${ib.possible_truncation || 0} → ${ia.possible_truncation || 0}</div></div>
+            <div class="m-card best"><div class="m-stats">V2 Điểm tuân thủ (0–100)</div><div style="font-size:1.35rem;font-weight:700;color:var(--accent);">${sg.mean_compliance_before} → ${sg.mean_compliance_after}</div></div>
+            <div class="m-card"><div class="m-stats">V2 Rò hoc10.vn</div><div style="font-size:1.35rem;font-weight:700;color:var(--accent);">${ib.watermark_leak || 0} → ${ia.watermark_leak || 0}</div></div>
+            <div class="m-card"><div class="m-stats">V2 Vòng lặp greedy (2–45 từ)</div><div style="font-size:1.35rem;font-weight:700;color:var(--primary);">${ib.repetition_loop || 0} → ${ia.repetition_loop || 0}</div></div>
+            <div class="m-card"><div class="m-stats">V2 Cụt giữa câu</div><div style="font-size:1.35rem;font-weight:700;color:var(--primary);">${ib.possible_truncation || 0} → ${ia.possible_truncation || 0}</div></div>
           </div>
-          <p style="font-size:0.82rem;color:var(--muted);margin:10px 0 0;">Đã áp dụng trên V2: xóa watermark (${ra.strip_hoc10_watermark || 0}), cắt lặp (${ra.collapse_repetition_loop || 0}), chốt câu cụt (${ra.trim_truncated_tail || 0}), sửa dấu câu/ngữ cảnh (${(ra.cleanup_punctuation || 0) + (ra.fix_quang_duong || 0)}). Còn gắn cờ rà soát: <b>${sg.pages_flagged_for_review}/468</b> trang${v7cmp}.</p>
+          <p style="font-size:0.86rem;color:var(--muted);margin:10px 0 0;">Đã áp dụng trên V2: xóa watermark (${ra.strip_hoc10_watermark || 0}), cắt lặp (${ra.collapse_repetition_loop || 0}), chốt câu cụt (${ra.trim_truncated_tail || 0}), sửa dấu câu/ngữ cảnh (${(ra.cleanup_punctuation || 0) + (ra.fix_quang_duong || 0)}). Còn gắn cờ rà soát: <b>${sg.pages_flagged_for_review}/468</b> trang${v7cmp}.</p>
         `;
       }
     }
@@ -629,10 +660,10 @@
         "Bản cũ Edge-TTS sau chuẩn hóa TN (dùng để so sánh trực tiếp với VieNeu-TTS v3 Turbo 48 kHz).",
       ];
       document.getElementById("audioGrid").innerHTML = D.audios.map((a, i) => `
-        <div class="audio-card ${i < 5 ? 'featured' : ''}">
-          <div style="font-weight:700;color:var(--navy);font-size:0.94rem;">${esc(a.label)}</div>
+        <div class="audio-card ${i < 2 ? 'featured' : ''}">
+          <div style="font-weight:700;color:var(--primary);font-size:0.96rem;">${esc(a.label)}</div>
           <audio controls preload="metadata" src="${a.file}" aria-label="${esc(a.label)}"></audio>
-          <div style="font-size:0.82rem;color:var(--muted);">${notes[i] || ""} (${(a.bytes / 1024).toFixed(1)} KB)</div>
+          <div style="font-size:0.84rem;color:var(--muted);">${notes[i] || ""} (${(a.bytes / 1024).toFixed(1)} KB)</div>
         </div>
       `).join("");
 
@@ -656,7 +687,6 @@
       }
     }
 
-    // Tab 4 Live Normalizer (synced with src/tts_accessibility.py V2)
     const DIG = ["không","một","hai","ba","bốn","năm","sáu","bảy","tám","chín"];
     function intToVi(n) {
       if (n < 0 || n >= 1000) return String(n);
@@ -712,7 +742,6 @@
       [["g", "gam"], ["kg", "ki-lô-gam"], ["cm", "xăng-ti-mét"], ["m", "mét"], ["l", "lít"], ["đ", "đồng"]].forEach(([u, w]) => {
         c = c.replace(new RegExp(`(ô trống chấm hỏi)\\s+${u}(?![a-zA-ZÀ-ỹ])`, "gi"), `$1 ${w}`);
       });
-      // Table-safe normalization synced with VieNeu-TTS v3 Turbo
       c = c.replace(/\s*\|\s*/g, ", ");
       c = c.replace(/([\"”])\s+([\"“])/g, "$1. $2");
       c = c.replace(/["“”]+/g, "");
@@ -727,7 +756,7 @@
     }
 
     const PRESETS = [
-      ["Toán 3 (Phân số, bảng & ô trống)", 'Bài 1. 1/2 m + 1/4 m = 3/4 m; 1 000 g + 2 500 g = [?] g. Cột STT: "Số lớn" | "12" | "45" | ?. Đọc sách tại hoc10.vn.'],
+      ["Toán 3 (Phân số, bảng & ô trống)", 'Bài 1. 1/2 m + 1/4 m = 3/4 m; 1 000 g + 2 500 g = [?] g. Cột STT: "Số lớn" | "12" | "45" | ?. Trang "83". Đọc sách tại hoc10.vn.'],
       ["Ví dụ & khoảng tuổi", "Ví dụ 1: 13 – 4 = 9. Bé trai khoảng 7-10 tuổi uống 1/4 l sữa mỗi ngày, giá 10.000đ."],
       ["Tin học 4 (Song ngữ + URL)", "SGK Tin học 4: Em mở Scratch hoặc PowerPoint trên Windows, truy cập Google Chrome để nhập URL."],
     ];
@@ -741,7 +770,7 @@
     function runNormalizer() {
       const out = normalizeVi(document.getElementById("rawInput").value);
       document.getElementById("normOutput").textContent = out;
-      document.getElementById("normMeta").textContent = `Số từ sau chuẩn hóa: ${out ? out.split(/\s+/).length : 0} từ · Đã xóa watermark hoc10.vn, tách bảng rõ & bảo toàn ô trống.`;
+      document.getElementById("normMeta").textContent = `Số từ sau chuẩn hóa: ${out ? out.split(/\s+/).length : 0} từ · Đã xóa watermark hoc10.vn, dấu ngoặc kép thừa, tách bảng rõ & bảo toàn ô trống.`;
     }
     function speakBrowser() {
       const out = normalizeVi(document.getElementById("rawInput").value);
@@ -751,7 +780,6 @@
       window.speechSynthesis.speak(u);
     }
 
-    // Global blind-student keyboard shortcuts (ignored while typing in inputs)
     document.addEventListener("keydown", e => {
       if (["INPUT", "TEXTAREA", "SELECT"].includes((e.target || {}).tagName)) return;
       if (e.key === "Escape") { document.getElementById("zoomModal").classList.remove("open"); return; }
