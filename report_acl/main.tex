@@ -24,8 +24,7 @@
 % VERIFIED EXPERIMENTAL RESULT MACROS (N = 468 Unseen Test Pages)
 % =========================================================================
 \newcommand{\DriveRepoURL}{\url{https://github.com/tdkhoa06/Final_NLP}}
-% Add shared Google Drive folder URL here before final submission:
-% \newcommand{\DriveFolderURL}{\url{https://drive.google.com/drive/folders/YOUR_PROJECT_FOLDER_ID}}
+\newcommand{\DriveFolderURL}{\url{https://drive.google.com/drive/folders/1r1AVLiBZQ5-kXX_d0d930fnoLYZB7bFX}}
 
 % Short Caption Metrics: {BLEU-4}{ROUGE-L}{CIDEr-D}{BERTScore-F1}
 \newcommand{\BOneShortB}{3.12}   \newcommand{\BOneShortR}{16.93}  \newcommand{\BOneShortC}{0.009}  \newcommand{\BOneShortBS}{84.80}
@@ -207,7 +206,7 @@ We delivered an end-to-end accessible Vietnamese textbook captioning and TTS sys
 Our four-part contribution comprises: (1) SHA-256 + blank-page dataset audit with watermark-clean SFT; (2) dynamic visual token budgeting ($[256, 896/1024]$) with lossless \texttt{fp16} ViT; (3) verbosity-conditioned QLoRA (0.83\%/0.76\%) adding merger adapters and $\times 1.8$ pedagogical loss weighting; and (4) Smart Pedagogical Guard + single-voice 48\,kHz Vietnamese--English TTS.
 
 \section{Data, Source Code, and Notebook}
-All split scripts, V7/V2 training, inference, Guard, TTS, evaluation code, GPU notebooks, reproducibility guide, offline WCAG 2.1 AA web demo, and 48\,kHz audio demos are available at: \DriveRepoURL. Full V2 outputs and adapters are packaged in \texttt{NLP\_V2\_Results\_Download.zip} (1.26\,GB).
+All split scripts, V7/V2 training, inference, Guard, TTS, evaluation code, GPU notebooks, reproducibility guide, offline WCAG 2.1 AA web demo, and 48\,kHz audio demos are available at \DriveRepoURL{} and archived in our submission folder: \DriveFolderURL. Full V2 outputs and adapters are packaged in \texttt{NLP\_V2\_Results\_Download.zip} (1.26\,GB).
 
 \bibliography{references}
 

@@ -10,6 +10,7 @@ Research_Papers/*.pdf
 
 # Model outputs & checkpoints
 outputs/
+SUBMISSION_PACKAGE/
 wandb/
 
 # Python & Jupyter artifacts

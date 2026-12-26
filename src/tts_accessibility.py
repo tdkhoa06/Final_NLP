@@ -868,8 +868,12 @@ def _prepare_text_for_vieneu(text: str) -> str:
     # Turn table cell separators ("|") into natural spoken pauses and separate quoted rows cleanly
     spoken = re.sub(r"\s*\|\s*", ", ", spoken)
     spoken = re.sub(r"([\"”])\s+([\"“])", r"\1. \2", spoken)
-    # Strip quotes around short numbers/table labels (`"12", "45"` prevents `sea-g2p` reading `",` as "phẩy phẩy")
-    spoken = re.sub(r'["“”]([^"“”]{1,38})["“”]', r"\1", spoken)
+    # Strip quote marks completely so `sea-g2p` never reads stray `"` / `",` as "phẩy phẩy"
+    # (e.g., mismatched quotes after `"83".` or table cells `"12", "45"`).
+    spoken = re.sub(r'["“”]+', "", spoken)
+    # Collapse `?.` / `!.` artifacts created when stripping quotes around questions
+    spoken = re.sub(r"\?\s*\.", "?", spoken)
+    spoken = re.sub(r"!\s*\.", "!", spoken)
     # Expand bare table "?" cells (e.g. `, ?, ?, ?` or `,?,?,?`) so blind students hear every empty slot
     for _ in range(8):
         spoken = re.sub(r"([,:])\s*\?(?=\s*[,.\s]|$)", r"\1 ô trống", spoken)

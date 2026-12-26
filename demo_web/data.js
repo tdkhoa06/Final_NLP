@@ -1636,7 +1636,7 @@ window.DEMO_DATA = {
     {
       "file": "assets/audio/v2_page084_real_detail_truc_ly.mp3",
       "label": "★ V2 Qwen3-VL-4B (Test Toán 3 tr.83) — DETAIL · Trúc Ly 48 kHz (100/100)",
-      "bytes": 1089068
+      "bytes": 1072172
     },
     {
       "file": "assets/audio/vieneu_truc_ly_female_north.mp3",

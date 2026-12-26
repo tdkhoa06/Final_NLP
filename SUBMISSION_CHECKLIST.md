@@ -31,10 +31,12 @@ NLP_Final_VN03_TalkingPictures/
 ## 2. Trạng thái trước hạn **28/12/2026**
 - [x] Huấn luyện & đánh giá **V7 `Qwen2-VL-2B`** (`COMPLETE`, `scriptVersionId=387244503`)
 - [x] Huấn luyện & đánh giá **V2 `Qwen3-VL-4B`** (`COMPLETE`, `scriptVersionId=388324955`: **SHORT CIDEr `1.536`**, **DETAIL BLEU-4 `41.65` / ROUGE-L `56.68` / NumRec `86.9%` / Q-Keep `99.4%`**, **Smart Guard `99.72/100`**)
-- [x] Sinh audio **V2 `Trúc Ly` 48 kHz** (`v2_page084_real_short_truc_ly.mp3` & `v2_page084_real_detail_truc_ly.mp3`)
-- [x] Điền **họ tên + MSSV thật** và toàn bộ số liệu **V7 → V2** vào `report_acl/main.tex` → biên dịch `report_acl/main.pdf`
+- [x] Sinh & kiểm chứng audio **V2 `Trúc Ly` 48 kHz** sạch 100% (`v2_page084_real_short_truc_ly.mp3` & `v2_page084_real_detail_truc_ly.mp3` — đã sửa lỗi dư dấu `"` cuối câu `"83".`)
+- [x] Điền **họ tên + MSSV thật**, **link Google Drive** và toàn bộ số liệu **V7 → V2** vào `report_acl/main.tex` → biên dịch `report_acl/main.pdf`
 - [x] Cập nhật **`demo_web/index.html` + `demo_web/data.js`** với đủ V7 & V2
-- [ ] Kiểm tra **`Ctrl + J`** trên Chrome để tải xong **`NLP_V2_Results_Download.zip` (`1.26 GB`)** bỏ vào Drive
-- [ ] Cập nhật **Slide Canva** theo bảng trong `PRESENTATION_SCRIPT_AND_SLIDE_UPDATES.md` rồi upload Drive (mở comment `\DriveFolderURL` trong `report_acl/main.tex` nếu muốn đính link Drive vào PDF)
-- *(Tùy chọn)* Chấm tay 80 trang trong `outputs/metrics/accessibility_audit_80pages_v2.json` bởi 2 thành viên rồi chạy `python src/human_eval_stats.py` để lấy Cohen's Kappa / QWK.
+- [x] Tải xong **`NLP_V2_Results_Download.zip` (`1.26 GB`, khớp chính xác `1,257,414,128` B)** và đóng gói lên Google Drive: https://drive.google.com/drive/folders/1r1AVLiBZQ5-kXX_d0d930fnoLYZB7bFX
+- [x] Xuất bảng chấm dễ điền bằng Excel: `outputs/metrics/human_eval_80pages_v2_TO_FILL.csv` (`80` trang)
+- [ ] **Bật quyền xem công khai** (*Anyone with the link can view*) trên folder Google Drive trước khi nộp bài
+- [ ] **Cập nhật Slide Canva** theo `PRESENTATION_SCRIPT_AND_SLIDE_UPDATES.md` rồi bỏ file `Talking_Pictures_Slides.pdf` vào thư mục `02_Slides` trên Drive
+- *(Tùy chọn)* Chấm tay 80 trang trong `human_eval_80pages_v2_TO_FILL.csv` bởi 2 thành viên rồi chạy `python src/human_eval_stats.py` để lấy Cohen's Kappa / QWK.
 - *(Tùy chọn)* Quay video demo 2 phút.
