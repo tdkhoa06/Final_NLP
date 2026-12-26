@@ -232,10 +232,28 @@ def main():
 
     completed_ids = set()
     if out_path.exists():
-        with open(out_path, "r", encoding="utf-8") as f:
+        valid_lines = []
+        dropped = 0
+        with open(out_path, "r", encoding="utf-8", errors="replace") as f:
             for line in f:
-                if line.strip():
-                    completed_ids.add(json.loads(line)["page_id"])
+                s = line.strip()
+                if not s:
+                    continue
+                try:
+                    obj = json.loads(s)
+                    pid = obj["page_id"]
+                except Exception:
+                    dropped += 1
+                    continue
+                if pid in completed_ids:
+                    continue
+                completed_ids.add(pid)
+                valid_lines.append(s)
+        if dropped > 0:
+            print(f"[Resume] Removed {dropped} truncated/invalid line(s) from {out_path}")
+            with open(out_path, "w", encoding="utf-8") as wf:
+                for s in valid_lines:
+                    wf.write(s + "\n")
         print(f"[Resume] Found {len(completed_ids)} already completed pages in {out_path}")
 
     use_controlled_prompt = args.exp_mode == "proposed_controlled"
