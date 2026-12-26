@@ -1,6 +1,8 @@
 # Talking Pictures for the Blind — Final NLP Project (`Final_NLP`)
 
-Multi-Granularity Vietnamese Textbook Image Captioning (`Qwen2-VL-2B-Instruct` + `QLoRA`) paired with Neural Vietnamese Text-to-Speech (`edge-tts`).
+Multi-Granularity Vietnamese Textbook Image Captioning (`Qwen2-VL-2B` V7 → **`Qwen3-VL-4B` V2**) paired with Smart Pedagogical Guard and Single-Voice 48 kHz Neural Vietnamese TTS (`VieNeu-TTS v3 Turbo`).
+
+**Thành viên:** Trần Đăng Khoa (`24127425`) · Dương Bảo Nhi (`24127096`) — FIT, HCMUS.
 
 ---
 
@@ -23,20 +25,25 @@ Multi-Granularity Vietnamese Textbook Image Captioning (`Qwen2-VL-2B-Instruct` +
 
 ---
 
-## 2. Kết quả Thực nghiệm Chính thức (Kaggle Version 7 — `468` trang Test độc lập)
+## 2. Kết quả Thực nghiệm Chính thức (V7 & **V2 `Qwen3-VL-4B`** — `468` trang Test độc lập)
 
-Toàn bộ quá trình huấn luyện (`2 epochs` / `438 steps`, `18,464,768 / 2,227,450,368` = `0.8290%` tham số LLM) và đánh giá 5 cấu hình đã **hoàn tất (`COMPLETE`, 0 lỗi, `11,617.7s` ở V7 `scriptVersionId=387244503`)**:
+Toàn bộ quá trình huấn luyện & đánh giá cả **V7 (`Qwen2-VL-2B`, `0.829%` params, `scriptVersionId=387244503`)** lẫn **V2 (`Qwen3-VL-4B`, `0.760%` params, `scriptVersionId=388324955`, `val eval_loss: 0.842 → 0.787 → 0.773`)** đã **hoàn tất (`COMPLETE`, 0 lỗi)**:
 
 | Cấu hình | VisTok | Short B-4 / R-L / CIDEr / BERT | Detail B-4 / R-L / CIDEr / BERT | NumRec | Q-Keep | Refusal |
 |---|---:|---|---|---|---|---:|
 | `baseline_lowres_336` | 137.3 | 3.12 / 16.93 / 0.009 / 84.80 | 0.86 / 6.49 / 0.002 / 78.10 | 16.18% | 31.93% | 59.4% |
 | `baseline_zeroshot_dyn` | 789.9 | 3.91 / 18.96 / 0.020 / 85.60 | 10.53 / 20.14 / 0.022 / 83.23 | 59.18% | 88.86% | 0.4% |
-| `ablation_lora_generic` | 789.9 | **15.73** / **36.75** / 0.657 / 89.53 | 32.90 / 45.53 / 0.164 / 89.87 | 72.96% | 95.48% | 0.0% |
-| `proposed_unconditioned` | 789.9 | 15.48 / 36.73 / **0.718** / **89.58** | 31.39 / 42.08 / 0.161 / 89.06 | 76.28% | **96.69%** | 0.0% |
-| **`proposed_controlled`** | 789.9 | 15.48 / 36.73 / **0.718** / **89.58** | **33.16** / **45.72** / **0.259** / **90.00** | **76.43%** | 93.07% | **0.0%** |
+| `ablation_lora_generic` | 789.9 | 15.73 / 36.75 / 0.657 / 89.53 | 32.90 / 45.53 / 0.164 / 89.87 | 72.96% | 95.48% | 0.0% |
+| `V7 proposed_unconditioned` | 789.9 | 15.48 / 36.73 / 0.718 / 89.58 | 31.39 / 42.08 / 0.161 / 89.06 | 76.28% | 96.69% | 0.0% |
+| `V7 proposed_controlled` | 789.9 | 15.48 / 36.73 / 0.718 / 89.58 | 33.16 / 45.72 / 0.259 / 90.00 | 76.43% | 93.07% | 0.0% |
+| `V2 proposed_unconditioned` | 718.1 | **26.98** / **48.89** / **1.536** / **91.52** | 34.67 / 52.22 / 0.191 / 90.02 | 84.28% | 99.10% | 0.0% |
+| **`V2 proposed_controlled` ★** | **718.1** | **26.98** / **48.89** / **1.536** / **91.52** | **41.65** / **56.68** / **0.394** / **91.53** | **86.91%** | **99.40%** | **0.0%** |
+| `V2 controlled + Smart Guard` | 718.1 | **26.98** / **48.89** / **1.536** / **91.52** | 41.34 / 56.61 / 0.373 / 91.48 | 86.28% | **99.40%** | **0.0%** |
 
-- **95% Bootstrap CI (`proposed_controlled`, `B=1000`):** Detail BLEU-4 `[32.13, 34.14]`, ROUGE-L `[44.63, 46.74]`, CIDEr-D `[0.19, 0.34]`.
-- **Bộ kiểm soát sư phạm thông minh & điểm đầu cuối tốt nhất (`src/smart_caption_guard.py` + `src/run_best_pipeline.py`):** Tự động lọc watermark `hoc10.vn` (**102 → 0/468 trang**, giữ nguyên số trang), phát hiện & cắt gọn **23/26 vòng lặp greedy (`2–45` từ)** (vd: *Đạo đức 1* tr.23: `696w → 338w`, *Toán 3* tr.102: `827w → 100w`, *TNXH 2* tr.84: `605w → 100w`), chốt **58/71** câu cụt giữa chừng về ranh giới câu sạch (**`71 → 1`**), sửa lỗi dấu tiếng Việt theo ngữ cảnh toán học (**`"Số lợn"` → `"Số lớn"`**, **`"gặp"` → `"gấp"`**, **`"quảng"` → `"quãng đường"`** mà **giữ nguyên `"con lợn cân nặng 40 kg"`**), nâng điểm tuân thủ trung bình **`92.71 → 98.66 / 100`** trên 468 trang Test V7 (chỉ còn `31/468` trang gắn cờ rà soát). Suy luận V2/V3 cũng đã tăng **`max_new_tokens_detail = 1536`** để triệt tiêu cắt cụt từ gốc.
+- **95% Bootstrap CI (`V2 proposed_controlled`, `B=1000`):** Detail BLEU-4 `[40.56, 42.69]` (không chồng lấn V7 `[32.13, 34.14]`), ROUGE-L `[55.48, 57.69]` (V7 `[44.63, 46.74]`), CIDEr-D `[0.29, 0.51]`.
+- **Smart Pedagogical Guard (`src/smart_caption_guard.py`):**
+  - **V7 (2B):** `92.71 → 98.66 / 100` (`hoc10.vn`: `102 → 0`, lặp: `26 → 3`, cụt: `71 → 1`, cờ rà soát: `31/468`).
+  - **V2 (4B):** **`98.22 → 99.72 / 100`** (`hoc10.vn`: **`25 → 0`**, lặp: **`12 → 2`**, cụt: **`8 → 0`**, cờ rà soát: **`6/468`** — giảm 5×!).
 - **TTS & hậu xử lý (`src/tts_accessibility.py`):** Mặc định **`VieNeu-TTS v3 Turbo` (`48 kHz`, 1 giọng duy nhất song ngữ Việt–Anh: `Trúc Ly` Nữ Bắc / `Thiện Minh` Nam Bắc / `Thục Đoan` Nữ Nam)**, hoặc fallback `edge-tts` khóa cứng `strict_single_voice=True`. Tự động chuẩn hóa toán/phân số/đơn vị/bảng biểu/`ô trống`/từ viết tắt (`STT`, `QĐ`, `BGDĐT`, `URL`), bỏ `hoc10.vn` và mastering FFmpeg `-16 LUFS`.
 
 ### Đánh giá định lượng TTS (`src/benchmark_tts.py`, `faster-whisper small`, `temperature=0.0`, loop-free)

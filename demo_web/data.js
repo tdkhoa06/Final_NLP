@@ -774,6 +774,471 @@ window.DEMO_DATA = {
           }
         }
       }
+    },
+    "v2_proposed_unconditioned": {
+      "exp_mode": "proposed_unconditioned",
+      "num_test_pages": 468,
+      "operational": {
+        "avg_visual_tokens": 718.1,
+        "avg_latency_short_sec": 6.864,
+        "avg_latency_detail_sec": 75.014
+      },
+      "overall_short": {
+        "count": 468,
+        "bleu4": 26.98,
+        "rougeL": 48.89,
+        "ciderD": 1.536,
+        "numeric_recall_pct": 62.64,
+        "question_preservation_pct": 0.0,
+        "avg_pred_words": 31.3,
+        "avg_ref_words": 34.9,
+        "length_ratio": 0.895,
+        "bleu4_ci95": [
+          25.51,
+          28.53
+        ],
+        "rougeL_ci95": [
+          47.21,
+          50.58
+        ],
+        "ciderD_ci95": [
+          1.39,
+          1.67
+        ],
+        "bertscore_f1": 91.52
+      },
+      "overall_detail": {
+        "count": 468,
+        "bleu4": 34.67,
+        "rougeL": 52.22,
+        "ciderD": 0.191,
+        "numeric_recall_pct": 84.28,
+        "question_preservation_pct": 99.1,
+        "avg_pred_words": 384.7,
+        "avg_ref_words": 499.3,
+        "length_ratio": 0.77,
+        "bleu4_ci95": [
+          32.81,
+          36.35
+        ],
+        "rougeL_ci95": [
+          50.85,
+          53.42
+        ],
+        "ciderD_ci95": [
+          0.13,
+          0.26
+        ],
+        "bertscore_f1": 90.02
+      },
+      "by_subject": {
+        "Tiếng Việt": {
+          "short": {
+            "count": 147,
+            "bleu4": 22.44,
+            "rougeL": 41.21,
+            "ciderD": 0.855,
+            "numeric_recall_pct": 62.5,
+            "question_preservation_pct": 0.0,
+            "avg_pred_words": 35.8,
+            "avg_ref_words": 41.8,
+            "length_ratio": 0.856
+          },
+          "detail": {
+            "count": 147,
+            "bleu4": 30.41,
+            "rougeL": 49.09,
+            "ciderD": 0.02,
+            "numeric_recall_pct": 77.47,
+            "question_preservation_pct": 96.7,
+            "avg_pred_words": 482.7,
+            "avg_ref_words": 767.2,
+            "length_ratio": 0.629
+          }
+        },
+        "Toán": {
+          "short": {
+            "count": 126,
+            "bleu4": 36.78,
+            "rougeL": 59.16,
+            "ciderD": 1.917,
+            "numeric_recall_pct": 55.17,
+            "question_preservation_pct": 0.0,
+            "avg_pred_words": 29.3,
+            "avg_ref_words": 29.2,
+            "length_ratio": 1.005
+          },
+          "detail": {
+            "count": 126,
+            "bleu4": 36.28,
+            "rougeL": 56.26,
+            "ciderD": 0.073,
+            "numeric_recall_pct": 90.89,
+            "question_preservation_pct": 100.0,
+            "avg_pred_words": 425.9,
+            "avg_ref_words": 294.0,
+            "length_ratio": 1.448
+          }
+        },
+        "Tự nhiên và Xã hội": {
+          "short": {
+            "count": 130,
+            "bleu4": 34.41,
+            "rougeL": 57.62,
+            "ciderD": 2.169,
+            "numeric_recall_pct": 71.83,
+            "question_preservation_pct": 0.0,
+            "avg_pred_words": 27.8,
+            "avg_ref_words": 30.1,
+            "length_ratio": 0.924
+          },
+          "detail": {
+            "count": 130,
+            "bleu4": 46.56,
+            "rougeL": 60.36,
+            "ciderD": 0.555,
+            "numeric_recall_pct": 70.82,
+            "question_preservation_pct": 100.0,
+            "avg_pred_words": 278.3,
+            "avg_ref_words": 260.4,
+            "length_ratio": 1.069
+          }
+        },
+        "Đạo đức": {
+          "short": {
+            "count": 65,
+            "bleu4": 11.95,
+            "rougeL": 28.87,
+            "ciderD": 0.411,
+            "numeric_recall_pct": 62.5,
+            "question_preservation_pct": 0.0,
+            "avg_pred_words": 31.8,
+            "avg_ref_words": 40.2,
+            "length_ratio": 0.79
+          },
+          "detail": {
+            "count": 65,
+            "bleu4": 10.99,
+            "rougeL": 35.19,
+            "ciderD": 0.0,
+            "numeric_recall_pct": 80.84,
+            "question_preservation_pct": 100.0,
+            "avg_pred_words": 295.9,
+            "avg_ref_words": 769.5,
+            "length_ratio": 0.385
+          }
+        }
+      }
+    },
+    "v2_proposed_controlled": {
+      "exp_mode": "proposed_controlled",
+      "num_test_pages": 468,
+      "operational": {
+        "avg_visual_tokens": 718.1,
+        "avg_latency_short_sec": 6.838,
+        "avg_latency_detail_sec": 85.871
+      },
+      "overall_short": {
+        "count": 468,
+        "bleu4": 26.98,
+        "rougeL": 48.89,
+        "ciderD": 1.536,
+        "numeric_recall_pct": 62.64,
+        "question_preservation_pct": 0.0,
+        "avg_pred_words": 31.3,
+        "avg_ref_words": 34.9,
+        "length_ratio": 0.895,
+        "bleu4_ci95": [
+          25.51,
+          28.53
+        ],
+        "rougeL_ci95": [
+          47.21,
+          50.58
+        ],
+        "ciderD_ci95": [
+          1.39,
+          1.67
+        ],
+        "bertscore_f1": 91.52
+      },
+      "overall_detail": {
+        "count": 468,
+        "bleu4": 41.65,
+        "rougeL": 56.68,
+        "ciderD": 0.394,
+        "numeric_recall_pct": 86.91,
+        "question_preservation_pct": 99.4,
+        "avg_pred_words": 451.1,
+        "avg_ref_words": 499.3,
+        "length_ratio": 0.903,
+        "bleu4_ci95": [
+          40.56,
+          42.69
+        ],
+        "rougeL_ci95": [
+          55.48,
+          57.69
+        ],
+        "ciderD_ci95": [
+          0.29,
+          0.51
+        ],
+        "bertscore_f1": 91.53
+      },
+      "by_subject": {
+        "Tiếng Việt": {
+          "short": {
+            "count": 147,
+            "bleu4": 22.44,
+            "rougeL": 41.21,
+            "ciderD": 0.855,
+            "numeric_recall_pct": 62.5,
+            "question_preservation_pct": 0.0,
+            "avg_pred_words": 35.8,
+            "avg_ref_words": 41.8,
+            "length_ratio": 0.856
+          },
+          "detail": {
+            "count": 147,
+            "bleu4": 40.39,
+            "rougeL": 49.84,
+            "ciderD": 0.093,
+            "numeric_recall_pct": 83.49,
+            "question_preservation_pct": 98.9,
+            "avg_pred_words": 695.8,
+            "avg_ref_words": 767.2,
+            "length_ratio": 0.907
+          }
+        },
+        "Toán": {
+          "short": {
+            "count": 126,
+            "bleu4": 36.78,
+            "rougeL": 59.16,
+            "ciderD": 1.917,
+            "numeric_recall_pct": 55.17,
+            "question_preservation_pct": 0.0,
+            "avg_pred_words": 29.3,
+            "avg_ref_words": 29.2,
+            "length_ratio": 1.005
+          },
+          "detail": {
+            "count": 126,
+            "bleu4": 50.92,
+            "rougeL": 65.45,
+            "ciderD": 0.509,
+            "numeric_recall_pct": 88.07,
+            "question_preservation_pct": 98.94,
+            "avg_pred_words": 277.6,
+            "avg_ref_words": 294.0,
+            "length_ratio": 0.944
+          }
+        },
+        "Tự nhiên và Xã hội": {
+          "short": {
+            "count": 130,
+            "bleu4": 34.41,
+            "rougeL": 57.62,
+            "ciderD": 2.169,
+            "numeric_recall_pct": 71.83,
+            "question_preservation_pct": 0.0,
+            "avg_pred_words": 27.8,
+            "avg_ref_words": 30.1,
+            "length_ratio": 0.924
+          },
+          "detail": {
+            "count": 130,
+            "bleu4": 49.15,
+            "rougeL": 62.98,
+            "ciderD": 0.715,
+            "numeric_recall_pct": 89.42,
+            "question_preservation_pct": 100.0,
+            "avg_pred_words": 237.1,
+            "avg_ref_words": 260.4,
+            "length_ratio": 0.91
+          }
+        },
+        "Đạo đức": {
+          "short": {
+            "count": 65,
+            "bleu4": 11.95,
+            "rougeL": 28.87,
+            "ciderD": 0.411,
+            "numeric_recall_pct": 62.5,
+            "question_preservation_pct": 0.0,
+            "avg_pred_words": 31.8,
+            "avg_ref_words": 40.2,
+            "length_ratio": 0.79
+          },
+          "detail": {
+            "count": 65,
+            "bleu4": 30.74,
+            "rougeL": 42.52,
+            "ciderD": 0.062,
+            "numeric_recall_pct": 83.42,
+            "question_preservation_pct": 100.0,
+            "avg_pred_words": 662.3,
+            "avg_ref_words": 769.5,
+            "length_ratio": 0.861
+          }
+        }
+      }
+    },
+    "v2_proposed_controlled_smart": {
+      "exp_mode": "v2_proposed_controlled_smart",
+      "num_test_pages": 468,
+      "operational": {
+        "avg_visual_tokens": 718.1,
+        "avg_latency_short_sec": 6.838,
+        "avg_latency_detail_sec": 85.871
+      },
+      "overall_short": {
+        "count": 468,
+        "bleu4": 26.98,
+        "rougeL": 48.89,
+        "ciderD": 1.536,
+        "numeric_recall_pct": 62.64,
+        "question_preservation_pct": 0.0,
+        "avg_pred_words": 31.3,
+        "avg_ref_words": 34.9,
+        "length_ratio": 0.895,
+        "bleu4_ci95": [
+          25.51,
+          28.53
+        ],
+        "rougeL_ci95": [
+          47.21,
+          50.58
+        ],
+        "ciderD_ci95": [
+          1.39,
+          1.67
+        ],
+        "bertscore_f1": 91.52
+      },
+      "overall_detail": {
+        "count": 468,
+        "bleu4": 41.34,
+        "rougeL": 56.61,
+        "ciderD": 0.373,
+        "numeric_recall_pct": 86.28,
+        "question_preservation_pct": 99.4,
+        "avg_pred_words": 439.1,
+        "avg_ref_words": 499.3,
+        "length_ratio": 0.879,
+        "bleu4_ci95": [
+          40.25,
+          42.43
+        ],
+        "rougeL_ci95": [
+          55.44,
+          57.63
+        ],
+        "ciderD_ci95": [
+          0.27,
+          0.49
+        ],
+        "bertscore_f1": 91.48
+      },
+      "by_subject": {
+        "Tiếng Việt": {
+          "short": {
+            "count": 147,
+            "bleu4": 22.44,
+            "rougeL": 41.21,
+            "ciderD": 0.855,
+            "numeric_recall_pct": 62.5,
+            "question_preservation_pct": 0.0,
+            "avg_pred_words": 35.8,
+            "avg_ref_words": 41.8,
+            "length_ratio": 0.856
+          },
+          "detail": {
+            "count": 147,
+            "bleu4": 39.9,
+            "rougeL": 49.89,
+            "ciderD": 0.093,
+            "numeric_recall_pct": 82.93,
+            "question_preservation_pct": 98.9,
+            "avg_pred_words": 663.9,
+            "avg_ref_words": 767.2,
+            "length_ratio": 0.865
+          }
+        },
+        "Toán": {
+          "short": {
+            "count": 126,
+            "bleu4": 36.78,
+            "rougeL": 59.16,
+            "ciderD": 1.917,
+            "numeric_recall_pct": 55.17,
+            "question_preservation_pct": 0.0,
+            "avg_pred_words": 29.3,
+            "avg_ref_words": 29.2,
+            "length_ratio": 1.005
+          },
+          "detail": {
+            "count": 126,
+            "bleu4": 50.52,
+            "rougeL": 65.13,
+            "ciderD": 0.438,
+            "numeric_recall_pct": 87.14,
+            "question_preservation_pct": 98.94,
+            "avg_pred_words": 270.3,
+            "avg_ref_words": 294.0,
+            "length_ratio": 0.919
+          }
+        },
+        "Tự nhiên và Xã hội": {
+          "short": {
+            "count": 130,
+            "bleu4": 34.41,
+            "rougeL": 57.62,
+            "ciderD": 2.169,
+            "numeric_recall_pct": 71.83,
+            "question_preservation_pct": 0.0,
+            "avg_pred_words": 27.8,
+            "avg_ref_words": 30.1,
+            "length_ratio": 0.924
+          },
+          "detail": {
+            "count": 130,
+            "bleu4": 49.15,
+            "rougeL": 62.98,
+            "ciderD": 0.715,
+            "numeric_recall_pct": 89.42,
+            "question_preservation_pct": 100.0,
+            "avg_pred_words": 237.0,
+            "avg_ref_words": 260.4,
+            "length_ratio": 0.91
+          }
+        },
+        "Đạo đức": {
+          "short": {
+            "count": 65,
+            "bleu4": 11.95,
+            "rougeL": 28.87,
+            "ciderD": 0.411,
+            "numeric_recall_pct": 62.5,
+            "question_preservation_pct": 0.0,
+            "avg_pred_words": 31.8,
+            "avg_ref_words": 40.2,
+            "length_ratio": 0.79
+          },
+          "detail": {
+            "count": 65,
+            "bleu4": 30.74,
+            "rougeL": 42.52,
+            "ciderD": 0.062,
+            "numeric_recall_pct": 83.42,
+            "question_preservation_pct": 100.0,
+            "avg_pred_words": 662.0,
+            "avg_ref_words": 769.5,
+            "length_ratio": 0.86
+          }
+        }
+      }
     }
   },
   "audit_stats": {
@@ -806,6 +1271,18 @@ window.DEMO_DATA = {
       "refuse_detail": 0,
       "hoc10_short": 0,
       "hoc10_detail": 102
+    },
+    "v2_proposed_unconditioned": {
+      "refuse_detail": 0,
+      "wm_detail": 62
+    },
+    "v2_proposed_controlled": {
+      "refuse_detail": 0,
+      "wm_detail": 25
+    },
+    "v2_proposed_controlled_smart": {
+      "refuse_detail": 0,
+      "wm_detail": 0
     }
   },
   "pages": [
@@ -853,6 +1330,27 @@ window.DEMO_DATA = {
           "latency_detail_sec": 38.8334,
           "pred_short": "Trang sách giáo khoa Toán gồm 5 bài tập thực hành về so sánh số lượng (lớn, nhỏ), bao nhiêu đơn vị, dãy số và đường đi.",
           "pred_detail": "Trang sách gồm 5 bài tập toán được đánh số thứ tự trong vòng tròn xanh lá cây, kèm theo hình minh họa và câu hỏi tương ứng. Ở góc trên bên trái là bài tập 2 với yêu cầu: \"Một con lợn cân nặng 40 kg, một con gà cân nặng 4 kg. Hỏi con lợn cân nặng gấp mấy lần con gà?\". Bên dưới là hình minh họa một người phụ nữ đang chuẩn bị bánh mì, trên bàn có nồi, đun, nồi nước và một chiếc máy quét. Phía sau cô có một tủ lạnh và một bếp. Dưới hình minh họa là bảng dữ liệu: \"Số lợn\" | \"12\" | \"45\" | \"35\" | \"24\" | \"42\" \"Số bé\" | \"4\" | \"5\" | \"7\" | \"3\" | \"6\" \"Số lợn gặp mấy lần số bé?\" | \"3\" | ? | ? | ? | ? \"Số lợn hơn số bé bao nhiêu đơn vị?\" | \"8\" | ? | ? | ? | ? Bài tập 4 nằm ở giữa trang, có tiêu đề \"Số ?\". Bảng gồm 5 cột: \"Số lợn\", \"Số bé\", \"Số lợn gặp mấy lần số bé?\", \"Số lợn hơn số bé bao nhiêu đơn vị?\", \"Số bé\". Các giá trị được ghi rõ: \"12\", \"45\", \"35\", \"24\", \"42\"; \"4\", \"5\", \"7\", \"?\", \"?\"; \"3\", \"?\", \"?\", \"?\", \"?\"; \"8\", \"?\", \"?\", \"?\", ?. Bài tập 5 nằm ở phía dưới cùng, có tiêu đề \"Quan sát sơ đồ sau rồi trả lời các câu hỏi:\". Sơ đồ gồm ba ngôi nhà và hai cây xanh. Nhà ông bà nội ở bên trái có đường đi \"9 km\" đến \"Nhà Dung\". Nhà ông bà ngoại ở bên phải có đường đi \"27 km\" đến \"Nhà Dung\". Câu a) hỏi: \"Quảng đường từ nhà Dung đến nhà ông bà ngoại dài gấp mấy lần quảng đường từ nhà Dung đến nhà ông bà nội?\". Câu b) hỏi: \"Quảng đường từ nhà ông bà ngoại đến nhà ông bà nội dài bao nhiêu kilô-mét?\". Góc dưới cùng bên trái trang có dòng chữ nhỏ \"Đọc sách tại hoc10.vn\" và góc phải là số trang \"83\"."
+        },
+        "v2_proposed_unconditioned": {
+          "pred_short": "Trang bài tập Toán gồm các bài toán về so sánh số lượng, điền số vào bảng và giải toán có lời văn dựa trên sơ đồ đường đi.",
+          "pred_detail": "Đây là một trang sách giáo khoa hoặc sách bài tập toán học, được thiết kế rõ ràng với các bài tập và hình ảnh minh họa. Trang sách có nền trắng chủ đạo, với một dải màu cam nhạt chạy dọc theo mép phải. Ở góc dưới cùng bên phải, có một hình bông hoa màu hồng với số trang \"83\" màu trắng. Phần trên cùng của trang là bài tập số 2, được đánh dấu bằng một vòng tròn màu xanh dương chứa số \"2\". Nội dung bài tập là: \"Một con lợn cân nặng 40 kg, một con gà cân nặng 4 kg. Hỏi con lợn cân nặng gấp mấy lần con gà?\". Ngay bên dưới là bài tập số 3, được đánh dấu tương tự bằng vòng tròn màu xanh dương chứa số \"3\". Nội dung bài tập là: \"Buổi sáng mẹ làm được 21 chiếc bánh. Buổi chiều mẹ làm được 7 chiếc bánh. Hỏi số bánh mẹ làm được buổi sáng gấp mấy lần số bánh làm được buổi chiều?\". Bên phải của bài tập số 3 là một hình minh họa lớn về một người phụ nữ đang làm bánh. Người phụ nữ có mái tóc đen, mặc áo sơ mi xanh nhạt và tạp dề màu đỏ. Cô đang đứng trước một chiếc bàn màu trắng, dùng cuộn bánh để làm bánh. Trên bàn có một khối bột lớn màu trắng, một chiếc bát màu xanh dương, một cốc nước và một số quả trứng. Phía sau người phụ nữ là một tủ bếp màu nâu với một lò vi sóng màu đen đặt trên đó. Trên tường phía sau có treo các dụng cụ bếp như khăn quấn, muỗng và rây. Ánh sáng trong hình minh họa tươi sáng, tạo cảm giác ấm cúng và sinh hoạt gia đình. Tiếp theo là bài tập số 4, được đánh dấu bằng vòng tròn màu xanh dương chứa số \"4\" và một ô vuông màu xanh dương chứa dấu hỏi chấm \"?\". Tiêu đề của bài tập là: \"Số ?\". Bài tập này yêu cầu điền số vào một bảng 4 hàng 6 cột. Bảng được chia thành các cột số và các hàng chứa các phép tính hoặc câu hỏi. Cột đầu tiên của bảng là các tiêu đề: \"Số lớn\", \"Số bé\", \"Số lớn gấp mấy lần số bé?\", và \"Số lớn hơn số bé bao nhiêu đơn vị?\". Các cột số thứ hai đến thứ sáu chứa các số: \"12\", \"45\", \"35\", \"24\", \"42\". Các hàng tương ứng chứa các số: \"4\", \"5\", \"7\", \"3\", \"6\". Hàng thứ ba chứa các kết quả hoặc ô trống: \"3\", \"?\", \"?\", \"?\", \"?\". Hàng thứ tư chứa các kết quả hoặc ô trống: \"8\", \"?\", \"?\", \"?\", \"?\". Phần dưới cùng của trang là bài tập số 5, được đánh dấu bằng vòng tròn màu xanh dương chứa số \"5\". Tiêu đề của bài tập là: \"Quan sát sơ đồ sau rồi trả lời các câu hỏi:\". Bên dưới là một sơ đồ đường đi giữa các địa điểm. Sơ đồ có bốn ngôi nhà được minh họa bằng các hình khối đơn giản: \"Nhà ông bà nội\", \"Nhà Dung\", \"Nhà ông bà ngoại\". Các ngôi nhà được đặt trên một đường cong màu cam đại diện cho con đường. Khoảng cách giữa các ngôi nhà được ghi rõ: \"9 km\" từ \"Nhà ông bà nội\" đến \"Nhà Dung\", và \"27 km\" từ \"Nhà Dung\" đến \"Nhà ông bà ngoại\". Dưới sơ đồ là hai câu hỏi: \"a) Quảng đường từ nhà Dung đến nhà ông bà ngoại dài gấp mấy lần quảng đường từ nhà Dung đến nhà ông bà nội?\" và \"b) Quảng đường từ nhà ông bà ngoại đến nhà ông bà nội dài bao nhiêu ki-lô-mét?\". Tổng thể, trang sách có bố cục rõ ràng, dễ đọc, với các bài tập toán học đa dạng từ so sánh số, phép tính đến giải toán có lời văn, được minh họa bằng hình ảnh sinh động.",
+          "visual_tokens": 1008,
+          "latency_short_sec": 6.9378,
+          "latency_detail_sec": 131.3004
+        },
+        "v2_proposed_controlled": {
+          "pred_short": "Trang bài tập Toán gồm các bài toán về so sánh số lượng, điền số vào bảng và giải toán có lời văn dựa trên sơ đồ đường đi.",
+          "pred_detail": "Phần trên cùng là bài tập số 2: \"Một con lợn cân nặng 40 kg, một con gà cân nặng 4 kg. Hỏi con lợn cân nặng gấp mấy lần con gà?\". Ngay bên dưới là bài tập số 3: \"Buổi sáng mẹ làm được 21 chiếc bánh. Buổi chiều mẹ làm được 7 chiếc bánh. Hỏi số bánh mẹ làm được buổi sáng gấp mấy lần số bánh làm được buổi chiều?\". Bên phải bài tập 3 là hình minh họa một người phụ nữ đang làm bánh trong bếp. Tiếp theo là bài tập số 4 với yêu cầu \"Số ?\". Bên dưới là một bảng gồm 4 hàng và 6 cột. Hàng đầu tiên là \"Số lớn\" với các giá trị: 12, 45, 35, 24, 42. Hàng thứ hai là \"Số bé\" với các giá trị: 4, 5, 7, 3, 6. Hàng thứ ba là \"Số lớn gấp mấy lần số bé?\" với các giá trị: 3, ?, ?, ?, ?. Hàng thứ tư là \"Số lớn hơn số bé bao nhiêu đơn vị?\" với các giá trị: 8, ?, ?, ?, ?. Phần dưới cùng là bài tập số 5 với yêu cầu \"Quan sát sơ đồ sau rồi trả lời các câu hỏi:\". Hình minh họa vẽ đường đi từ \"Nhà ông bà nội\" (cách 9 km) đến \"Nhà Dung\" (cách 27 km) rồi đến \"Nhà ông bà ngoại\". Dưới hình là hai câu hỏi: \"a) Quảng đường từ nhà Dung đến nhà ông bà ngoại dài gấp mấy lần quảng đường từ nhà Dung đến nhà ông bà nội?\" và \"b) Quảng đường từ nhà ông bà ngoại đến nhà ông bà nội dài bao nhiêu ki-lô-mét?\". Góc dưới cùng bên phải là số trang \"83\".",
+          "visual_tokens": 1008,
+          "latency_short_sec": 6.7897,
+          "latency_detail_sec": 58.4411
+        },
+        "v2_proposed_controlled_smart": {
+          "pred_short": "Trang bài tập Toán gồm các bài toán về so sánh số lượng, điền số vào bảng và giải toán có lời văn dựa trên sơ đồ đường đi.",
+          "pred_detail": "Phần trên cùng là bài tập số 2: \"Một con lợn cân nặng 40 kg, một con gà cân nặng 4 kg. Hỏi con lợn cân nặng gấp mấy lần con gà?\". Ngay bên dưới là bài tập số 3: \"Buổi sáng mẹ làm được 21 chiếc bánh. Buổi chiều mẹ làm được 7 chiếc bánh. Hỏi số bánh mẹ làm được buổi sáng gấp mấy lần số bánh làm được buổi chiều?\". Bên phải bài tập 3 là hình minh họa một người phụ nữ đang làm bánh trong bếp. Tiếp theo là bài tập số 4 với yêu cầu \"Số?\". Bên dưới là một bảng gồm 4 hàng và 6 cột. Hàng đầu tiên là \"Số lớn\" với các giá trị: 12, 45, 35, 24, 42. Hàng thứ hai là \"Số bé\" với các giá trị: 4, 5, 7, 3, 6. Hàng thứ ba là \"Số lớn gấp mấy lần số bé?\" với các giá trị: 3,?,?,?,?. Hàng thứ tư là \"Số lớn hơn số bé bao nhiêu đơn vị?\" với các giá trị: 8,?,?,?,?. Phần dưới cùng là bài tập số 5 với yêu cầu \"Quan sát sơ đồ sau rồi trả lời các câu hỏi:\". Hình minh họa vẽ đường đi từ \"Nhà ông bà nội\" (cách 9 km) đến \"Nhà Dung\" (cách 27 km) rồi đến \"Nhà ông bà ngoại\". Dưới hình là hai câu hỏi: \"a) Quãng đường từ nhà Dung đến nhà ông bà ngoại dài gấp mấy lần quãng đường từ nhà Dung đến nhà ông bà nội?\" và \"b) Quãng đường từ nhà ông bà ngoại đến nhà ông bà nội dài bao nhiêu ki-lô-mét?\". Góc dưới cùng bên phải là số trang \"83\".",
+          "visual_tokens": 1008,
+          "latency_short_sec": 6.7897,
+          "latency_detail_sec": 58.4411
         }
       }
     },
@@ -900,6 +1398,27 @@ window.DEMO_DATA = {
           "latency_detail_sec": 21.8405,
           "pred_short": "Trang sách giáo khoa này giới thiệu các kí hiệu dùng trong sách, bao gồm các tiêu chí đánh giá (Số, ÁV) và các hoạt động (Bài tập luyện tập, thực hành, Bài tập vận dụng).",
           "pred_detail": "Phần trên cùng bên trái là một dải màu xanh lam nhạt với các đường cong uốn lượn, gợi cảm giác trong sáng. Bên cạnh đó là dòng chữ \"KÍ HIỆU DÙNG TRONG SÁCH\" màu trắng, nằm trong một khung hình chữ nhật bo tròn màu xanh lam nhạt. Ngay phía dưới, có hai phần nội dung được trình bày rõ ràng trên nền trắng. Phần đầu tiên là một bảng gồm ba cột, mỗi cột có một tiêu đề và một câu hỏi tương ứng. Cột đầu tiên có tiêu đề \"Số ?\". Bên dưới là câu hỏi: \"Tìm số thích hợp thay cho dấu ? trong ô ?\". Cột thứ hai có tiêu đề \"II VII\". Bên dưới là câu hỏi: \"Tìm dấu (> , <, =) thích hợp thay cho dấu ? trong ô ?\". Cột cuối cùng là một biểu tượng ngôi sao màu xanh dương với dấu hỏi chấm màu đỏ ở bên trong, bên cạnh là các lựa chọn: \"Bài tập luyện tập, thực hành\" và \"Bài tập vận dụng\". Phần dưới cùng của trang là một khung màu xanh lam nhạt khác chứa thông báo sử dụng sách. Nội dung ghi: \"* Em giữ gìn sách cẩn thận, không viết vào sách để sử dụng được lâu dài.\". Cuối cùng, góc dưới bên trái có dòng chữ nhỏ \"Đọc sách tại hoc10.vn\"."
+        },
+        "v2_proposed_unconditioned": {
+          "pred_short": "Trang hướng dẫn các ký hiệu dùng trong sách, bao gồm số, dấu so sánh, bài tập luyện tập và bài tập vận dụng.",
+          "pred_detail": "Phần trên cùng của trang là một dải màu xanh ngọc nhạt với họa tiết chấm bi trắng ở mép trái và một đường cong màu xanh nhạt chạy ngang. Ở giữa trang, có một khung màu xanh nhạt chứa tiêu đề lớn: \"KÍ HIỆU DÙNG TRONG SÁCH\". Bên dưới tiêu đề là bốn dòng thông tin được trình bày rõ ràng: - Dòng thứ nhất: Bên trái là một ô vuông màu xanh nhạt chứa chữ \"Số\" và một dấu hỏi chấm màu hồng. Bên phải là dòng chữ: \"Tìm số thích hợp thay cho dấu ? trong ô ?\". - Dòng thứ hai: Bên trái là một ô vuông màu xanh nhạt chứa các dấu so sánh \"<\", \"=\", \">\" xen kẽ. Bên phải là dòng chữ: \"Tìm dấu (> , < , =) thích hợp thay cho dấu ? trong ô ?\". - Dòng thứ ba: Bên trái là một hình tròn màu xanh dương. Bên phải là dòng chữ: \"Bài tập luyện tập, thực hành\". - Dòng thứ tư: Bên trái là một hình vuông màu cam. Bên phải là dòng chữ: \"Bài tập vận dụng\". Phía dưới cùng của trang là một khung màu xanh nhạt khác chứa dòng chữ: \"* Em giữ gìn sách cẩn thận, không viết vào sách để sử dụng được lâu dài.\". Cuối cùng, ở góc dưới cùng bên trái, có dòng chữ nhỏ: \"Đọc sách tại hoc10.vn\".",
+          "visual_tokens": 1008,
+          "latency_short_sec": 6.1153,
+          "latency_detail_sec": 47.1984
+        },
+        "v2_proposed_controlled": {
+          "pred_short": "Trang hướng dẫn các ký hiệu dùng trong sách, bao gồm số, dấu so sánh, bài tập luyện tập và bài tập vận dụng.",
+          "pred_detail": "Phần trên cùng của trang là một dải màu xanh ngọc với họa tiết chấm bi và đường cong. Ở giữa trang, có một khung màu xanh nhạt chứa tiêu đề: \"KÍ HIỆU DÙNG TRONG SÁCH\". Bên dưới là 4 dòng giải thích các ký hiệu: - Dòng thứ nhất: Bên trái là một ô vuông chứa chữ \"Số ?\". Bên phải là dòng chữ: \"Tìm số thích hợp thay cho dấu ? trong ô ?\". - Dòng thứ hai: Bên trái là một ô vuông chứa các dấu so sánh \"< > =\". Bên phải là dòng chữ: \"Tìm dấu (>, <, =) thích hợp thay cho dấu ? trong ô ?\". - Dòng thứ ba: Bên trái là một hình tròn màu xanh dương. Bên phải là dòng chữ: \"Bài tập luyện tập, thực hành\". - Dòng thứ tư: Bên trái là một hình vuông màu cam. Bên phải là dòng chữ: \"Bài tập vận dụng\". Phía dưới cùng là một khung màu xanh nhạt chứa dòng chữ: \"* Em giữ gìn sách cẩn thận, không viết vào sách để sử dụng được lâu dài.\". Cuối trang là dòng chữ nhỏ: \"Đọc sách tại hoc10.vn\".",
+          "visual_tokens": 1008,
+          "latency_short_sec": 6.2068,
+          "latency_detail_sec": 40.139
+        },
+        "v2_proposed_controlled_smart": {
+          "pred_short": "Trang hướng dẫn các ký hiệu dùng trong sách, bao gồm số, dấu so sánh, bài tập luyện tập và bài tập vận dụng.",
+          "pred_detail": "Phần trên cùng của trang là một dải màu xanh ngọc với họa tiết chấm bi và đường cong. Ở giữa trang, có một khung màu xanh nhạt chứa tiêu đề: \"KÍ HIỆU DÙNG TRONG SÁCH\". Bên dưới là 4 dòng giải thích các ký hiệu: - Dòng thứ nhất: Bên trái là một ô vuông chứa chữ \"Số?\". Bên phải là dòng chữ: \"Tìm số thích hợp thay cho dấu? trong ô?\". - Dòng thứ hai: Bên trái là một ô vuông chứa các dấu so sánh \"< > =\". Bên phải là dòng chữ: \"Tìm dấu (>, <, =) thích hợp thay cho dấu? trong ô?\". - Dòng thứ ba: Bên trái là một hình tròn màu xanh dương. Bên phải là dòng chữ: \"Bài tập luyện tập, thực hành\". - Dòng thứ tư: Bên trái là một hình vuông màu cam. Bên phải là dòng chữ: \"Bài tập vận dụng\". Phía dưới cùng là một khung màu xanh nhạt chứa dòng chữ: \"* Em giữ gìn sách cẩn thận, không viết vào sách để sử dụng được lâu dài.\".",
+          "visual_tokens": 1008,
+          "latency_short_sec": 6.2068,
+          "latency_detail_sec": 40.139
         }
       }
     },
@@ -947,6 +1466,27 @@ window.DEMO_DATA = {
           "latency_detail_sec": 26.861,
           "pred_short": "Trang sách giới thiệu về các hoạt động học tập và nhận biết các nhân vật giúp học tập. Nội dung bao gồm các mục tiêu hoạt động, hình ảnh minh họa các bạn nhỏ đang tham gia các hoạt động và lời nhắn nhủ bảo vệ tài liệu.",
           "pred_detail": "Phần đầu trang là nội dung giới thiệu về sách với dòng chữ: \"Sách còn có những kí hiệu chỉ dẫn các hoạt động học tập và các nhân vật giúp các em học tập thuận lợi và hiệu quả.\". Ngay bên dưới là một dãy các biểu tượng nhỏ được sắp xếp thành hai hàng. Hàng trên gồm: biểu tượng chú ong màu vàng với nhãn \"Quan sát\", biểu tượng chú ong màu xanh lá cây với nhãn \"Thực hành, xử lí tình huống\". Hàng dưới gồm: biểu tượng chú ong màu đỏ với nhãn \"Trả lời câu hỏi hoặc thảo luận\", biểu tượng chú ong màu cam với nhãn \"Chỉ dẫn hoạt động hoặc lời nhắc nhở\", biểu tượng chú ong màu xanh dương với nhãn \"Trò chơi\", và biểu tượng chú ong màu hồng với nhãn \"Những kiến thức chưa yêu cầu của mỗi phần hoặc cả bài học\". Tiếp theo là một khung màu xanh lá cây chứa tiêu đề \"Các nhân vật:\" kèm theo hai hình ảnh minh họa: hình bé gái mặc váy hồng đang giơ tay, và hình bé trai mặc áo xanh lá cây đang giơ tay. Bên cạnh đó là dòng chữ: \"Chúng tôi sẽ cùng các bạn học tập nhé!\". Phần giữa trang là một khung màu vàng nhạt với tiêu đề \"Các bạn học tập:\", bên trong ghi lại hai đoạn văn: \"Tôi là Hà. Nhà tôi ở thành phố.\" và \"Tôi là An. Nhà tôi ở nông thôn.\". Cuối trang là một khung màu cam với biểu tượng chú ong, chứa dòng chữ: \"Các bạn hãy giữ gìn cuốn sách sạch đẹp, không viết, vẽ vào sách. Chúc các bạn hùng thử và học tập tốt với cuốn sách này!\". Góc dưới cùng bên trái là số trang \"3\"."
+        },
+        "v2_proposed_unconditioned": {
+          "pred_short": "Trang sách giới thiệu các kí hiệu chỉ dẫn hoạt động học tập và các nhân vật minh họa.",
+          "pred_detail": "Phần trên cùng trang là dòng chữ giới thiệu: \"Sách còn có những kí hiệu chỉ dẫn các hoạt động học tập và các nhân vật giúp các em học tập thuận lợi và hiệu quả.\". Ngay bên dưới là một dải các ô chữ màu xanh lá cây, mỗi ô có kèm theo một hình minh họa nhỏ: - Ô thứ nhất bên trái có hình chú chim nhỏ màu hồng, bên cạnh là dòng chữ: \"Quan sát\". - Ô thứ hai bên phải có hình hai chú chim nhỏ màu cam và xanh lá, bên cạnh là dòng chữ: \"Thực hành, xử lí tình huống\". - Ô thứ ba bên trái có hình chú chim nhỏ màu cam cầm bong bóng suy nghĩ, bên cạnh là dòng chữ: \"Trả lời câu hỏi hoặc thảo luận\". - Ô thứ tư bên phải có hình chú ong nhỏ, bên cạnh là dòng chữ: \"Chỉ dẫn hoạt động hoặc lời nhắc nhở\". - Ô thứ năm bên trái có hình chú chim nhỏ màu xanh lá cầm bong bóng suy nghĩ, bên cạnh là dòng chữ: \"Trò chơi\". - Ô thứ sáu bên phải có hình chú chim nhỏ màu xanh lá cầm bong bóng suy nghĩ, bên cạnh là dòng chữ: \"Những kiến thức chủ yếu của mỗi phần hoặc cả bài học\". - Ô thứ bảy bên trái có hình bong bóng suy nghĩ màu đỏ, bên cạnh là dòng chữ: \"Em có biết?\", và bên trong bong bóng là dòng chữ nhỏ hơn: \"Thông tin mở rộng\". Phần giữa trang có tiêu đề: \"Các nhân vật:\". Bên dưới là hình minh họa hai học sinh: - Bên trái là một bé gái mặc váy đỏ, tóc đen, đang đứng. Bong bóng thoại của bé gái có nội dung: \"Tôi là Hà. Nhà tôi ở thành phố.\". - Bên phải là một bé trai mặc áo trắng tay xanh lá, quần xanh lá, đang đứng và giơ tay ra. Bong bóng thoại của bé trai có nội dung: \"Tôi là An. Nhà tôi ở nông thôn.\". - Ở giữa hai học sinh là một bong bóng thoại lớn màu xanh lá cây, chứa dòng chữ: \"Chúng tôi sẽ cùng các bạn học tập nhé!\". Phần dưới cùng của trang là một khung màu vàng nhạt, có hình chú ong nhỏ ở góc trái. Bên trong khung là dòng chữ: \"Các bạn hãy giữ gìn cuốn sách sạch đẹp, không viết, vẽ vào sách. Chúc các bạn hứng thú và học tập tốt với cuốn sách này!\". Góc dưới cùng bên phải là số trang \"3\".",
+          "visual_tokens": 408,
+          "latency_short_sec": 4.0521,
+          "latency_detail_sec": 77.6448
+        },
+        "v2_proposed_controlled": {
+          "pred_short": "Trang sách giới thiệu các kí hiệu chỉ dẫn hoạt động học tập và các nhân vật minh họa.",
+          "pred_detail": "Phần đầu trang có dòng giới thiệu: \"Sách còn có những kí hiệu chỉ dẫn các hoạt động học tập và các nhân vật giúp các em học tập thuận lợi và hiệu quả.\". Bên dưới là các khung màu xanh lá chứa nội dung và hình minh họa: - Khung trái trên: hình chú chim nhỏ, chữ \"Quan sát\". - Khung phải trên: hình hai chú chim nhỏ, chữ \"Thực hành, xử lí tình huống\". - Khung giữa trái: hình chú chim cầm bong bóng, chữ \"Trả lời câu hỏi hoặc thảo luận\". - Khung giữa phải: hình chú ong, chữ \"Chỉ dẫn hoạt động hoặc lời nhắc nhở\". - Khung dưới trái: hình chú chim cầm bong bóng, chữ \"Trò chơi\". - Khung dưới phải: hình chú chim cầm quả địa cầu, chữ \"Những kiến thức chủ yếu của mỗi phần hoặc cả bài học\". - Khung màu đỏ ở giữa: chữ \"Em có biết?\", bên dưới là \"Thông tin mở rộng\". Phần giữa trang có tiêu đề \"Các nhân vật:\". Minh họa là hai học sinh: - Bên trái: một bé gái mặc váy đỏ, trong bong bóng thoại ghi: \"Tôi là Hà. Nhà tôi ở thành phố.\". - Bên phải: một bé trai mặc áo xanh, trong bong bóng thoại ghi: \"Tôi là An. Nhà tôi ở nông thôn.\". - Giữa hai bạn là bong bóng suy nghĩ lớn ghi: \"Chúng tôi sẽ cùng các bạn học tập nhé!\". Phần cuối trang có khung màu vàng nhạt với hình chú ong, chứa lời nhắn: \"Các bạn hãy giữ gìn cuốn sách sạch đẹp, không viết, vẽ vào sách. Chúc các bạn hứng thú và học tập tốt với cuốn sách này!\". Góc dưới cùng bên phải là số trang \"3\".",
+          "visual_tokens": 408,
+          "latency_short_sec": 4.126,
+          "latency_detail_sec": 54.7247
+        },
+        "v2_proposed_controlled_smart": {
+          "pred_short": "Trang sách giới thiệu các kí hiệu chỉ dẫn hoạt động học tập và các nhân vật minh họa.",
+          "pred_detail": "Phần đầu trang có dòng giới thiệu: \"Sách còn có những kí hiệu chỉ dẫn các hoạt động học tập và các nhân vật giúp các em học tập thuận lợi và hiệu quả.\". Bên dưới là các khung màu xanh lá chứa nội dung và hình minh họa: - Khung trái trên: hình chú chim nhỏ, chữ \"Quan sát\". - Khung phải trên: hình hai chú chim nhỏ, chữ \"Thực hành, xử lí tình huống\". - Khung giữa trái: hình chú chim cầm bong bóng, chữ \"Trả lời câu hỏi hoặc thảo luận\". - Khung giữa phải: hình chú ong, chữ \"Chỉ dẫn hoạt động hoặc lời nhắc nhở\". - Khung dưới trái: hình chú chim cầm bong bóng, chữ \"Trò chơi\". - Khung dưới phải: hình chú chim cầm quả địa cầu, chữ \"Những kiến thức chủ yếu của mỗi phần hoặc cả bài học\". - Khung màu đỏ ở giữa: chữ \"Em có biết?\", bên dưới là \"Thông tin mở rộng\". Phần giữa trang có tiêu đề \"Các nhân vật:\". Minh họa là hai học sinh: - Bên trái: một bé gái mặc váy đỏ, trong bong bóng thoại ghi: \"Tôi là Hà. Nhà tôi ở thành phố.\". - Bên phải: một bé trai mặc áo xanh, trong bong bóng thoại ghi: \"Tôi là An. Nhà tôi ở nông thôn.\". - Giữa hai bạn là bong bóng suy nghĩ lớn ghi: \"Chúng tôi sẽ cùng các bạn học tập nhé!\". Phần cuối trang có khung màu vàng nhạt với hình chú ong, chứa lời nhắn: \"Các bạn hãy giữ gìn cuốn sách sạch đẹp, không viết, vẽ vào sách. Chúc các bạn hứng thú và học tập tốt với cuốn sách này!\". Góc dưới cùng bên phải là số trang \"3\".",
+          "visual_tokens": 408,
+          "latency_short_sec": 4.126,
+          "latency_detail_sec": 54.7247
         }
       }
     },
@@ -994,6 +1534,27 @@ window.DEMO_DATA = {
           "latency_detail_sec": 71.8759,
           "pred_short": "Trang sách này trình bày một loạt các tình huống giao tiếp giữa người lớn và trẻ em, cùng với các bài tập về cách xử lí tình huống. Trang sách được minh họa bằng nhiều hình ảnh sinh động, giúp trẻ em hiểu rõ hơn về các hành vi tốt và sai lầm trong tương tác với gia đình.",
           "pred_detail": "Đây là một trang sách giáo khoa hoặc tài liệu học tập dành cho trẻ em, được thiết kế với bố cục rõ ràng, màu sắc tươi sáng và nhiều hình ảnh minh họa sinh động. Trang sách có tông chủ đạo là trắng, với một dải màu hồng nhạt ở phía dưới cùng, tạo cảm giác nhẹ nhàng và dễ chịu. Phần trên cùng của trang là tiêu đề \"3. Chia sẻ\" được viết bằng phông chữ lớn, màu xanh lá cây đậm, nằm ở góc trên bên trái. Ngay bên dưới là câu hỏi \"a. Em đồng tình hay không đồng tình với việc làm nào? Vì sao?\" được in bằng chữ đen, rõ ràng. Phía dưới câu hỏi này là bốn bức tranh minh họa được đánh số từ 1 đến 4, mỗi bức tranh mô tả một tình huống khác nhau trong gia đình. Bức tranh số 1 (góc trên bên trái): Một người phụ nữ trưởng thành, có lẽ là mẹ, đang đứng cạnh một cậu bé nhỏ tuổi hơn, mặc áo phông xanh lá cây, quần đùi nâu và giày nâu. Người phụ nữ có mái tóc đen buộc gọn gàng, mặc áo sơ mi dài tay màu xanh lá cây nhạt và quần dài màu xanh lá cây đậm hơn. Cô đang mỉm cười, đưa tay lên cao như đang chỉ ra điều gì đó. Cậu bé nhìn về phía trước, đôi mắt hơi nghiêng, miệng mở rộng, thể hiện sự ngạc nhiên hoặc thích thú. Bối cảnh là một căn phòng với tường màu xanh lá cây nhạt, sàn nhà màu nâu nhạt. Phía sau là một chiếc ghế sofa màu cam với một chiếc ghế nhỏ hơn màu xanh dương. Trên bàn ăn, có một quả táo màu cam. Bức tranh này thể hiện một tình huống tương tác, thân thiện. Bức tranh số 2 (góc trên bên phải): Một cô bé gái nhỏ tuổi, có lẽ là chị em của cậu bé trong bức tranh số 1, đang đứng trên đường phố. Cô bé có mái tóc đen ngắn, mặc áo phông trắng, váy xanh dương và giày nâu. Cô bé đang bước đi, miệng nói với vẻ mặt vui vẻ, rạng rỡ. Phía xa là một gia đình gồm ba người lớn (ông bà và cháu gái) đang đứng trên đường, nhìn về phía cô bé. Cảm giác tổng thể là yên bình, vui vẻ. Bức tranh này mô tả một tình huống ngoài trời, có thể là một buổi sáng hoặc chiều, với ánh nắng rực rỡ. Bức tranh số 3 (góc dưới bên trái): Một người phụ nữ trưởng thành, có lẽ là mẹ, đang đứng cạnh một cậu bé nhỏ tuổi hơn, mặc áo phông cam, quần đùi nâu và giày nâu. Người phụ nữ có mái tóc đen buộc gọn gàng, mặc áo sơ mi dài tay màu vàng và quần dài màu cam. Cô bé đang nhìn về phía người phụ nữ, hai tay đặt lên vai, biểu cảm rất nghiêm túc hoặc suy nghĩ. Cậu bé có vẻ mặt buồn bã, đôi mắt hơi lệch về phía người phụ nữ, miệng hơi mở rộng. Bối cảnh là một căn phòng với tường màu nâu nhạt, sàn nhà màu nâu nhạt. Phía sau là một kệ sách đầy màu sắc với nhiều cuốn sách xếp chồng lên nhau. Bức tranh này thể hiện một tình huống đáng tiếc, có thể là một cuộc cãi vã hoặc một hành động phản ứng của cậu bé. Bức tranh số 4 (góc dưới bên phải): Ba người lớn (ông bà và cháu gái) đang ngồi quanh một chiếc bàn ăn lớn, ăn bữa cơm. Cậu bé mặc áo phông xanh lá cây, quần đùi nâu và giày nâu, ngồi bên cạnh ông bà. Người phụ nữ trưởng thành, có lẽ là mẹ, đang cầm một cốc nước và một cốc cà phê, đang uống. Cậu bé cũng đang uống nước và cà phê. Cảm giác tổng thể là một bữa ăn trưa hoặc tối, với ánh sáng tự nhiên rực rỡ. Bức tranh này thể hiện một tình huống thân mật, hạnh phúc. Dưới ba bức tranh này là hai câu hỏi khác, được in bằng chữ đen, rõ ràng: \"b. Kể thêm một số việc làm thể hiện sự hiểu thấu, lễ phép, lắng lờ ông bà, cha mẹ.\" \"c. Vì sao phải quan tâm, chăm sóc ông bà, cha mẹ?\" Phía dưới cùng của trang là phần \"Luyện tập\" được in bằng chữ màu xanh lá cây, với biểu tượng một cuốn sách mở và dòng chữ \"Xử lí tình huống\"."
+        },
+        "v2_proposed_unconditioned": {
+          "pred_short": "Trang sách bài tập gồm hai phần: phần 3 về chủ đề chia sẻ tình cảm qua các tình huống minh họa và phần Luyện tập xử lí tình huống.",
+          "pred_detail": "Phần trên cùng là mục 3 với tiêu đề \"Chia sẻ\". Câu hỏi a là: \"Em đồng tình hay không đồng tình với việc làm nào? Vì sao?\". Bên dưới là 4 bức tranh minh họa được đánh số thứ tự: - Hình 1: Một người phụ nữ đang dọn dẹp sàn nhà, một bé trai đứng cạnh đưa tay ra như muốn giúp đỡ. - Hình 2: Một bé gái đứng ngoài trời, nói với ông bà: \"Ông bà chậm chạp quá!\". - Hình 3: Một người đàn ông đang chỉ tay vào một bé trai, dường như đang nói chuyện với anh ấy. - Hình 4: Một gia đình đang ngồi ăn cơm, người mẹ nói: \"Con mời bố mẹ ăn cơm ạ.\". Tiếp theo là câu hỏi b: \"Kể thêm một số việc làm thể hiện sự hiểu thấu, lễ phép, vâng lời ông bà, cha mẹ.\". Câu hỏi c: \"Vì sao phải quan tâm, chăm sóc ông bà, cha mẹ?\". Phần dưới là mục \"Luyện tập\" với tiêu đề \"Xử lí tình huống\" và câu hỏi: \"Em sẽ làm gì trong những tình huống sau?\". Bên dưới là 2 bức tranh minh họa: - Hình 1: Một người phụ nữ đang cầm máy hút bụi trong phòng bếp. - Hình 2: Một bé trai đang nằm trên giường, vẻ mặt mệt mỏi. Góc dưới cùng bên trái là số trang \"12\".",
+          "visual_tokens": 736,
+          "latency_short_sec": 6.7797,
+          "latency_detail_sec": 46.7688
+        },
+        "v2_proposed_controlled": {
+          "pred_short": "Trang sách bài tập gồm hai phần: phần 3 về chủ đề chia sẻ tình cảm qua các tình huống minh họa và phần Luyện tập xử lí tình huống.",
+          "pred_detail": "Đây là một trang sách giáo khoa hoặc sách bài tập dành cho trẻ em, với bố cục rõ ràng, màu sắc tươi sáng và các hình minh họa sinh động. Trang sách được chia thành hai phần chính: phần trên là bài tập về chủ đề \"Chia sẻ\", và phần dưới là phần \"Luyện tập\" về xử lý tình huống. Ở phần trên cùng của trang, có một tiêu đề lớn màu xanh lá cây: \"3. Chia sẻ\". Ngay bên dưới là câu hỏi a: \"a. Em đồng tình hay không đồng tình với việc làm nào? Vì sao?\". Phần này được minh họa bằng bốn hình ảnh được đánh số từ 1 đến 4, mỗi hình đều có một khung màu hồng viền trắng. Hình 1 (góc trên bên trái): Trong một căn phòng có ánh sáng vàng ấm áp, có vẻ là phòng khách hoặc phòng ăn, một người phụ nữ (có thể là mẹ) đang cúi xuống, đưa một chiếc bánh hoặc một món ăn nhỏ cho một bé trai (có thể là con trai). Người phụ nữ mặc áo màu xanh lá cây nhạt, tóc đen buộc gọn gàng. Bé trai mặc áo phông xanh lá cây, đang nhìn mẹ với vẻ mặt vui vẻ. Phông nền có ghế sofa màu cam, một chiếc TV màn hình phẳng và cửa sổ. Hình 2 (góc trên bên phải): Trong một khung cảnh ngoài trời vào ban ngày, có ánh sáng tự nhiên rực rỡ. Một bé gái (có thể là con gái) đang đứng trên một con đường màu cam, nhìn về phía ba người lớn đang đi bộ trên đường. Bé gái mặc áo trắng, váy xanh dương, tóc đen buộc hai bên. Ba người lớn gồm một người đàn ông (ông bà) và hai người phụ nữ (bà nội, bà ngoại) đang đi bộ, người đàn ông cầm một chiếc túi. Bé gái có vẻ mặt lo lắng hoặc buồn bã. Trên đầu bé gái có một bong bóng thoại với nội dung: \"Ông bà chậm chạp quá!\". Hình 3 (góc dưới bên trái): Trong một căn phòng có ánh sáng vàng, có vẻ là phòng khách hoặc phòng ăn, một người đàn ông (có thể là bố) đang đứng và chỉ tay về phía một bé trai (có thể là con trai). Người đàn ông mặc áo phông màu vàng, tóc đen. Bé trai mặc áo phông màu cam, tóc đen, đang nhìn bố với vẻ mặt ngượng ngùng hoặc bối rối. Phông nền có một chiếc TV màn hình phẳng và một kệ sách. Hình 4 (góc dưới bên phải): Trong một căn phòng có ánh sáng vàng, có vẻ là phòng ăn, một gia đình đang ngồi quanh một chiếc bàn ăn tròn. Người phụ nữ (có thể là mẹ) đang dùng đũa ăn một món ăn, người đàn ông (có thể là bố) đang cầm một tách trà hoặc cốc nước. Hai đứa trẻ (một bé gái và một bé trai) cũng đang ngồi ăn. Trên bàn có nhiều món ăn và một bát xanh. Người phụ nữ có vẻ mặt dịu dàng, người đàn ông có vẻ mặt vui vẻ. Trên đầu người phụ nữ có một bong bóng thoại với nội dung: \"Con mời bố mẹ ăn cơm ạ.\". Phía dưới các hình minh họa này là câu hỏi b: \"b. Kể thêm một số việc làm thể hiện sự hiểu thấu, lễ phép, vâng lời ông bà, cha mẹ.\". Tiếp theo là câu hỏi c: \"c. Vì sao phải quan tâm, chăm sóc ông bà, cha mẹ?\". Phần dưới của trang là một mục khác, được đánh dấu bằng một biểu tượng bút chì màu xanh và dòng chữ màu xanh: \"Luyện tập\". Bên dưới là tiêu đề: \"Xử lí tình huống\" và câu hỏi: \"Em sẽ làm gì trong những tình huống sau?\". Phần này cũng được minh họa bằng hai hình ảnh được đánh số từ 1 đến 2. Hình 1 (góc dưới bên trái): Trong một căn bếp có ánh sáng vàng, một người phụ nữ (có thể là bà nội hoặc bà ngoại) đang ngồi trên ghế, cầm một chiếc khăn lau hoặc khăn quàng cổ. Bà mặc áo màu nâu nhạt, đeo tạp dề màu vàng nhạt, tóc bạc. Bà đang nhìn về phía một người đàn ông (có thể là bố hoặc anh trai) đang ngồi trên ghế, có vẻ đang làm việc gì đó trên bàn. Phông nền có tủ lạnh, bếp và các vật dụng gia đình. Hình 2 (góc dưới bên phải): Trong một phòng ngủ có ánh sáng vàng, một người đàn ông (có thể là bố hoặc anh trai) đang nằm trên giường, có vẻ đang ốm yếu hoặc mệt mỏi. Người đàn ông mặc áo phông màu xanh dương, tóc đen, đang nhìn lên với vẻ mặt mệt mỏi. Phông nền có cửa sổ lớn nhìn ra cảnh thiên nhiên xanh tươi. Ở góc dưới cùng bên trái của trang là số trang \"12\". Tổng thể, trang sách có màu sắc tươi sáng, hình ảnh minh họa rõ ràng và dễ hiểu, phù hợp với đối tượng học sinh tiểu học. Không khí chung của trang sách là giáo dục, tích cực và khuyến khích sự quan tâm, chia sẻ và chăm sóc gia đình.",
+          "visual_tokens": 736,
+          "latency_short_sec": 6.7539,
+          "latency_detail_sec": 159.7621
+        },
+        "v2_proposed_controlled_smart": {
+          "pred_short": "Trang sách bài tập gồm hai phần: phần 3 về chủ đề chia sẻ tình cảm qua các tình huống minh họa và phần Luyện tập xử lí tình huống.",
+          "pred_detail": "Đây là một trang sách giáo khoa hoặc sách bài tập dành cho trẻ em, với bố cục rõ ràng, màu sắc tươi sáng và các hình minh họa sinh động. Trang sách được chia thành hai phần chính: phần trên là bài tập về chủ đề \"Chia sẻ\", và phần dưới là phần \"Luyện tập\" về xử lý tình huống. Ở phần trên cùng của trang, có một tiêu đề lớn màu xanh lá cây: \"3. Chia sẻ\". Ngay bên dưới là câu hỏi a: \"a. Em đồng tình hay không đồng tình với việc làm nào? Vì sao?\". Phần này được minh họa bằng bốn hình ảnh được đánh số từ 1 đến 4, mỗi hình đều có một khung màu hồng viền trắng. Hình 1 (góc trên bên trái): Trong một căn phòng có ánh sáng vàng ấm áp, có vẻ là phòng khách hoặc phòng ăn, một người phụ nữ (có thể là mẹ) đang cúi xuống, đưa một chiếc bánh hoặc một món ăn nhỏ cho một bé trai (có thể là con trai). Người phụ nữ mặc áo màu xanh lá cây nhạt, tóc đen buộc gọn gàng. Bé trai mặc áo phông xanh lá cây, đang nhìn mẹ với vẻ mặt vui vẻ. Phông nền có ghế sofa màu cam, một chiếc TV màn hình phẳng và cửa sổ. Hình 2 (góc trên bên phải): Trong một khung cảnh ngoài trời vào ban ngày, có ánh sáng tự nhiên rực rỡ. Một bé gái (có thể là con gái) đang đứng trên một con đường màu cam, nhìn về phía ba người lớn đang đi bộ trên đường. Bé gái mặc áo trắng, váy xanh dương, tóc đen buộc hai bên. Ba người lớn gồm một người đàn ông (ông bà) và hai người phụ nữ (bà nội, bà ngoại) đang đi bộ, người đàn ông cầm một chiếc túi. Bé gái có vẻ mặt lo lắng hoặc buồn bã. Trên đầu bé gái có một bong bóng thoại với nội dung: \"Ông bà chậm chạp quá!\". Hình 3 (góc dưới bên trái): Trong một căn phòng có ánh sáng vàng, có vẻ là phòng khách hoặc phòng ăn, một người đàn ông (có thể là bố) đang đứng và chỉ tay về phía một bé trai (có thể là con trai). Người đàn ông mặc áo phông màu vàng, tóc đen. Bé trai mặc áo phông màu cam, tóc đen, đang nhìn bố với vẻ mặt ngượng ngùng hoặc bối rối. Phông nền có một chiếc TV màn hình phẳng và một kệ sách. Hình 4 (góc dưới bên phải): Trong một căn phòng có ánh sáng vàng, có vẻ là phòng ăn, một gia đình đang ngồi quanh một chiếc bàn ăn tròn. Người phụ nữ (có thể là mẹ) đang dùng đũa ăn một món ăn, người đàn ông (có thể là bố) đang cầm một tách trà hoặc cốc nước. Hai đứa trẻ (một bé gái và một bé trai) cũng đang ngồi ăn. Trên bàn có nhiều món ăn và một bát xanh. Người phụ nữ có vẻ mặt dịu dàng, người đàn ông có vẻ mặt vui vẻ. Trên đầu người phụ nữ có một bong bóng thoại với nội dung: \"Con mời bố mẹ ăn cơm ạ.\". Phía dưới các hình minh họa này là câu hỏi b: \"b. Kể thêm một số việc làm thể hiện sự hiểu thấu, lễ phép, vâng lời ông bà, cha mẹ.\". Tiếp theo là câu hỏi c: \"c. Vì sao phải quan tâm, chăm sóc ông bà, cha mẹ?\". Phần dưới của trang là một mục khác, được đánh dấu bằng một biểu tượng bút chì màu xanh và dòng chữ màu xanh: \"Luyện tập\". Bên dưới là tiêu đề: \"Xử lí tình huống\" và câu hỏi: \"Em sẽ làm gì trong những tình huống sau?\". Phần này cũng được minh họa bằng hai hình ảnh được đánh số từ 1 đến 2. Hình 1 (góc dưới bên trái): Trong một căn bếp có ánh sáng vàng, một người phụ nữ (có thể là bà nội hoặc bà ngoại) đang ngồi trên ghế, cầm một chiếc khăn lau hoặc khăn quàng cổ. Bà mặc áo màu nâu nhạt, đeo tạp dề màu vàng nhạt, tóc bạc. Bà đang nhìn về phía một người đàn ông (có thể là bố hoặc anh trai) đang ngồi trên ghế, có vẻ đang làm việc gì đó trên bàn. Phông nền có tủ lạnh, bếp và các vật dụng gia đình. Hình 2 (góc dưới bên phải): Trong một phòng ngủ có ánh sáng vàng, một người đàn ông (có thể là bố hoặc anh trai) đang nằm trên giường, có vẻ đang ốm yếu hoặc mệt mỏi. Người đàn ông mặc áo phông màu xanh dương, tóc đen, đang nhìn lên với vẻ mặt mệt mỏi. Phông nền có cửa sổ lớn nhìn ra cảnh thiên nhiên xanh tươi. Ở góc dưới cùng bên trái của trang là số trang \"12\". Tổng thể, trang sách có màu sắc tươi sáng, hình ảnh minh họa rõ ràng và dễ hiểu, phù hợp với đối tượng học sinh tiểu học. Không khí chung của trang sách là giáo dục, tích cực và khuyến khích sự quan tâm, chia sẻ và chăm sóc gia đình.",
+          "visual_tokens": 736,
+          "latency_short_sec": 6.7539,
+          "latency_detail_sec": 159.7621
         }
       }
     },
@@ -1041,11 +1602,42 @@ window.DEMO_DATA = {
           "latency_detail_sec": 69.1034,
           "pred_short": "Trang sách giới thiệu về Hải Thương Lân Ông, một người thợ mạ nổi tiếng của nước ta thời kỳ XVIII. Nội dung gồm câu hỏi gợi mở, minh họa cảnh ông đang dạy nghề cho trẻ em và đoạn văn giới thiệu về anh ta.",
           "pred_detail": "Đây là một trang sách giáo khoa hoặc truyện tranh dành cho trẻ em, được thiết kế với bố cục rõ ràng, màu sắc tươi sáng và nhiều hình ảnh minh họa sống động. Phần trên cùng của trang sách có một dải màu xanh lam nhạt chạy ngang, bên trong ghi \"Tuần19\". Bên cạnh đó, ở góc trên bên trái, có một biểu tượng hình tròn màu xanh dương chứa dòng chữ \"Bài 1\" màu trắng. Phía trên biểu tượng này là một dải băng màu xanh lam đậm hơn, bên trong ghi \"HẢI THƯƠNG LẦN ÔNG\" bằng chữ màu trắng lớn, in hoa, nổi bật. Ngay bên dưới dải băng này là một dải băng nhỏ hơn màu hồng nhạt, bên trong ghi \"ĐỌC\" bằng chữ màu đen. Phía dưới dải băng \"ĐỌC\", có hai phần hoạt động được đánh dấu bằng các biểu tượng nhỏ. Bên trái là một biểu tượng hình đám mây màu xanh lá cây, bên trong ghi \"Em hiểu thế nào về câu nói “Thấy thuốc như mẹ hiện.”?\" bằng chữ màu đen. Bên phải là một biểu tượng hình người cách điệu đang ngồi đọc sách, bên trong ghi \"HẢI THƯƠNG LẦN ÔNG\" bằng chữ màu đỏ. Trong hình minh họa chính, chiếm phần lớn nửa trên của trang, là một cảnh quan biển nước rộng lớn với những ngọn đồi xanh mướt phía xa. Bầu trời trong xanh, không có mây, tạo cảm giác yên bình và tĩnh lặng. Phía trên bên phải là một dải băng màu xanh lam đậm hơn, bên trong ghi \"KẾT NỐI TRI THỨC VỚI CUỘC SỐNG\" bằng chữ màu đen. Phía dưới dải băng này là một con thuyền dài, màu xanh lá cây tươi mát, có mái che lợp lá cây rơm rớn, đang lăn bánh trên mặt nước. Bên trong thuyền là ba người lớn tuổi, có vẻ là gia đình, đang vui vẻ đi dạo. Người đàn ông lớn nhất ở phía trước, mặc áo dài tay màu cam, quần dài màu nâu, đội mũ lưỡi trai, đang cầm một chiếc túi xách nhỏ màu nâu và nhìn về phía người phụ nữ. Người phụ nữ đứng bên cạnh, tóc đen buộc gọn gàng, mặc áo dài tay màu nâu, quần dài màu nâu, cũng đang mỉm cười hiền hậu. Người đàn ông lớn tuổi khác, mặc áo dài tay màu vàng, quần dài màu nâu, đang cúi người, tay phải giơ lên, chỉ tay về phía người phụ nữ, như đang giới thiệu hoặc chia sẻ điều gì đó. Phía sau họ là một người đàn ông khác, mặc áo dài tay màu xanh lá cây, quần dài màu nâu, đang ngồi trên thuyền, mỉm cười nhẹ nhàng. Phía dưới bên trái của cảnh quan là một con sông hoặc hồ nước nhỏ, với những bờ đất màu nâu nhạt uốn lượn. Trên bờ, có một người đàn ông khác, mặc áo dài tay màu cam, quần dài màu nâu, đội mũ lưỡi trai, đang cúi người, tay phải giơ lên, chỉ tay về phía người phụ nữ, tương tự như người đàn ông lớn tuổi. Phía dưới bên phải của cảnh quan là một con thuyền khác, màu xanh lá cây, cũng có mái che lợp lá cây, đang lăn bánh trên mặt nước. Phía sau con thuyền này là một con sông hoặc hồ nước lớn hơn, với những ngọn đồi xanh mướt phía xa. Phía trên bên phải của con thuyền xanh lá cây, có một dải băng màu xanh lam đậm hơn, bên trong ghi \"THÁNH RỪNG\" bằng chữ màu đen. Phía dưới bên phải của con thuyền xanh lá cây, có một dải băng màu hồng nhạt, bên trong ghi \"VĂN GIO HỌC\" bằng chữ màu đen. Dưới cùng của trang sách là phần văn bản chính, được trình bày thành một đoạn văn ngắn. Nội dung văn bản như sau: \"Hải Thương Lân Ông là một thầy thuốc nổi tiếng của nước ta ở thế kỉ XVIII. Ông là người thông minh, học rất. Khi còn trẻ, có lần bị ốm nặng, ông được một thầy thuốc giỏi chữa khỏi. Nhận thấy rằng biết chữa bệnh không chỉ cứu mình mà còn giúp được người đời, ông đã quyết học nghề. Lên kinh doanh nhưng không tìm được thầy giỏi để học, ông vẽ que “đóng cửa để đọc sách”, vừa tự học vừa chữa bệnh giúp dân. Ông không"
+        },
+        "v2_proposed_unconditioned": {
+          "pred_short": "Trang sách giáo khoa giới thiệu về Hải Thượng Lãn Ông, bao gồm hình minh họa ông đang trao thuốc cho người dân và đoạn văn kể về cuộc đời và thành tựu của ông.",
+          "pred_detail": "Góc trên bên trái là tiêu đề \"Tuần 19\". Ngay bên dưới là một dải băng màu xanh lam chứa chữ \"Bài 1\" và bên cạnh là tiêu đề lớn màu hồng \"HẢI THƯỢNG LÃN ÔNG\". Phía dưới dải băng là mục \"ĐỌC\" với câu hỏi: \"Em hiểu thế nào về câu nói: “Thầy thuốc như mẹ hiền.”?\". Bên dưới câu hỏi là hình minh họa một cảnh ven sông. Một người đàn ông mặc áo xanh lá cây, đeo ba lô, đang trao một túi xanh cho một người phụ nữ mặc áo nâu. Bên cạnh người phụ nữ là một người đàn ông khác mặc áo nâu, đang nhìn về phía hai người. Phía sau họ là một chiếc thuyền gỗ có mái che, trên thuyền có một cậu bé đang ngồi. Phía dưới hình minh họa là nội dung bài đọc: \"Hải Thượng Lãn Ông là một thầy thuốc nổi tiếng của nước ta ở thế kỉ XVIII. Ông là người thông minh, học rộng. Khi còn trẻ, có lần bị ốm nặng, ông được một thầy thuốc giỏi chữa khỏi. Nhận thấy rằng biết chữa bệnh không chỉ cứu mình mà còn giúp được người đời, ông đã quyết học nghề. Lên kinh đô nhưng không tìm được thầy giỏi để học, ông về quê “đồng cửa để đọc sách”, vừa tự học vừa chữa bệnh giúp dân. Ông không quan ngày đêm, mưa nắng, treo đèo lối suối đi chữa bệnh cứu người. Đối với người nghèo, hoàn cảnh khó khăn, ông thường khám bệnh và cho thuốc lấy liền. Có lần, một người thuyền chài nghèo có đứa con nhỏ bị bệnh nặng nhưng không có tiền chữa trị. Khi bệnh tình của đứa trẻ nguy cấp, người thuyền chài chạy đến nhờ Hải Thượng Lãn Ông. Ông đã đi lại khám, thuốc thang rông rã hơn một tháng trời, nhờ vậy mà bệnh của đứa trẻ thuyền giảm. Không những không lấy tiền, ông còn cho gia đình họ gạo, củi, dầu đèn,...\". Góc dưới cùng bên trái là số trang \"8\".",
+          "visual_tokens": 736,
+          "latency_short_sec": 7.6576,
+          "latency_detail_sec": 64.2055
+        },
+        "v2_proposed_controlled": {
+          "pred_short": "Trang sách giáo khoa giới thiệu về Hải Thượng Lãn Ông, bao gồm hình minh họa ông đang trao thuốc cho người dân và đoạn văn kể về cuộc đời và thành tựu của ông.",
+          "pred_detail": "Đây là một trang sách giáo khoa hoặc truyện tranh dành cho trẻ em, với bố cục rõ ràng, màu sắc tươi sáng và hình ảnh minh họa sinh động. Ở phía trên cùng bên trái, có một hình tròn màu xanh dương chứa số \"19\" màu trắng, bên cạnh là dòng chữ \"Tuần 19\" màu xanh dương đậm. Ngay bên dưới, một dải băng màu xanh lam có chữ \"ĐỌC\" màu trắng, và bên phải là một dải băng màu vàng cam với tiêu đề lớn \"HẢI THƯỢNG LÃN ÔNG\" màu đỏ. Phía trên tiêu đề chính, có một dải băng màu xanh lam khác chứa số \"1\" màu trắng, bên cạnh là dòng chữ \"Bài 1\" màu trắng. Ngay dưới tiêu đề \"HẢI THƯỢNG LÃN ÔNG\", có một câu hỏi nhỏ: \"Em hiểu thế nào về câu nói: “Thầy thuốc như mẹ hiền.”?\" bên cạnh là hình ảnh một bé trai đang đọc sách. Phần lớn trang sách được chiếm bởi một bức tranh minh họa lớn, mô tả một khung cảnh ven sông hoặc biển. Bối cảnh là một bờ cát hoặc bờ đá với nước biển xanh biếc và bầu trời trong xanh. Ở phía bên phải của bức tranh, có một chiếc thuyền gỗ lớn, có mái che bằng lá cây hoặc vải màu xanh lá cây, với một người đàn ông đang ngồi trên thuyền, mặc áo vàng và quần nâu, nhìn về phía bờ. Ở phía bên trái, ba người đang đứng trên bờ: một người đàn ông lớn tuổi mặc áo xanh lá cây và quần nâu, đội mũ đỏ, đang đưa một túi xanh cho một người phụ nữ mặc áo nâu và quần nâu, đội mũ đỏ. Người phụ nữ đang nhận túi. Bên cạnh người phụ nữ là một người đàn ông khác, mặc áo nâu và quần nâu, đội mũ đỏ, đang nhìn về phía người đàn ông đưa túi. Phía dưới bức tranh minh họa là một đoạn văn bản màu đen, kể về nhân vật Hải Thượng Lãn Ông: \"Hải Thượng Lãn Ông là một thầy thuốc nổi tiếng của nước ta ở thế kỉ XVIII. Ông là người thông minh, học rộng. Khi còn trẻ, có lần bị ốm nặng, ông được một thầy thuốc giỏi chữa khỏi. Nhận thấy rằng biết chữa bệnh không chỉ cứu mình mà còn giúp được người đời, ông đã quyết học nghề. Lên kinh đô nhưng không tìm được thầy giỏi để học, ông về quê “đồng cửa để đọc sách”, vừa tự học vừa chữa bệnh giúp dân. Ông không quan ngày đêm, mưa nắng, treo đèn lối suối đi chữa bệnh cứu người. Đối với người nghèo, hoàn cảnh khó khăn, ông thường khám bệnh và cho thuốc lấy liền. Có lần, một người thuyền chài nghèo có đứa con nhỏ bị bệnh nặng nhưng không có tiền chữa trị. Khi bệnh tình của đứa trẻ nguy cấp, người thuyền chài chạy đến nhờ Hải Thượng Lãn Ông. Ông đã đi lại khám, thuốc thang rông rã hơn một tháng trời, nhờ vậy mà bệnh của đứa trẻ thuyền giảm. Không những không lấy tiền, ông còn cho gia đình họ gạo, củi, dầu đèn,...\". Ở góc dưới cùng bên trái của trang, có số trang \"8\" màu đen. Tổng thể, trang sách có ánh sáng tự nhiên, tươi sáng, tạo cảm giác thân thiện và dễ tiếp cận cho người đọc.",
+          "visual_tokens": 736,
+          "latency_short_sec": 7.3998,
+          "latency_detail_sec": 102.9234
+        },
+        "v2_proposed_controlled_smart": {
+          "pred_short": "Trang sách giáo khoa giới thiệu về Hải Thượng Lãn Ông, bao gồm hình minh họa ông đang trao thuốc cho người dân và đoạn văn kể về cuộc đời và thành tựu của ông.",
+          "pred_detail": "Đây là một trang sách giáo khoa hoặc truyện tranh dành cho trẻ em, với bố cục rõ ràng, màu sắc tươi sáng và hình ảnh minh họa sinh động. Ở phía trên cùng bên trái, có một hình tròn màu xanh dương chứa số \"19\" màu trắng, bên cạnh là dòng chữ \"Tuần 19\" màu xanh dương đậm. Ngay bên dưới, một dải băng màu xanh lam có chữ \"ĐỌC\" màu trắng, và bên phải là một dải băng màu vàng cam với tiêu đề lớn \"HẢI THƯỢNG LÃN ÔNG\" màu đỏ. Phía trên tiêu đề chính, có một dải băng màu xanh lam khác chứa số \"1\" màu trắng, bên cạnh là dòng chữ \"Bài 1\" màu trắng. Ngay dưới tiêu đề \"HẢI THƯỢNG LÃN ÔNG\", có một câu hỏi nhỏ: \"Em hiểu thế nào về câu nói: “Thầy thuốc như mẹ hiền.”?\" bên cạnh là hình ảnh một bé trai đang đọc sách. Phần lớn trang sách được chiếm bởi một bức tranh minh họa lớn, mô tả một khung cảnh ven sông hoặc biển. Bối cảnh là một bờ cát hoặc bờ đá với nước biển xanh biếc và bầu trời trong xanh. Ở phía bên phải của bức tranh, có một chiếc thuyền gỗ lớn, có mái che bằng lá cây hoặc vải màu xanh lá cây, với một người đàn ông đang ngồi trên thuyền, mặc áo vàng và quần nâu, nhìn về phía bờ. Ở phía bên trái, ba người đang đứng trên bờ: một người đàn ông lớn tuổi mặc áo xanh lá cây và quần nâu, đội mũ đỏ, đang đưa một túi xanh cho một người phụ nữ mặc áo nâu và quần nâu, đội mũ đỏ. Người phụ nữ đang nhận túi. Bên cạnh người phụ nữ là một người đàn ông khác, mặc áo nâu và quần nâu, đội mũ đỏ, đang nhìn về phía người đàn ông đưa túi. Phía dưới bức tranh minh họa là một đoạn văn bản màu đen, kể về nhân vật Hải Thượng Lãn Ông: \"Hải Thượng Lãn Ông là một thầy thuốc nổi tiếng của nước ta ở thế kỉ XVIII. Ông là người thông minh, học rộng. Khi còn trẻ, có lần bị ốm nặng, ông được một thầy thuốc giỏi chữa khỏi. Nhận thấy rằng biết chữa bệnh không chỉ cứu mình mà còn giúp được người đời, ông đã quyết học nghề. Lên kinh đô nhưng không tìm được thầy giỏi để học, ông về quê “đồng cửa để đọc sách”, vừa tự học vừa chữa bệnh giúp dân. Ông không quan ngày đêm, mưa nắng, treo đèn lối suối đi chữa bệnh cứu người. Đối với người nghèo, hoàn cảnh khó khăn, ông thường khám bệnh và cho thuốc lấy liền. Có lần, một người thuyền chài nghèo có đứa con nhỏ bị bệnh nặng nhưng không có tiền chữa trị. Khi bệnh tình của đứa trẻ nguy cấp, người thuyền chài chạy đến nhờ Hải Thượng Lãn Ông. Ông đã đi lại khám, thuốc thang rông rã hơn một tháng trời, nhờ vậy mà bệnh của đứa trẻ thuyền giảm. Không những không lấy tiền, ông còn cho gia đình họ gạo, củi, dầu đèn,...\". Ở góc dưới cùng bên trái của trang, có số trang \"8\" màu đen. Tổng thể, trang sách có ánh sáng tự nhiên, tươi sáng, tạo cảm giác thân thiện và dễ tiếp cận cho người đọc.",
+          "visual_tokens": 736,
+          "latency_short_sec": 7.3998,
+          "latency_detail_sec": 102.9234
         }
       }
     }
   ],
   "audios": [
+    {
+      "file": "assets/audio/v2_page084_real_short_truc_ly.mp3",
+      "label": "★ V2 Qwen3-VL-4B (Test Toán 3 tr.83) — SHORT · Trúc Ly 48 kHz (100/100)",
+      "bytes": 96812
+    },
+    {
+      "file": "assets/audio/v2_page084_real_detail_truc_ly.mp3",
+      "label": "★ V2 Qwen3-VL-4B (Test Toán 3 tr.83) — DETAIL · Trúc Ly 48 kHz (100/100)",
+      "bytes": 1089068
+    },
     {
       "file": "assets/audio/vieneu_truc_ly_female_north.mp3",
       "label": "★ VieNeu-TTS v3 Turbo 48kHz — Nữ Bắc 'Trúc Ly' (1 giọng duy nhất, Toán + Tin học EN)",
@@ -1213,6 +1805,32 @@ window.DEMO_DATA = {
     ]
   },
   "smart_guard": {
+    "input_jsonl": "/kaggle/working/outputs_v2/predictions/v2_proposed_controlled.jsonl",
+    "output_jsonl": "/kaggle/working/outputs_v2/predictions/v2_proposed_controlled_smart.jsonl",
+    "total_pages": 468,
+    "mean_compliance_before": 98.22,
+    "mean_compliance_after": 99.72,
+    "issues_before": {
+      "possible_truncation": 8,
+      "repetition_loop": 12,
+      "watermark_leak": 25,
+      "possible_question_spoiling": 4
+    },
+    "issues_after": {
+      "repetition_loop": 2,
+      "possible_question_spoiling": 4
+    },
+    "rules_applied": {
+      "trim_truncated_tail": 2,
+      "cleanup_punctuation": 79,
+      "strip_hoc10_watermark": 25,
+      "fix_quang_duong": 3,
+      "collapse_repetition_loop": 10,
+      "strip_markdown": 1
+    },
+    "pages_flagged_for_review": 6
+  },
+  "smart_guard_v7": {
     "input_jsonl": "D:\\HK1-Year3\\NLP\\FINAL_PROJECT\\outputs\\predictions\\proposed_controlled.jsonl",
     "output_jsonl": "D:\\HK1-Year3\\NLP\\FINAL_PROJECT\\outputs\\predictions\\proposed_controlled_smart.jsonl",
     "total_pages": 468,
