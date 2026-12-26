@@ -1672,6 +1672,46 @@ window.DEMO_DATA = {
       "file": "assets/audio/math3_expressive.mp3",
       "label": "Cũ (Edge-TTS + chuẩn hóa TN) — So sánh với VieNeu-TTS",
       "bytes": 180864
+    },
+    {
+      "file": "assets/audio/v2_toan3_p003_short_truc_ly.mp3",
+      "label": "V2 Toán 3 tr.003 — SHORT · Trúc Ly 48 kHz",
+      "bytes": 85292
+    },
+    {
+      "file": "assets/audio/v2_toan3_p003_detail_truc_ly.mp3",
+      "label": "V2 Toán 3 tr.003 — DETAIL · Trúc Ly 48 kHz",
+      "bytes": 652844
+    },
+    {
+      "file": "assets/audio/v2_tnxh2_p004_short_truc_ly.mp3",
+      "label": "V2 TNXH 2 tr.004 — SHORT · Trúc Ly 48 kHz",
+      "bytes": 58412
+    },
+    {
+      "file": "assets/audio/v2_tnxh2_p004_detail_truc_ly.mp3",
+      "label": "V2 TNXH 2 tr.004 — DETAIL · Trúc Ly 48 kHz",
+      "bytes": 1002668
+    },
+    {
+      "file": "assets/audio/v2_daoduc1_p13_short_truc_ly.mp3",
+      "label": "V2 Đạo đức 1 tr.13 — SHORT · Trúc Ly 48 kHz",
+      "bytes": 94508
+    },
+    {
+      "file": "assets/audio/v2_daoduc1_p13_detail_truc_ly.mp3",
+      "label": "V2 Đạo đức 1 tr.13 — DETAIL · Trúc Ly 48 kHz",
+      "bytes": 3100844
+    },
+    {
+      "file": "assets/audio/v2_tiengviet4_p10_short_truc_ly.mp3",
+      "label": "V2 Tiếng Việt 4 tr.10 — SHORT · Trúc Ly 48 kHz",
+      "bytes": 116012
+    },
+    {
+      "file": "assets/audio/v2_tiengviet4_p10_detail_truc_ly.mp3",
+      "label": "V2 Tiếng Việt 4 tr.10 — DETAIL · Trúc Ly 48 kHz",
+      "bytes": 2027180
     }
   ],
   "tts_benchmark": {

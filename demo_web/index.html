@@ -517,18 +517,24 @@
       };
     });
 
+    const PAGE_AUDIO_MAP = {
+      "SGK_CanhDieu_Toan_3_Tap1_page_084": { short: "assets/audio/v2_page084_real_short_truc_ly.mp3", detail: "assets/audio/v2_page084_real_detail_truc_ly.mp3" },
+      "SGK_CanhDieu_Toan_3_Tap1_page_003": { short: "assets/audio/v2_toan3_p003_short_truc_ly.mp3", detail: "assets/audio/v2_toan3_p003_detail_truc_ly.mp3" },
+      "SGK_CanhDieu_TuNhienVaXaHoi_2_page_004": { short: "assets/audio/v2_tnxh2_p004_short_truc_ly.mp3", detail: "assets/audio/v2_tnxh2_p004_detail_truc_ly.mp3" },
+      "SGK_CTST_DaoDuc_1_page_13": { short: "assets/audio/v2_daoduc1_p13_short_truc_ly.mp3", detail: "assets/audio/v2_daoduc1_p13_detail_truc_ly.mp3" },
+      "SGK_KNTT_TiengViet_4_T2_page_10": { short: "assets/audio/v2_tiengviet4_p10_short_truc_ly.mp3", detail: "assets/audio/v2_tiengviet4_p10_detail_truc_ly.mp3" },
+    };
+
     function listenCurrent(gran) {
       const p = D.pages[curPageIdx];
       const player = document.getElementById("quickPlayer");
       const status = document.getElementById("quickStatus");
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      if (p.page_id === "SGK_CanhDieu_Toan_3_Tap1_page_084") {
-        const src = gran === "short"
-          ? "assets/audio/v2_page084_real_short_truc_ly.mp3"
-          : "assets/audio/v2_page084_real_detail_truc_ly.mp3";
-        player.src = src;
+      const map = PAGE_AUDIO_MAP[p.page_id];
+      if (map && map[gran]) {
+        player.src = map[gran];
         player.play().catch(() => {});
-        status.textContent = `Đang phát V2 Qwen3-VL-4B → VieNeu-TTS 48 kHz (${gran.toUpperCase()}, Trúc Ly)`;
+        status.textContent = `Đang phát studio V2 48 kHz (${gran.toUpperCase()}, giọng Trúc Ly — ${p.subject} ${p.grade})`;
         announce(status.textContent);
       } else {
         const srcObj = p.models.v2_proposed_controlled_smart || p.models.proposed_controlled;
@@ -555,9 +561,9 @@
         `<b>${esc(p.page_id)}</b><br/>Bộ sách: ${esc(p.collection)}<br/>Môn: ${esc(p.subject)} · Lớp ${p.grade} · Dấu ?: <b>${p.has_question_mark ? "Có" : "Không"}</b>`;
 
       const quickStatus = document.getElementById("quickStatus");
-      quickStatus.textContent = p.page_id === "SGK_CanhDieu_Toan_3_Tap1_page_084"
-        ? "Sẵn sàng file studio V2 48 kHz (Trúc Ly) cho cả SHORT & DETAIL"
-        : "Dùng Web Speech vi-VN để nghe nhanh (hoặc sang Tab 3 nghe file studio 48 kHz)";
+      quickStatus.textContent = PAGE_AUDIO_MAP[p.page_id]
+        ? `Sẵn sàng file studio V2 48 kHz (Trúc Ly) cho cả SHORT & DETAIL (${p.subject} ${p.grade})`
+        : "Dùng Web Speech vi-VN để nghe nhanh";
 
       const cards = document.getElementById("modelCards");
       cards.innerHTML = "";
