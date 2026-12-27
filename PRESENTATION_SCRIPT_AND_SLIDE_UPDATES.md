@@ -1,25 +1,23 @@
-# Cập nhật Slide Canva & Kịch bản Video Demo (2 phút, tùy chọn)
+# Kịch bản thuyết trình & Hướng dẫn Slide (16 slide — Group VN03)
 
-Thành viên: **Trần Đăng Khoa (24127425)** · **Dương Bảo Nhi (24127096)**
+**Đề tài:** Talking Pictures for the Blind — Multi-Granularity Vietnamese Textbook Image Captioning  
+**Nhóm:** Trần Đăng Khoa (`24127425`) · Dương Bảo Nhi (`24127096`)  
+**Bộ slide chính thức:** `02_Slides/Talking_Pictures_Slides_VN03.{pptx,pdf}` (16 slide, ~6–8 phút trình bày + 2 phút demo trực tiếp)
 
-## 1. Các chỗ cần sửa ngay trong Slide Canva (≤ 20 trang)
+## Quy ước đặt tên (nhấn mạnh ở Slide 2)
+- **`B1–B3`**: Ba mô hình gốc zero-shot (`B1`: `Q2-2B` cố định `336²`, `B2`: `Q2-2B` động, `B3`: `Q3-4B` động).
+- **`A1`**: Ablation LoRA cơ bản không thẻ độ dài.
+- **`M1 / M1-C`**: Thế hệ 1 `Qwen2-VL-2B` LoRA (`Base` / `Ctrl.`).
+- **`M2 / M2-C / M2-CG`**: Thế hệ 2 `Qwen3-VL-4B` LoRA + Merger + `fp16` ViT + dữ liệu sạch + `w=1.8` (`Base` / `Ctrl.` / `+ Smart Guard`).
+- **`T0–T3`**: TTS từ `T0` Edge thô (`CER 66.0%`) → `T3` `VieNeu-TTS v3 Turbo 48 kHz` 1 giọng duy nhất (`CER 9.0%`).
 
-| Slide | Nội dung cũ trên slide | Sửa thành (số liệu thật đã kiểm chứng) |
-|---|---|---|
-| **Slide 4 & 6 (Dataset)** | `2,589` trang / kế hoạch `14-3-3` | **`2,583` trang sạch** (loại 5 trang trắng + 1 trùng SHA-256), chia **`13 Train (1,750p) – 3 Val (365p) – 4 Test (468p)`**, 0% rò rỉ sách + bản train V2 sạch watermark `hoc10.vn` |
-| **Slide 8 (LoRA)** | Chỉ minh họa `q_proj, v_proj` | **V7 `Qwen2-VL-2B`**: 7 lớp LLM (`18.46M / 0.829%`, `8.66 GB`). **V2 `Qwen3-VL-4B`**: LLM + `merger` / `deepstack_merger_list`, ViT `fp16`, `PedWeight ×1.8` (`33.98M / 0.760%`, `12.26 GB`) |
-| **Slide Kết quả chính** | Chưa có số liệu / chỉ V7 | Chèn bảng **V7 → V2** (`N=468`) + ảnh `report_acl/figures/fig2_model_comparison.png` & `fig4_v2_training_curve.png`! Nổi bật: **SHORT CIDEr `0.718 → 1.536`**, **DETAIL B-4 `33.16 → 41.65`**, **R-L `45.72 → 56.68`**, **NumRec `76.4% → 86.9%`**, **Q-Keep `93.1% → 99.4%`** |
-| **Slide Điểm nhấn (H1–H4)** | Chỉ nói chung "Dynamic High-Res tốt hơn" | **H1**: Low-res `336²` từ chối **59.4% (278/468)** → Dyn Res **0.4%** → LoRA **0.0%**. **H3**: Conditioning **+57.9% CIDEr (V7)** / **+6.98 B-4 (V2)**. **H4**: V2 vượt V7 trên mọi độ đo (CI 95% không chồng lấn) |
-| **Slide Lát cắt 4 môn** | Chỉ có V7 | **V2 Controlled**: Toán 3 **`50.92 B-4 / 65.45 R-L / 88.1% NumRec`**, TNXH 2 **`49.15 B-4 / 89.4% NumRec / 100% Q-Kp`**, Tiếng Việt 4 **`40.39 B-4 / 83.5% NumRec`**, Đạo đức 1 **`30.74 B-4 / 100% Q-Kp`** |
-| **Slide Guard & TTS** | Chỉ nhắc `edge-tts` | **Smart Guard**: V7 `92.71 → 98.66` (`31` cờ) → **V2 `98.22 → 99.72 / 100` (`6/468` cờ, `0` watermark, `0` cắt cụt)**. **TTS**: so `math3_flat.mp3` (CER `66.0%`, lỗi Lithuania) vs **`Trúc Ly` 48 kHz** (CER **`9.0%`**, IT **`88.9%`**) + file V2 thật! |
+## Lời thoại gợi ý theo từng slide
 
-## 2. Kịch bản quay Video Demo 2 phút (nếu nhóm làm thêm — *optional*)
-
-- **0:00–0:25 — Vấn đề & Tiến hóa V7 → V2:** Mở `report_acl/main.pdf` trang 1 (Figure 1) & trang 3 (Table 2). Nói: *"Nhóm phát triển pipeline đa mức độ cho học sinh khiếm thị: đi từ Qwen2-VL-2B (V7) lên Qwen3-VL-4B (V2) kết hợp Smart Guard và VieNeu-TTS 48 kHz một giọng."*
-- **0:25–1:00 — Interactive Web Demo (`demo_web/index.html`):**
-  - Tab **1** → chọn **`Toán 3 (084)`**.
-  - Chỉ **B1 Low-Res 336**: *"Từ chối mô tả — lỗi 59.4% tập Test."*
-  - Chỉ **V2 Qwen3-VL-4B + Guard**: *"Đọc chính xác 40 kg, 4 kg, bảng 4×6 và mọi dấu `?`, đạt 100/100 tuân thủ, 0 watermark."*
-  - Nhấn phím **`S`** hoặc **`D`** để phát trực tiếp file studio V2 48 kHz.
-- **1:00–1:25 — Biểu đồ & Lát cắt (Tab 2):** Nêu `Refusal 59.4% → 0.0%`, `Short CIDEr 1.536`, `Detail BLEU-4 41.65`, `Toán 3: 50.92 B-4`, và `Smart Guard 99.72/100`.
-- **1:25–2:00 — Giọng nói 48 kHz & Playground (Tab 3 & 4):** Phát 5s `math3_flat.mp3` (lỗi nhảy tiếng Lithuania) → 8s `v2_page084_real_detail_truc_ly.mp3` (1 giọng Việt–Anh sạch mượt) → Tab 4 demo chuẩn hóa `hoc10.vn`, phân số & `URL`.
+- **Slide 1–2 (Khoa, 45s):** Giới thiệu bài toán, 6 chỉ số nổi bật (`2,583` trang sạch, từ chối `59.4% → 0%`, Short CIDEr `1.536`, `M2-C` `41.65/56.68`, `NumRec/Q-Keep 86.9/99.4%`, `T3 CER 9.0%`) và giải thích ngắn gọn quy ước mã hóa `B1–B3 / A1 / M1–M2-CG / T0–T3`.
+- **Slide 3–4 (Nhi, 60s):** Nêu 4 rào cản thực tế (`B1` mờ dấu từ chối `59.4%`, `B3` nói lan man `854.5w` dính Markdown, lộ đáp án `?`, `T0` nhảy tiếng Lithuania). Trình bày kiểm toán `2,589 → 2,583` trang (loại 5 trắng + 1 trùng SHA-256), chia theo đầu sách 0% rò rỉ, và xóa `179` câu `hoc10.vn` trong Train (giữ `142` số trang).
+- **Slide 5–6 (Khoa, 65s):** Chỉ trên TikZ Figure 1 luồng từ patch `32²` → `ViT fp16` + `DeepStack` → `Merger LoRA` → `LLM Decoder` (`r=16, α=32`, chỉ `0.760%` tham số) → `PedWeight ×1.8` → `Smart Guard` + `T3 48 kHz`. Nhấn mạnh val loss giảm mượt `0.842 → 0.787 → 0.773` (step-430 train loss `0.5915`).
+- **Slide 7–8 (Khoa, 70s):** Điểm nhấn thuyết phục nhất là đối chứng **`B3` vs `M2-C`** trên cùng `Qwen3-VL-4B`: `B3` không từ chối nhưng xả `854.5w` (`467/468` Markdown, `CIDEr-D = 0.000`, `76` trang rò `hoc10.vn`). Sau fine-tune của nhóm, `M2-C` gọn `451.1w`, nhanh hơn `12.2%` (`85.9s` vs `97.8s`), tăng Short CIDEr **`×14.6` (`1.536`)** và Detail BLEU-4 **`+26.95` (`41.65`)**, CI 95% không chồng lấn `M1-C`.
+- **Slide 9–10 (Nhi, 60s):** Phân tích 4 môn (`Toán 3: 50.92 B-4`, `TNXH 2: 49.15 B-4`), **`Clean-Ref Audit`** (124/468 nhãn gốc dính watermark — gỡ ở bản sao tham chiếu thì `M2-CG` tăng `CIDEr-D 0.373 → 0.433 (+16.1%)`). `Smart Guard` đưa tuân thủ `98.22 → 99.72/100` (`0` watermark, `0` cụt câu, chỉ `6/468` trang cờ).
+- **Slide 11 (Nhi, 40s):** Bảng kiểm định `faster-whisper small` từ `T0` (`CER 66.0%`) → `T3` `Trúc Ly 48 kHz` (`CER 9.0%`, `IT Recall 88.9%`, 1 giọng duy nhất).
+- **Slide 12–13 (Demo trực tiếp `demo_web/index.html`, 90s):** Mở `Toán 3 · tr.83 (scan 084)` → nhấn `SHORT` nghe `48 kHz` → chuyển `DETAIL` → bấm so sánh `B1 (Từ chối)` và `B3 (848w Markdown)` → chuyển `Tiếng Việt 4` → mở Tab 2 (`14 cột`) → Tab 3 nghe `T0` lỗi Lithuania rồi `T3` → Tab 4 thử chuẩn hóa `URL` & phân số.
+- **Slide 14–16 (Khoa, 45s):** Báo cáo đúng 4 trang chuẩn ACL, hạn chế trung thực (`85.9s`/trang offline, chưa tách ablation riêng `w=1.8` vs Merger, chờ chấm tay 80 trang CSV), link GitHub & Google Drive.

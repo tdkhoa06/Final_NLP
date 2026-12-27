@@ -1908,6 +1908,16 @@ window.DEMO_DATA = {
       "file": "assets/audio/v2_tiengviet4_p10_detail_truc_ly.mp3",
       "label": "V2 Tiếng Việt 4 tr.10 — DETAIL · Trúc Ly 48 kHz",
       "bytes": 2027180
+    },
+    {
+      "label": "T2: Edge-TTS trộn 2 giọng VN+EN (Tin học 4, mastered)",
+      "file": "assets/audio/tinhoc_namminh_ava_mastered.mp3",
+      "bytes": 495324
+    },
+    {
+      "label": "T1/T2: Edge-TTS Ava song ngữ (Tin học 4, thử nghiệm cũ)",
+      "file": "assets/audio/tinhoc_bilingual_expressive_ava.mp3",
+      "bytes": 183744
     }
   ],
   "tts_benchmark": {
