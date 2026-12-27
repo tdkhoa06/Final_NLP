@@ -45,6 +45,7 @@ python src/smart_caption_guard.py \
   --report_json outputs/metrics/smart_guard_report_v2.json
 
 python src/eval_clean_ref_audit.py
+python src/analyze_improvements.py   # Numeric P/R/F1, verbosity, Markdown & Paired Bootstrap (B=10,000)
 
 python src/evaluate_metrics.py \
   --pred_files outputs/predictions/v2_proposed_unconditioned.jsonl \

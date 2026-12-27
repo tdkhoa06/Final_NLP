@@ -39,6 +39,7 @@ Multi-Granularity Vietnamese Textbook Image Captioning (**`B1–B3` → `A1` →
 
 - **Smart Guard:** `M1-C` `92.71 → 98.66/100` (`31` cờ) · **`M2-CG` `98.22 → 99.72/100`** (`hoc10.vn`: `25 → 0`, lặp: `12 → 2`, cụt: `8 → 0`, còn **`6/468`** cờ).
 - **Clean-Ref Audit** (gỡ `hoc10.vn` chỉ trên bản sao tham chiếu): **`M2-CG`** tăng `CIDEr-D 0.373 → 0.433 (+16.1%)`, `NumRec 86.28% → 87.47%`.
+- **Numeric P/R/F1 & Paired Bootstrap (`src/analyze_improvements.py`, `B = 10,000`):** `B3` đạt `43.9%` P / `59.7%` F1 (`99.8%` Markdown, `56.6%` quá dài `>1.5×`) vs **`M2-C` `87.6%` P / `87.1%` F1** (`M2-CG`: `87.7%` P, `0.0%` Markdown, `1.1%` quá dài); **`M2-C` vs `B3`: `ΔR-L = +26.71`, `ΔNumF1 = +31.59 pp`, `p = 0.0002`**; **`M2-C` vs `M1-C`: `ΔR-L = +11.09`, `ΔNumF1 = +7.37 pp`, `p = 0.0002`**.
 - **TTS `T3` (`VieNeu-TTS v3 Turbo`, 48 kHz, 1 giọng `Trúc Ly`):** `WER 19.6%`, `CER 9.0%` (giảm từ `66.0%` ở `T0`), `IT Recall 88.9%`.
 
 ---
