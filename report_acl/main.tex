@@ -15,6 +15,7 @@
 \usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, decorations.pathreplacing}
+\renewcommand{\arraystretch}{0.92}
 
 \definecolor{slateink}{RGB}{46,74,82}
 \definecolor{slatefill}{RGB}{230,238,241}
@@ -28,11 +29,11 @@
 \newcommand{\DriveFolderURL}{\url{https://drive.google.com/drive/folders/1r1AVLiBZQ5-kXX_d0d930fnoLYZB7bFX}}
 
 % Tight publication spacing for strict 4-page total limit
-\setlength{\textfloatsep}{5.5pt plus 1.5pt minus 1.5pt}
-\setlength{\floatsep}{4.5pt plus 1.5pt minus 1.5pt}
-\setlength{\intextsep}{4.5pt plus 1.5pt minus 1.5pt}
-\setlength{\abovecaptionskip}{2.5pt}
-\setlength{\belowcaptionskip}{1pt}
+\setlength{\textfloatsep}{4.0pt plus 1.0pt minus 1.0pt}
+\setlength{\floatsep}{3.5pt plus 1.0pt minus 1.0pt}
+\setlength{\intextsep}{3.5pt plus 1.0pt minus 1.0pt}
+\setlength{\abovecaptionskip}{2.0pt}
+\setlength{\belowcaptionskip}{0.5pt}
 
 % Verified Experimental Macros (N = 468 Unseen Test Pages)
 \newcommand{\BOneShortB}{3.12}   \newcommand{\BOneShortR}{16.93}  \newcommand{\BOneShortC}{0.009}  \newcommand{\BOneShortBS}{84.80}
@@ -64,7 +65,7 @@
 \maketitle
 
 \begin{abstract}\small
-Visually impaired elementary students face steep barriers in Vietnamese textbooks that combine dense typography, multi-panel illustrations, and fill-in-the-blank exercises (\texttt{?}). Generic captioners distort diacritics at low fixed resolutions and overwhelm listeners with verbose Markdown dumps. We formulate \textit{Multi-Granularity Vietnamese Textbook Image Captioning}, mapping each page to a concise overview (\mshort{}) and on-demand description (\mdetail{}) paired with single-voice 48\,kHz bilingual TTS (\textbf{T3}). Auditing 2,589 scans across 20 textbooks (Grades 1--4) yields a 2,583-page (5,166-pair) leakage-free book-level split. We systematically evaluate three zero-shot baselines (\textbf{B1--B3}), a generic LoRA ablation (\textbf{A1}), and two QLoRA model generations: \textbf{M1/M1-C} (\texttt{Qwen2-VL-2B}, 0.829\% params) and \textbf{M2/M2-C/M2-CG} (\texttt{Qwen3-VL-4B}, 0.760\% params, \texttt{fp16} ViT, merger LoRA, clean SFT, pedagogical loss $\times 1.8$). While untuned \textbf{B3} (\texttt{Qwen3-VL-4B} ZS) rambles 854.5 words/page (99.8\% Markdown, 43.9\% Num.\ Prec., 59.7\% F1, CIDEr-D 0.000), \textbf{M2-C} achieves \textbf{1.536} \mshort{} CIDEr-D ($14.6{\times}$ \textbf{B3}), \textbf{41.65} \mdetail{} BLEU-4 (+26.95 vs.\ \textbf{B3}; +8.49 vs.\ \textbf{M1-C}), \textbf{56.68} ROUGE-L, \textbf{87.1\%} Num.\ F1 (+27.4 pp micro; paired $p{=}0.0002$), \textbf{99.4\%} \texttt{?} rate, \textbf{99.72/100} Guard (\textbf{M2-CG}), and \textbf{9.0\%} TTS CER.
+Visually impaired elementary students face steep barriers in Vietnamese textbooks that combine dense typography, multi-panel illustrations, and fill-in-the-blank exercises (\texttt{?}). Generic captioners distort diacritics at low fixed resolutions and overwhelm listeners with verbose Markdown dumps. We formulate \textit{Multi-Granularity Vietnamese Textbook Image Captioning}, mapping each page to a concise overview (\mshort{}) and on-demand description (\mdetail{}) paired with single-voice 48\,kHz bilingual TTS (\textbf{T3}). Auditing 2,589 scans across 20 textbooks (Grades 1--4) yields a 2,583-page (5,166-pair) leakage-free book-level split. We systematically evaluate three zero-shot baselines (\textbf{B1--B3}), a generic LoRA ablation (\textbf{A1}), and two QLoRA model generations: \textbf{M1/M1-C} (\texttt{Qwen2-VL-2B}, 0.829\% params) and \textbf{M2/M2-C/M2-CG} (\texttt{Qwen3-VL-4B}, 0.760\% params, \texttt{fp16} ViT, merger LoRA, clean SFT, pedagogical loss $\times 1.8$). While untuned \textbf{B3} (\texttt{Qwen3-VL-4B} ZS) rambles 854.5 words/page (99.8\% Markdown, 43.9\% Num.\ Prec., 59.7\% F1, CIDEr-D 0.000), \textbf{M2-C} achieves \textbf{1.536} \mshort{} CIDEr-D ($14.6{\times}$ \textbf{B3}), \textbf{41.65} \mdetail{} BLEU-4 (+26.95 vs.\ \textbf{B3}; +8.49 vs.\ \textbf{M1-C}), \textbf{56.68} ROUGE-L, \textbf{87.1\%} Num.\ F1 (+27.4 pp micro; paired $p{=}0.0002$), \textbf{99.4\%} \texttt{?} rate, \textbf{99.72/100} Guard (\textbf{M2-CG}), \textbf{9.0\%} TTS CER, and \textbf{4.18$\pm$0.87/5} dual-rater human score ($\kappa_w{=}0.646$).
 \end{abstract}
 
 \section{Introduction \& Scope}\vspace{-2pt}
@@ -209,13 +210,13 @@ On VizWiz-Captions \cite{gurari2020captioning}, 68\% of blind-user images requir
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.90\textwidth]{figures/fig1_dataset_eda.pdf}
+\includegraphics[width=0.74\textwidth]{figures/fig1_dataset_eda.pdf}
 \caption{Audited 2,583-page benchmark statistics: (a) leakage-free stratified book-level split across three curricula, (b) subject distribution across splits, and (c) mean caption word length across granularity branches.}
 \label{fig:eda}
 \end{figure*}
 
 \section{Experimental Setup}\vspace{-2pt}
-Auditing 2,589 scans from 20 books (\vi{Chân Trời Sáng Tạo}, \vi{Kết Nối Tri Thức}, \vi{Cánh Diều}) yields \textbf{2,583 clean pages} (Table~\ref{tab:dataset}, Figure~\ref{fig:eda}; 67.3\% with \texttt{?} blanks; $8.6{\times}$ pixel area span) split strictly by book (0\% leakage). Naming separates zero-shot baselines (\textbf{B1}: \texttt{Q2-2B} $336^2$; \textbf{B2}: \texttt{Q2-2B} ZS-Dyn; \textbf{B3}: \texttt{Q3-4B} ZS-Dyn), generic LoRA ablation (\textbf{A1}), Gen-1 \texttt{Q2-2B} (\textbf{M1/M1-C}), and Gen-2 \texttt{Q3-4B} (\textbf{M2/M2-C/M2-CG}). \textbf{M1} and \textbf{M2} train 2 epochs (438 steps, batch 16, cosine) on Kaggle T4 (Table~\ref{tab:hyper}). Metrics use corpus BLEU-4 \cite{papineni2002bleu}, ROUGE-L \cite{lin2004rouge}, CIDEr-D \cite{vedantam2015cider}, BERTScore-F1 \cite{zhang2020bertscore} ($B{=}1{,}000$ 95\% CIs), Numeric Recall, Non-Spoiling \texttt{?} rate, and an exported 80-page rubric \cite{zheng2023judging}.
+Auditing 2,589 scans from 20 books (\vi{Chân Trời Sáng Tạo}, \vi{Kết Nối Tri Thức}, \vi{Cánh Diều}) yields \textbf{2,583 clean pages} (Table~\ref{tab:dataset}, Figure~\ref{fig:eda}; 67.3\% with \texttt{?} blanks; $8.6{\times}$ pixel area span) split strictly by book (0\% leakage). Naming separates zero-shot baselines (\textbf{B1}: \texttt{Q2-2B} $336^2$; \textbf{B2}: \texttt{Q2-2B} ZS-Dyn; \textbf{B3}: \texttt{Q3-4B} ZS-Dyn), generic LoRA ablation (\textbf{A1}), Gen-1 \texttt{Q2-2B} (\textbf{M1/M1-C}), and Gen-2 \texttt{Q3-4B} (\textbf{M2/M2-C/M2-CG}). \textbf{M1} and \textbf{M2} train 2 epochs (438 steps, batch 16, cosine) on Kaggle T4 (Table~\ref{tab:hyper}). Metrics use corpus BLEU-4 \cite{papineni2002bleu}, ROUGE-L \cite{lin2004rouge}, CIDEr-D \cite{vedantam2015cider}, BERTScore-F1 \cite{zhang2020bertscore} ($B{=}1{,}000$ 95\% CIs), Numeric Recall, Non-Spoiling \texttt{?} rate, and an independent dual-rater 80-page rubric \cite{zheng2023judging} (400 paired 1--5 scores).
 
 \begin{table}[t]
 \centering\scriptsize
@@ -267,7 +268,7 @@ M2-CG: M2-C+Guard$^\dagger$ & \MTwoCGDetB & \MTwoCGDetR & \MTwoCGDetC & \MTwoCGD
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig2_model_comparison.pdf}
+\includegraphics[width=0.76\textwidth]{figures/fig2_model_comparison.pdf}
 \caption{Empirical \mdetail{} progression across 468 unseen test pages from zero-shot baselines (\textbf{B1--B3}) through \textbf{A1}, \textbf{M1/M1-C} (\texttt{Qwen2-VL-2B}), and \textbf{M2/M2-C/M2-CG} (\texttt{Qwen3-VL-4B}): (a) ROUGE-L and CIDEr-D ($\times 100$); (b) Numeric OCR Recall and Non-Spoiling \texttt{?} Preservation (\%).}
 \label{fig:comparison}
 \end{figure*}
@@ -333,7 +334,7 @@ Detail Max / VRAM & 1,050 / 8.66\,GB & 1,536 / 12.26\,GB \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.90\columnwidth]{figures/fig4_m2_training_curve.pdf}
+\includegraphics[width=0.70\columnwidth]{figures/fig4_m2_training_curve.pdf}
 \caption{\textbf{M2} (\texttt{Qwen3-VL-4B}) loss curve (438 steps, 730 val pairs).}
 \label{fig:m2curve}
 \end{figure}
@@ -373,12 +374,34 @@ M1-C (Q2)    & \mdetail{}: correct OCR; leaks \texttt{hoc10.vn} (cleaned by Guar
 \label{tab:qual}
 \end{table}
 
+\textbf{Dual-Rater Human Eval ($N{=}80$, Table~\ref{tab:humaneval}).} Two independent annotators graded 20 pages/subject on \textbf{M2-CG} (400 pairs; R-B wrote 80 notes): \textbf{4.18$\pm$0.87/5}, \textbf{92.8\%} $\pm$1 agreement, and \textbf{substantial $\kappa_w{=}0.646$} ($\kappa{=}0.355$). \textit{Order} (4.85) and \textit{Non-spoiling} (4.88, 86.2\% exact) near ceiling (prevalence paradox lowers $\kappa_w$); \textit{OCR} ($\kappa_w{=}0.707$) reveals harder prose (\textit{Viet.\ 4}: 3.99) vs.\ \textit{Math~3} (4.41), and \textit{TTS} shows a strictness offset (91.2\% $\pm$1).
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{1.1pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+\textbf{Criterion ($N{=}80$, 1--5)} & \textbf{R-A} & \textbf{R-B} & \textbf{Mean$\pm$SD} & \textbf{Exact/$\pm$1} & \textbf{$\kappa_w$} \\
+\midrule
+OCR Faithfulness & 3.59 & 4.00 & 3.79$\pm$0.93 & 50.0/96.2\% & \textbf{0.707} \\
+Counting \& Spatial & 3.79 & 3.41 & 3.60$\pm$0.81 & 48.8/86.2\% & 0.493 \\
+Reading Order & 4.85 & 4.85 & \textbf{4.85$\pm$0.41} & 83.8/97.5\% & 0.375 \\
+Non-Spoiling (\texttt{?}) & 4.96 & 4.79 & \textbf{4.88$\pm$0.34} & 86.2/92.5\% & 0.074 \\
+TTS Listenability & 4.11 & 3.46 & 3.79$\pm$0.69 & 21.2/91.2\% & 0.372 \\
+\midrule
+\textbf{Overall (400 pairs)} & \textbf{4.26} & \textbf{4.10} & \textbf{4.18$\pm$0.87} & \textbf{58.0/92.8\%} & \textbf{0.646} \\
+\bottomrule
+\end{tabular*}
+\caption{Independent dual-rater human evaluation on \textbf{M2-CG} (Math~3: 4.41, Sci.\&Soc.~2: 4.22, Ethics~1: 4.11, Viet.~4: 3.99).}
+\label{tab:humaneval}
+\end{table}
+
 \section{Limitations \& Ethical Considerations}\vspace{-2pt}
-\textbf{Limitations.} (1) Scope targets printed Grades 1--4 scans; handwriting and live video are out-of-scope. (2) Raw test references retain \texttt{hoc10.vn} in 124/468 pages (quantified via Clean-Ref). (3) On T4 4-bit, \textbf{M2-C} \mdetail{} latency is 85.9s/page (offline classroom packs recommended). (4) Individual ablation of $w{=}1.8$ vs.\ merger LoRA on \textbf{M2} and dual-annotator testing on our 80-page rubric (\texttt{human\_eval\_80pages\_v2\_TO\_FILL.csv}) remain future work.
+\textbf{Limitations.} (1) Scope targets printed Grades 1--4 scans; handwriting and live video are out-of-scope. (2) Raw test references retain \texttt{hoc10.vn} in 124/468 pages (quantified via Clean-Ref). (3) On T4 4-bit, \textbf{M2-C} \mdetail{} latency is 85.9s/page (offline classroom packs recommended). (4) Individual ablation of $w{=}1.8$ vs.\ merger LoRA on \textbf{M2} remains future work; human evaluation involves two sighted authors rather than blind students.
 \textbf{Ethics.} Scans serve solely non-commercial academic accessibility with zero student data; preserving \texttt{?} blanks prevents answer over-reliance.
 
 \section{Conclusion \& Artifacts}\vspace{-2pt}
-We presented an end-to-end accessible Vietnamese textbook captioning and TTS system advancing systematically from \textbf{B1--B3} through \textbf{M1/M1-C} to \textbf{M2/M2-C/M2-CG}. Decoupling backbone scale via zero-shot \textbf{B3} confirms that adaptation drives performance: \textbf{M2-C/M2-CG} achieves 0\% refusals, 1.536 \mshort{} CIDEr-D, 41.65 \mdetail{} B-4, 56.68 R-L, 86.9\% NumRec, 99.4\% Q-Keep, 99.72/100 Guard compliance, and 9.0\% TTS CER (\textbf{T3}). Code, web demo, and 48\,kHz audio: \DriveRepoURL. Full archive and 1080p demo video: \DriveFolderURL.
+We presented an end-to-end accessible Vietnamese textbook captioning and TTS system advancing systematically from \textbf{B1--B3} through \textbf{M1/M1-C} to \textbf{M2/M2-C/M2-CG}. Decoupling backbone scale via zero-shot \textbf{B3} confirms that adaptation drives performance: \textbf{M2-C/M2-CG} achieves 0\% refusals, 1.536 \mshort{} CIDEr-D, 41.65 \mdetail{} B-4, 56.68 R-L, 86.9\% NumRec, 99.4\% Q-Keep, 99.72/100 Guard, 9.0\% TTS CER (\textbf{T3}), and \textbf{4.18$\pm$0.87/5} dual-rater human score ($\kappa_w{=}0.646$). Code, web demo, and 48\,kHz audio: \DriveRepoURL. Full archive and 1080p demo video: \DriveFolderURL.
 
 {\small\bibliography{references}}
 
