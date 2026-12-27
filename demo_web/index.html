@@ -626,13 +626,13 @@
         <div>
           <div class="brand-eyebrow">VNU-HCM · University of Science · Group VN03</div>
           <h1>Talking Pictures for the Blind</h1>
-          <p class="brand-sub">Mô tả SGK tiếng Việt đa mức độ (Qwen3-VL-4B + Smart Guard) &amp; TTS 48 kHz<br/>Trần Đăng Khoa (24127425) &amp; Dương Bảo Nhi (24127096)</p>
+          <p class="brand-sub">Mô tả SGK tiếng Việt đa mức độ (M2-CG: Q3-4B + LoRA + Guard) &amp; T3 48 kHz<br/>Trần Đăng Khoa (24127425) &amp; Dương Bảo Nhi (24127096)</p>
         </div>
         <div class="kpi-strip" aria-label="Chỉ số nổi bật">
           <div class="kpi-item"><div class="v">2,583</div><div class="l">Trang SGK sạch</div></div>
           <div class="kpi-item"><div class="v good">59.4% → 0%</div><div class="l">Tỷ lệ từ chối</div></div>
-          <div class="kpi-item"><div class="v good">1.536</div><div class="l">Short CIDEr-D</div></div>
-          <div class="kpi-item"><div class="v good">99.72 / 100</div><div class="l">Smart Guard</div></div>
+          <div class="kpi-item"><div class="v good">1.536</div><div class="l">M2 Short CIDEr-D</div></div>
+          <div class="kpi-item"><div class="v good">99.72 / 100</div><div class="l">M2-CG Guard</div></div>
         </div>
       </div>
 
@@ -693,13 +693,13 @@
           </div>
 
           <div class="audio-bar" id="audioBar">
-            <audio id="quickPlayer" controls preload="metadata" aria-label="Trình phát âm thanh V2 48 kHz"></audio>
+            <audio id="quickPlayer" controls preload="metadata" aria-label="Trình phát âm thanh M2-CG 48 kHz"></audio>
             <span class="a-note" id="quickStatus">Sẵn sàng file studio Trúc Ly 48 kHz</span>
           </div>
 
-          <article class="hero-card" aria-label="Kết quả mô hình đề xuất V2">
+          <article class="hero-card" aria-label="Kết quả mô hình đề xuất M2-CG">
             <div class="hero-head">
-              <span class="hero-title">V2: Qwen3-VL-4B + Smart Guard</span>
+              <span class="hero-title">M2-CG: Q3-4B + LoRA (Ctrl. + Guard)</span>
               <span class="badge good" id="heroBadge">Đề xuất tốt nhất</span>
             </div>
             <div class="hero-meta" id="heroMeta"></div>
@@ -710,14 +710,15 @@
             <span class="cmp-label">So sánh với:</span>
             <button class="pill active" data-cmp="none">Ẩn</button>
             <button class="pill" data-cmp="ref">Chuẩn gốc</button>
-            <button class="pill danger" data-cmp="baseline_lowres_336">B1 (336² Từ chối)</button>
-            <button class="pill" data-cmp="baseline_zeroshot_dyn">B2 (Zero-Shot)</button>
-            <button class="pill" data-cmp="ablation_lora_generic">Ablation LoRA</button>
-            <button class="pill" data-cmp="proposed_controlled">V7 (2B cũ)</button>
-            <button class="pill" data-cmp="all">Xem tất cả</button>
+            <button class="pill danger" data-cmp="baseline_lowres_336">B1 (Q2-336²)</button>
+            <button class="pill" data-cmp="baseline_zeroshot_dyn">B2 (Q2-ZS)</button>
+            <button class="pill" data-cmp="b3_qwen3vl4b_zs">B3 (Q3-ZS)</button>
+            <button class="pill" data-cmp="ablation_lora_generic">A1 (Gen. LoRA)</button>
+            <button class="pill" data-cmp="proposed_controlled">M1-C (Q2-2B)</button>
+            <button class="pill" data-cmp="all">Tất cả</button>
           </div>
           <div id="cmpContainer"></div>
-          <div class="legend-note">Chú thích: <mark class="wm">hoc10.vn</mark> watermark (Guard tự xóa khỏi V2) · <mark class="qm">?</mark> giữ nguyên câu hỏi bài tập, không lộ đáp án.</div>
+          <div class="legend-note">Chú thích: <mark class="wm">hoc10.vn</mark> watermark (Guard tự xóa khỏi M2-CG) · <mark class="qm">?</mark> giữ nguyên câu hỏi bài tập, không lộ đáp án.</div>
         </div>
       </div>
     </section>
@@ -756,7 +757,7 @@
 
       <div class="section-card" id="smartGuardCard" style="display:none;margin-top:20px;">
         <div class="section-head">
-          <h2>Smart Pedagogical Guard — V2 (4B) vs V7 (2B)</h2>
+          <h2>Smart Pedagogical Guard — M2 (Q3-4B) vs M1 (Q2-2B)</h2>
           <span class="sub">Tự động hậu xử lý an toàn, giữ nguyên số trang</span>
         </div>
         <div id="smartGuardSummary"></div>
@@ -799,7 +800,7 @@
 
       <div class="section-card">
         <div class="section-head">
-          <h2>4. Đủ 5/5 trang demo V2 studio 48 kHz (Trúc Ly)</h2>
+          <h2>4. Đủ 5/5 trang demo M2-CG studio 48 kHz (T3: Trúc Ly)</h2>
           <span class="sub">Phát trực tiếp từng bản SHORT &amp; DETAIL thật</span>
         </div>
         <div id="pageAudioLib"></div>
@@ -845,15 +846,16 @@
   <script>
     const D = window.DEMO_DATA;
     const MODEL_META = {
-      baseline_lowres_336: { label: "B1: Low-Res 336×336", bad: true, note: "144 max tokens" },
-      baseline_zeroshot_dyn: { label: "B2: Zero-Shot Dynamic", bad: false, note: "Chưa fine-tune" },
-      ablation_lora_generic: { label: "Ablation: Generic LoRA", bad: false, note: "Không thẻ độ dài" },
-      proposed_controlled: { label: "V7: Qwen2-VL-2B Ctrl", bad: false, note: "0.829% params" },
-      v2_proposed_controlled: { label: "V2: Qwen3-VL-4B Ctrl (chưa Guard)", bad: false, note: "0.760% params" },
-      v2_proposed_controlled_smart: { label: "V2: Qwen3-VL-4B + Smart Guard", bad: false, note: "100/100" },
+      baseline_lowres_336: { label: "B1: Q2-2B (336² Fixed)", bad: true, note: "144 max tokens" },
+      baseline_zeroshot_dyn: { label: "B2: Q2-2B (ZS-Dyn)", bad: false, note: "Chưa fine-tune" },
+      b3_qwen3vl4b_zs: { label: "B3: Q3-4B (ZS-Dyn)", bad: false, note: "854.5w, 467/468 MD" },
+      ablation_lora_generic: { label: "A1: Q2-2B + LoRA (Generic)", bad: false, note: "Không thẻ độ dài" },
+      proposed_controlled: { label: "M1-C: Q2-2B + LoRA (Ctrl.)", bad: false, note: "0.829% params" },
+      v2_proposed_controlled: { label: "M2-C: Q3-4B + LoRA (Ctrl.)", bad: false, note: "0.760% params" },
+      v2_proposed_controlled_smart: { label: "M2-CG: Q3-4B + LoRA + Guard", bad: false, note: "100/100" },
     };
     const PAGE_AUDIO_MAP = {
-      "SGK_CanhDieu_Toan_3_Tap1_page_084": { label: "Toán 3 · tr.84 (tr.83 SGK)", short: "assets/audio/v2_page084_real_short_truc_ly.mp3", detail: "assets/audio/v2_page084_real_detail_truc_ly.mp3" },
+      "SGK_CanhDieu_Toan_3_Tap1_page_084": { label: "Toán 3 · tr.83 (scan 084)", short: "assets/audio/v2_page084_real_short_truc_ly.mp3", detail: "assets/audio/v2_page084_real_detail_truc_ly.mp3" },
       "SGK_CanhDieu_Toan_3_Tap1_page_003": { label: "Toán 3 · tr.003", short: "assets/audio/v2_toan3_p003_short_truc_ly.mp3", detail: "assets/audio/v2_toan3_p003_detail_truc_ly.mp3" },
       "SGK_CanhDieu_TuNhienVaXaHoi_2_page_004": { label: "TNXH 2 · tr.004", short: "assets/audio/v2_tnxh2_p004_short_truc_ly.mp3", detail: "assets/audio/v2_tnxh2_p004_detail_truc_ly.mp3" },
       "SGK_CTST_DaoDuc_1_page_13": { label: "Đạo đức 1 · tr.13", short: "assets/audio/v2_daoduc1_p13_short_truc_ly.mp3", detail: "assets/audio/v2_daoduc1_p13_detail_truc_ly.mp3" },
@@ -933,7 +935,7 @@
       b.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
       const pgNum = p.page_id.split("_page_")[1];
       const shortSubj = p.subject === "Tự nhiên và Xã hội" ? "TNXH" : p.subject;
-      b.textContent = `${shortSubj} ${p.grade} · tr.${pgNum}`;
+      b.textContent = p.page_id.endsWith("page_084") ? "Toán 3 · tr.83" : `${shortSubj} ${p.grade} · tr.${pgNum}`;
       b.onclick = () => setPage(idx);
       pagePills.appendChild(b);
     });
@@ -1000,7 +1002,7 @@
         return;
       }
       if (curCmp === "all") {
-        const order = ["baseline_lowres_336", "baseline_zeroshot_dyn", "ablation_lora_generic", "proposed_controlled", "v2_proposed_controlled"];
+        const order = ["baseline_lowres_336", "baseline_zeroshot_dyn", "b3_qwen3vl4b_zs", "ablation_lora_generic", "proposed_controlled", "v2_proposed_controlled"];
         const refTxt = curGran === "short" ? p.reference_short : p.reference_detail;
         let html = `<div class="cmp-grid-all"><div class="cmp-card">
           <div class="cmp-head"><span class="cmp-title">Chuẩn gốc</span><span class="badge">Reference</span></div>
@@ -1040,7 +1042,7 @@
       img.src = p.image;
       img.alt = `Trang sách giáo khoa ${p.subject} lớp ${p.grade}, bộ ${p.collection}`;
       const pgNum = p.page_id.split("_page_")[1];
-      document.getElementById("pageTitleMeta").textContent = `${p.subject} lớp ${p.grade} — trang ${pgNum}`;
+      document.getElementById("pageTitleMeta").textContent = p.page_id.endsWith("page_084") ? "Toán lớp 3 — tr.83 (scan 084)" : `${p.subject} lớp ${p.grade} — trang ${pgNum}`;
       document.getElementById("pageSubMeta").textContent = `Bộ ${p.collection} · Dấu ?: ${p.has_question_mark ? "Có" : "Không"}`;
 
       const best = p.models.v2_proposed_controlled_smart || p.models.v2_proposed_controlled;
@@ -1055,14 +1057,15 @@
 
     // ── Tab 2: Metrics ──
     const MODEL_ORDER = [
-      ["baseline_lowres_336", "B1: Low-Res 336²"],
-      ["baseline_zeroshot_dyn", "B2: Zero-Shot Dyn"],
-      ["ablation_lora_generic", "Abl: 2B Generic"],
-      ["proposed_unconditioned", "V7 2B (Uncond.)"],
-      ["proposed_controlled", "V7 2B (Ctrl.)"],
-      ["v2_proposed_unconditioned", "V2 4B (Uncond.)"],
-      ["v2_proposed_controlled", "V2 4B (Ctrl.)"],
-      ["v2_proposed_controlled_smart", "V2 4B Ctrl. + Guard"],
+      ["baseline_lowres_336", "B1: Q2-2B (336²)"],
+      ["baseline_zeroshot_dyn", "B2: Q2-2B (ZS-Dyn)"],
+      ["b3_qwen3vl4b_zs", "B3: Q3-4B (ZS-Dyn)*"],
+      ["ablation_lora_generic", "A1: Q2-2B (Gen.)"],
+      ["proposed_unconditioned", "M1: Q2-2B (Base)"],
+      ["proposed_controlled", "M1-C: Q2-2B (Ctrl.)"],
+      ["v2_proposed_unconditioned", "M2: Q3-4B (Base)"],
+      ["v2_proposed_controlled", "M2-C: Q3-4B (Ctrl.)"],
+      ["v2_proposed_controlled_smart", "M2-CG: M2-C + Guard"],
     ];
 
     function setTableMode(mode) {
@@ -1129,7 +1132,7 @@
       const subjs = ["Toán", "Tự nhiên và Xã hội", "Tiếng Việt", "Đạo đức"];
       let sHtml = `<thead><tr><th class="left">Môn học (số trang)</th><th class="left">Hệ thống</th><th>Từ TB</th><th>BLEU-4</th><th>ROUGE-L</th><th>CIDEr-D</th><th>NumRec%</th><th>Q-Keep%</th></tr></thead><tbody>`;
       subjs.forEach(sn => {
-        [["proposed_controlled", "V7 2B Ctrl."], ["v2_proposed_controlled", "V2 4B Ctrl."]].forEach(([mk, lbl]) => {
+        [["proposed_controlled", "M1-C (Q2-2B)"], ["v2_proposed_controlled", "M2-C (Q3-4B)"]].forEach(([mk, lbl]) => {
           if (!D.metrics[mk]) return;
           const info = D.metrics[mk].by_subject[sn].detail;
           sHtml += `<tr class="${mk === 'v2_proposed_controlled' ? 'highlight' : ''}">
@@ -1148,13 +1151,13 @@
         document.getElementById("smartGuardCard").style.display = "block";
         document.getElementById("smartGuardSummary").innerHTML = `
           <div class="guard-kpis">
-            <div class="guard-box accent"><div class="lbl">Điểm tuân thủ V2 (0–100)</div><div class="val">${sg.mean_compliance_before} → ${sg.mean_compliance_after}</div></div>
+            <div class="guard-box accent"><div class="lbl">Điểm tuân thủ M2 (0–100)</div><div class="val">${sg.mean_compliance_before} → ${sg.mean_compliance_after}</div></div>
             <div class="guard-box accent"><div class="lbl">Rò watermark hoc10.vn</div><div class="val">${ib.watermark_leak || 0} → ${ia.watermark_leak || 0}</div></div>
             <div class="guard-box"><div class="lbl">Cắt lặp vòng greedy</div><div class="val">${ib.repetition_loop || 0} → ${ia.repetition_loop || 0}</div></div>
             <div class="guard-box"><div class="lbl">Cụt giữa câu</div><div class="val">${ib.possible_truncation || 0} → ${ia.possible_truncation || 0}</div></div>
             <div class="guard-box"><div class="lbl">Cờ cần rà soát tay</div><div class="val">${sg.pages_flagged_for_review} / 468</div></div>
           </div>
-          <p style="font-size:0.88rem;color:var(--muted);margin:0;">Clean-Ref Audit (chỉ bỏ watermark khỏi bản sao tham chiếu): V2 + Guard đạt <b>CIDEr-D 0.373 → 0.433 (+16.1%)</b> và <b>NumRec 86.28% → 87.47%</b> (bảo toàn dấu ? 99.40%).</p>
+          <p style="font-size:0.88rem;color:var(--muted);margin:0;">*B3 (Q3-4B ZS) viết dài 854.5 từ/trang (467/468 Markdown, 76 trang rò hoc10.vn) nên recall số học đạt 93.4% nhưng CIDEr-D rơi về 0.000. Clean-Ref Audit: <b>M2-CG</b> tăng <b>CIDEr-D 0.373 → 0.433 (+16.1%)</b> và <b>NumRec 86.28% → 87.47%</b>.</p>
         `;
       }
     }
@@ -1163,14 +1166,14 @@
     function renderAudio() {
       document.getElementById("abAudioGrid").innerHTML = `
         <div class="ab-card bad">
-          <div class="ab-title">TRƯỚC: Edge-TTS thô (chưa chuẩn hóa)</div>
+          <div class="ab-title">T0 — TRƯỚC: Edge-TTS thô (chưa chuẩn hóa)</div>
           <p class="ab-desc">Gặp phân số → tự nhảy sang tiếng Lithuania; lẫn watermark hoc10.vn · 24 kHz · <b>WER 81.0% / CER 66.0%</b>.</p>
           <audio controls preload="metadata" src="assets/audio/math3_flat.mp3" aria-label="Mẫu cũ Edge-TTS thô bị lỗi tiếng Lithuania"></audio>
         </div>
         <div class="ab-card good">
-          <div class="ab-title">SAU: V2 + Smart Guard → Trúc Ly 48 kHz</div>
-          <p class="ab-desc">Toán 3 tr.83 DETAIL thật (100/100 tuân thủ), đọc rõ bảng 4×6 và mọi ô trống · 1 giọng duy nhất · <b>WER 19.6% / CER 9.0%</b>.</p>
-          <audio controls preload="metadata" src="assets/audio/v2_page084_real_detail_truc_ly.mp3" aria-label="Mẫu V2 Toán 3 trang 83 DETAIL giọng Trúc Ly 48 kHz"></audio>
+          <div class="ab-title">T3 — SAU: M2-CG → Trúc Ly 48 kHz</div>
+          <p class="ab-desc">Toán 3 tr.83 (scan 084) DETAIL thật (100/100 tuân thủ), đọc rõ bảng 4×6 và mọi ô trống · 1 giọng duy nhất · <b>WER 19.6% / CER 9.0%</b>.</p>
+          <audio controls preload="metadata" src="assets/audio/v2_page084_real_detail_truc_ly.mp3" aria-label="Mẫu M2-CG Toán 3 trang 83 DETAIL giọng Trúc Ly 48 kHz"></audio>
         </div>
       `;
 

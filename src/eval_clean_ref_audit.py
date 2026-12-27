@@ -28,11 +28,12 @@ def _clean_ref(text: str) -> str:
 def main():
     out = {}
     files = [
-        ("V7_2B_controlled_raw", ROOT / "outputs/predictions/proposed_controlled.jsonl"),
-        ("V7_2B_controlled_smart", ROOT / "outputs/predictions/proposed_controlled_smart.jsonl"),
-        ("V2_4B_unconditioned_raw", ROOT / "outputs/predictions/v2_proposed_unconditioned.jsonl"),
-        ("V2_4B_controlled_raw", ROOT / "outputs/predictions/v2_proposed_controlled.jsonl"),
-        ("V2_4B_controlled_smart", ROOT / "outputs/predictions/v2_proposed_controlled_smart.jsonl"),
+        ("B3_Q3_4B_ZS", ROOT / "outputs/b3_qwen3vl4b_zs/predictions/b3_qwen3vl4b_zeroshot_dyn.jsonl"),
+        ("M1_C_Q2_2B_Ctrl", ROOT / "outputs/predictions/proposed_controlled.jsonl"),
+        ("M1_CG_Q2_2B_Guard", ROOT / "outputs/predictions/proposed_controlled_smart.jsonl"),
+        ("M2_Q3_4B_Base", ROOT / "outputs/predictions/v2_proposed_unconditioned.jsonl"),
+        ("M2_C_Q3_4B_Ctrl", ROOT / "outputs/predictions/v2_proposed_controlled.jsonl"),
+        ("M2_CG_Q3_4B_Guard", ROOT / "outputs/predictions/v2_proposed_controlled_smart.jsonl"),
     ]
     print("=== RAW vs CLEAN-REF (hoc10.vn stripped from ref copy only) ===")
     for name, path in files:

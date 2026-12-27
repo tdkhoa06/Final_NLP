@@ -1239,6 +1239,161 @@ window.DEMO_DATA = {
           }
         }
       }
+    },
+    "b3_qwen3vl4b_zs": {
+      "exp_mode": "baseline_zeroshot_dyn",
+      "num_test_pages": 468,
+      "operational": {
+        "avg_visual_tokens": 718.1,
+        "avg_latency_short_sec": 6.717,
+        "avg_latency_detail_sec": 97.806
+      },
+      "overall_short": {
+        "count": 468,
+        "bleu4": 9.73,
+        "rougeL": 28.82,
+        "ciderD": 0.105,
+        "numeric_recall_pct": 52.75,
+        "question_preservation_pct": 0.0,
+        "avg_pred_words": 61.4,
+        "avg_ref_words": 34.9,
+        "length_ratio": 1.757,
+        "bleu4_ci95": [
+          9.14,
+          10.32
+        ],
+        "rougeL_ci95": [
+          28.01,
+          29.64
+        ],
+        "ciderD_ci95": [
+          0.07,
+          0.14
+        ],
+        "bertscore_f1": 88.21
+      },
+      "overall_detail": {
+        "count": 468,
+        "bleu4": 14.7,
+        "rougeL": 26.98,
+        "ciderD": 0.0,
+        "numeric_recall_pct": 93.4,
+        "question_preservation_pct": 99.4,
+        "avg_pred_words": 854.5,
+        "avg_ref_words": 499.3,
+        "length_ratio": 1.711,
+        "bleu4_ci95": [
+          14.05,
+          15.4
+        ],
+        "rougeL_ci95": [
+          26.34,
+          27.62
+        ],
+        "ciderD_ci95": [
+          0.0,
+          0.0
+        ],
+        "bertscore_f1": 86.43
+      },
+      "by_subject": {
+        "Tiếng Việt": {
+          "short": {
+            "count": 147,
+            "bleu4": 9.65,
+            "rougeL": 26.4,
+            "ciderD": 0.182,
+            "numeric_recall_pct": 50.0,
+            "question_preservation_pct": 0.0,
+            "avg_pred_words": 63.5,
+            "avg_ref_words": 41.8,
+            "length_ratio": 1.519
+          },
+          "detail": {
+            "count": 147,
+            "bleu4": 21.37,
+            "rougeL": 31.53,
+            "ciderD": 0.001,
+            "numeric_recall_pct": 90.75,
+            "question_preservation_pct": 98.9,
+            "avg_pred_words": 889.6,
+            "avg_ref_words": 767.2,
+            "length_ratio": 1.16
+          }
+        },
+        "Toán": {
+          "short": {
+            "count": 126,
+            "bleu4": 10.61,
+            "rougeL": 33.17,
+            "ciderD": 0.047,
+            "numeric_recall_pct": 68.97,
+            "question_preservation_pct": 0.0,
+            "avg_pred_words": 58.3,
+            "avg_ref_words": 29.2,
+            "length_ratio": 1.999
+          },
+          "detail": {
+            "count": 126,
+            "bleu4": 11.45,
+            "rougeL": 26.93,
+            "ciderD": 0.0,
+            "numeric_recall_pct": 97.63,
+            "question_preservation_pct": 100.0,
+            "avg_pred_words": 859.1,
+            "avg_ref_words": 294.0,
+            "length_ratio": 2.922
+          }
+        },
+        "Tự nhiên và Xã hội": {
+          "short": {
+            "count": 130,
+            "bleu4": 9.66,
+            "rougeL": 29.4,
+            "ciderD": 0.02,
+            "numeric_recall_pct": 33.8,
+            "question_preservation_pct": 0.0,
+            "avg_pred_words": 60.8,
+            "avg_ref_words": 30.1,
+            "length_ratio": 2.021
+          },
+          "detail": {
+            "count": 130,
+            "bleu4": 9.37,
+            "rougeL": 22.41,
+            "ciderD": 0.0,
+            "numeric_recall_pct": 78.92,
+            "question_preservation_pct": 98.92,
+            "avg_pred_words": 833.2,
+            "avg_ref_words": 260.4,
+            "length_ratio": 3.199
+          }
+        },
+        "Đạo đức": {
+          "short": {
+            "count": 65,
+            "bleu4": 8.41,
+            "rougeL": 24.67,
+            "ciderD": 0.168,
+            "numeric_recall_pct": 50.0,
+            "question_preservation_pct": 0.0,
+            "avg_pred_words": 63.6,
+            "avg_ref_words": 40.2,
+            "length_ratio": 1.583
+          },
+          "detail": {
+            "count": 65,
+            "bleu4": 15.36,
+            "rougeL": 25.9,
+            "ciderD": 0.0,
+            "numeric_recall_pct": 96.74,
+            "question_preservation_pct": 100.0,
+            "avg_pred_words": 809.0,
+            "avg_ref_words": 769.5,
+            "length_ratio": 1.051
+          }
+        }
+      }
     }
   },
   "audit_stats": {
@@ -1283,6 +1438,12 @@ window.DEMO_DATA = {
     "v2_proposed_controlled_smart": {
       "refuse_detail": 0,
       "wm_detail": 0
+    },
+    "b3_qwen3vl4b_zs": {
+      "refuse_short": 0,
+      "refuse_detail": 0,
+      "wm_detail": 76,
+      "md_detail": 467
     }
   },
   "pages": [
@@ -1351,6 +1512,13 @@ window.DEMO_DATA = {
           "visual_tokens": 1008,
           "latency_short_sec": 6.7897,
           "latency_detail_sec": 58.4411
+        },
+        "b3_qwen3vl4b_zs": {
+          "pred_short": "Trang này tập trung vào các bài toán chia và so sánh số lượng, bao gồm cả bài toán thực tế về cân nặng và số bánh, và bảng so sánh số lớn, số bé, số lần gấp và số đơn vị lớn hơn. Phần cuối là bài toán về quãng đường giữa các nhà, yêu cầu học sinh tính toán và so sánh khoảng cách.",
+          "pred_detail": "Dưới đây là mô tả chi tiết toàn bộ nội dung trang sách giáo khoa, được trình bày theo thứ tự hợp lý, phù hợp với học sinh khiếm thị, bao gồm văn bản, hình ảnh, bố cục và các ô trống/dấu hỏi cần làm:\n\n---\n\n**TRANG SÁCH GIÁO KHOA – TRANG 83**\n\n---\n\n**1. BÀI TẬP SỐ 2**\n\n- **Văn bản đề bài:**  \n  “Một con lợn cân nặng 40 kg, một con gà cân nặng 4 kg. Hỏi con lợn cân nặng gấp mấy lần con gà?”\n\n- **Bố cục:**  \n  Đề bài được đặt ở góc trên bên trái, có số thứ tự “2” trong một hình tròn màu xanh dương, nằm ở đầu dòng.\n\n- **Nội dung:**  \n  Văn bản gồm 2 câu:  \n  - Câu 1: “Một con lợn cân nặng 40 kg, một con gà cân nặng 4 kg.”  \n  - Câu 2: “Hỏi con lợn cân nặng gấp mấy lần con gà?”\n\n---\n\n**2. BÀI TẬP SỐ 3**\n\n- **Văn bản đề bài:**  \n  “Buổi sáng mẹ làm được 21 chiếc bánh. Buổi chiều mẹ làm được 7 chiếc bánh. Hỏi số bánh mẹ làm được buổi sáng gấp mấy lần số bánh làm được buổi chiều?”\n\n- **Bố cục:**  \n  Đề bài được đặt ở góc trên bên trái, có số thứ tự “3” trong một hình tròn màu xanh dương, nằm ở đầu dòng.\n\n- **Nội dung:**  \n  Văn bản gồm 3 câu:  \n  - Câu 1: “Buổi sáng mẹ làm được 21 chiếc bánh.”  \n  - Câu 2: “Buổi chiều mẹ làm được 7 chiếc bánh.”  \n  - Câu 3: “Hỏi số bánh mẹ làm được buổi sáng gấp mấy lần số bánh làm được buổi chiều?”\n\n- **Hình minh họa:**  \n  - Hình ảnh minh họa nằm ở góc trên bên phải, có hình một người phụ nữ mặc áo xanh, tạp dề đỏ, đang làm bánh trên bàn.  \n  - Trên bàn có:  \n    - Một chiếc bánh đang được nặn.  \n    - Một chiếc bát nhỏ.  \n    - Một hộp bột.  \n    - Một chiếc máy nướng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    - Một chiếc thìa.  \n    - Một chiếc muỗng.  \n    - Một chiếc chén nhỏ.  \n    - Một chiếc nồi nhỏ.  \n    -",
+          "visual_tokens": 1008,
+          "latency_short_sec": 7.5239,
+          "latency_detail_sec": 118.6949
         }
       }
     },
@@ -1419,6 +1587,13 @@ window.DEMO_DATA = {
           "visual_tokens": 1008,
           "latency_short_sec": 6.2068,
           "latency_detail_sec": 40.139
+        },
+        "b3_qwen3vl4b_zs": {
+          "pred_short": "Trang sách này giới thiệu các ký hiệu dùng trong sách để giúp học sinh dễ dàng nhận biết bài tập luyện tập, bài tập thực hành và bài tập vận dụng. Mỗi ký hiệu đều có hướng dẫn rõ ràng về nội dung cần làm, như tìm số hoặc dấu so sánh phù hợp. Học sinh nên giữ sách cẩn thận, không viết vào để sử dụng lâu dài.",
+          "pred_detail": "Dưới đây là mô tả chi tiết toàn bộ nội dung trang sách giáo khoa, được trình bày theo thứ tự hợp lý để học sinh khiếm thị dễ dàng tiếp nhận:\n\n---\n\n**1. Tiêu đề trang sách:**\n\n- Tiêu đề chính: **“KÍ HIỆU DÙNG TRONG SÁCH”**.\n- Tiêu đề được in đậm, chữ in hoa, nằm ở giữa phần nội dung chính, trên một nền màu xanh nhạt, có viền bo tròn.\n\n---\n\n**2. Nội dung chính:**\n\nNội dung được trình bày theo dạng bảng liệt kê, gồm 4 ô, mỗi ô chứa một ký hiệu và mô tả tương ứng. Các ô được sắp xếp theo thứ tự từ trên xuống dưới, từ trái sang phải.\n\n---\n\n**a. Ô thứ nhất (từ trên xuống):**\n\n- **Ký hiệu:** Một ô vuông màu xanh nhạt, bên trong có chữ **“Số ?”**.\n- **Mô tả:** “Tìm số thích hợp thay cho dấu ? trong ô ?”.\n- **Ghi chú:** Dấu hỏi ở cuối dòng là dấu hỏi, được đặt trong một ô vuông nhỏ màu hồng, nằm ở phía bên phải của dòng mô tả.\n\n---\n\n**b. Ô thứ hai:**\n\n- **Ký hiệu:** Một ô vuông màu xanh nhạt, bên trong có các ký hiệu toán học **“>”, “<”, “=”** được sắp xếp theo chiều dọc, và một dấu hỏi ở giữa.\n- **Mô tả:** “Tìm dấu (>, <, =) thích hợp thay cho dấu ? trong ô ?”.\n- **Ghi chú:** Dấu hỏi ở cuối dòng là dấu hỏi, được đặt trong một ô tròn nhỏ màu xanh dương, nằm ở phía bên phải của dòng mô tả.\n\n---\n\n**c. Ô thứ ba:**\n\n- **Ký hiệu:** Một hình tròn màu xanh dương, bên trong có một dấu chấm nhỏ ở giữa.\n- **Mô tả:** “Bài tập luyện tập, thực hành”.\n- **Ghi chú:** Không có ô trống hoặc dấu hỏi nào ở dòng mô tả này.\n\n---\n\n**d. Ô thứ tư:**\n\n- **Ký hiệu:** Một hình vuông màu cam, bên trong có một dấu chấm nhỏ ở giữa.\n- **Mô tả:** “Bài tập vận dụng”.\n- **Ghi chú:** Không có ô trống hoặc dấu hỏi nào ở dòng mô tả này.\n\n---\n\n**3. Ghi chú dưới cùng:**\n\n- Văn bản: “*Em giữ gìn sách cẩn thận, không viết vào sách để sử dụng được lâu dài.”\n- Văn bản được in nghiêng, chữ nhỏ, nằm ở phía dưới cùng của trang, trên nền màu xanh nhạt, có viền bo tròn.\n\n---\n\n**4. Thông tin liên hệ:**\n\n- Văn bản: “Đọc sách tại hoc10.vn”.\n- Văn bản được in nhỏ, màu xanh đậm, nằm ở phía dưới cùng của trang, bên trái.\n\n---\n\n**5. Bố cục không gian:**\n\n- Toàn bộ trang có nền trắng, với các ô nội dung được đặt trong một khung hình chữ nhật màu xanh nhạt, có viền bo tròn.\n- Các ô nội dung được sắp xếp theo chiều dọc, từ trên xuống dưới, mỗi ô chiếm khoảng 1/4 chiều cao trang.\n- Ở phía trên cùng của trang, có một dải màu xanh nhạt với các chấm tròn trắng, tạo hiệu ứng thiết kế.\n- Ở giữa trang, có một hình ảnh logo dạng ngôi sao, màu xám nhạt, được đặt ở giữa các ô nội dung.\n\n---\n\n**6. Các ô trống/dấu hỏi cần làm:**\n\n- **Ô thứ nhất:** Dấu hỏi ở cuối dòng mô tả, nằm trong ô vuông nhỏ màu hồng.\n- **Ô thứ hai:** Dấu hỏi ở cuối dòng mô tả, nằm trong ô tròn nhỏ màu xanh dương.\n- **Ô thứ ba và thứ tư:** Không có dấu hỏi hoặc ô trống nào.\n\n---\n\n**7. Lưu ý:**\n\n- Không có hình ảnh minh họa nào ngoài các ký hiệu và văn bản đã mô tả.\n- Không có ô trống hoặc dấu hỏi nào cần điền đáp án, chỉ có các ô trống/dấu hỏi ở dòng mô tả để học sinh tìm số hoặc dấu phù hợp.\n\n---\n\n**Kết luận:**\n\nTrang sách giáo khoa này là phần hướng dẫn sử dụng các ký hiệu trong sách, giúp học sinh dễ dàng nhận diện và làm bài tập. Nội dung được trình bày rõ ràng, có bố cục hợp lý, phù hợp với học sinh khiếm thị.",
+          "visual_tokens": 1008,
+          "latency_short_sec": 7.4304,
+          "latency_detail_sec": 75.4579
         }
       }
     },
@@ -1487,6 +1662,13 @@ window.DEMO_DATA = {
           "visual_tokens": 408,
           "latency_short_sec": 4.126,
           "latency_detail_sec": 54.7247
+        },
+        "b3_qwen3vl4b_zs": {
+          "pred_short": "Trang sách giới thiệu các ký hiệu chỉ dẫn hoạt động học tập và nhân vật giúp học sinh dễ dàng nhận biết và thực hiện bài tập. Các ký hiệu như “Quan sát”, “Thực hành”, “Trò chơi” được minh họa rõ ràng để học sinh hiểu cách học. Cuối trang có lời nhắn nhủ giữ sách sạch sẽ và chúc mừng học sinh với cuốn sách mới.",
+          "pred_detail": "Dưới đây là mô tả chi tiết toàn bộ nội dung trang sách giáo khoa, được trình bày theo thứ tự hợp lý, phù hợp với học sinh khiếm thị, bao gồm tiêu đề, văn bản, hình ảnh minh họa, bố cục không gian và các ô trống/dấu hỏi cần làm:\n\n---\n\n**1. Tiêu đề trang sách:**\n\n- **Văn bản tiêu đề chính:**  \n  “Sách còn có những kí hiệu chỉ dẫn các hoạt động học tập và các nhân vật giúp các em học tập thuận lợi và hiệu quả.”\n\n- **Vị trí:**  \n  Nằm ở phần trên cùng của trang, viết bằng chữ đen, in đậm, kích thước chữ lớn hơn phần văn bản còn lại, dễ nhận diện.\n\n---\n\n**2. Nội dung chính:**\n\n**a. Các kí hiệu chỉ dẫn hoạt động học tập:**\n\n- **Bố cục:**  \n  Các kí hiệu được sắp xếp thành 2 cột, mỗi cột có 3 ô, tổng cộng 6 ô, được đặt trong các hình chữ nhật màu xanh lá cây, có viền mờ, nền trắng, chữ đen, dễ đọc.\n\n- **Các ô kí hiệu từ trên xuống dưới, từ trái sang phải:**\n\n  **Cột 1 (trái):**\n\n  1. **Ô 1:**  \n     - **Hình minh họa:** Một chú chim nhỏ màu hồng, đầu tròn, mắt đen, miệng cười, đang nhìn về phía trước.  \n     - **Văn bản:** “Quan sát”\n\n  2. **Ô 2:**  \n     - **Hình minh họa:** Một chú cá nhỏ màu cam, mắt đen, miệng cười, đang nhìn về phía trước.  \n     - **Văn bản:** “Trả lời câu hỏi hoặc thảo luận”\n\n  3. **Ô 3:**  \n     - **Hình minh họa:** Một chú chim nhỏ màu xanh lá cây, mắt đen, miệng cười, đang nhìn về phía trước.  \n     - **Văn bản:** “Trò chơi”\n\n  **Cột 2 (phải):**\n\n  1. **Ô 1:**  \n     - **Hình minh họa:** Hai chú chim nhỏ màu cam và xanh lá cây, đang đứng cạnh nhau, mắt đen, miệng cười.  \n     - **Văn bản:** “Thực hành, xử lý tình huống”\n\n  2. **Ô 2:**  \n     - **Hình minh họa:** Một chú ong nhỏ màu vàng và đen, có cánh, đang bay, mắt đen, miệng cười.  \n     - **Văn bản:** “Chỉ dẫn hoạt động hoặc lời nhắc nhở”\n\n  3. **Ô 3:**  \n     - **Hình minh họa:** Một chú chim nhỏ màu xanh lá cây, mắt đen, miệng cười, đang nhìn về phía trước.  \n     - **Văn bản:** “Những kiến thức chủ yếu của mỗi phần hoặc cả bài học”\n\n---\n\n**b. Kí hiệu “Em có biết?”**\n\n- **Vị trí:**  \n  Nằm ngay dưới các ô kí hiệu, ở giữa trang, gần giữa.\n\n- **Hình minh họa:**  \n  Một chú chim nhỏ màu đỏ, mắt đen, miệng cười, đang nhìn về phía trước.\n\n- **Văn bản:**  \n  “Thông tin mở rộng”\n\n---\n\n**c. Phần “Các nhân vật”:**\n\n- **Bố cục:**  \n  Nằm ở phần giữa trang, dưới phần kí hiệu, có 2 nhân vật minh họa, mỗi nhân vật có một hộp thoại.\n\n- **Nhân vật 1 (trái):**  \n  - **Hình minh họa:** Một bé gái, tóc đen, mặc áo đỏ, chân đỏ, đang đứng, tay trái đặt lên ngực.  \n  - **Hộp thoại:**  \n    - **Văn bản:** “Tôi là Hà. Nhà tôi ở thành phố.”\n\n- **Nhân vật 2 (phải):**  \n  - **Hình minh họa:** Một bé trai, tóc đen, mặc áo trắng, quần xanh lá cây, đang đứng, tay trái mở ra.  \n  - **Hộp thoại:**  \n    - **Văn bản:** “Tôi là An. Nhà tôi ở nông thôn.”\n\n- **Hộp thoại giữa hai nhân vật:**  \n  - **Hình minh họa:** Một đám mây xanh lá cây, có hình chim nhỏ màu xanh lá cây, mắt đen, miệng cười, đang nhìn về phía trước.  \n  - **Văn bản:** “Chúng tôi sẽ cùng các bạn học tập nhé!”\n\n---\n\n**d. Phần “Các bạn hãy giữ gìn cuốn sách sạch đẹp...”:**\n\n- **Bố cục:**  \n  Nằm ở phần dưới cùng của trang, gần mép dưới, có hình chú ong nhỏ màu vàng và đen, có cánh, đang bay, mắt đen, miệng cười.\n\n- **Văn bản:**  \n  “Các bạn hãy giữ gìn cuốn sách sạch đẹp, không viết, vẽ vào sách. Chúc các bạn hứng thú và học tập tốt với cuốn sách này!”\n\n---\n\n**e. Số trang:**\n\n- **Vị trí:**  \n  Nằm ở góc dưới bên phải, trong một hình chữ nhật màu hồng, có viền mờ, nền trắng, chữ đen.\n\n- **Văn bản:**  \n  “3”\n\n---\n\n**f. Các ô trống/dấu hỏi:**\n\n- **Không có ô trống hoặc dấu hỏi nào trong trang sách này.**\n\n---\n\n**g. Bố cục không gian tổng thể:**\n\n- **Phần trên:**  \n  Tiêu đề, các kí hiệu chỉ dẫn hoạt động học tập.\n\n- **Phần giữa:**  \n  Các nhân vật minh họa và hộp thoại.\n\n- **Phần dưới:**  \n  Thông điệp giữ gìn sách và số trang.\n\n- **Phần bên trái và phải:**  \n  Các ô kí hiệu được sắp xếp theo cột, dễ đọc và dễ nhớ.\n\n---\n\n**h. Ghi chú đặc biệt:**\n\n- **Không có ô trống hoặc dấu hỏi cần làm.**\n\n---\n\n**i. Tóm tắt nội dung:**\n\n- Trang sách này giới thiệu các kí hiệu chỉ dẫn hoạt động học tập, các nhân vật minh họa, và lời khuyên giữ gìn sách.  \n- Không có bài tập hoặc ô trống cần làm.\n\n---\n\n**k. Hướng dẫn học sinh khiếm thị:**\n\n- Đọc từ trên xuống dưới, từ trái sang phải.  \n- Tập trung vào các hình minh họa và văn bản, không bỏ sót bất kỳ phần nào.  \n- Không cần làm gì thêm ngoài việc đọc và hiểu nội dung.\n\n---\n\n**l. Kết luận:**\n\n- Trang sách này là trang hướng dẫn, không phải trang bài tập.  \n- Nội dung được trình bày rõ ràng, dễ đọc, phù hợp với học sinh khiếm thị.\n\n--- \n\n✅ **Hoàn tất mô tả chi tiết toàn bộ nội dung trang sách giáo khoa.**",
+          "visual_tokens": 408,
+          "latency_short_sec": 6.9019,
+          "latency_detail_sec": 111.444
         }
       }
     },
@@ -1555,6 +1737,13 @@ window.DEMO_DATA = {
           "visual_tokens": 736,
           "latency_short_sec": 6.7539,
           "latency_detail_sec": 159.7621
+        },
+        "b3_qwen3vl4b_zs": {
+          "pred_short": "Trang sách giáo khoa này hướng dẫn học sinh nhận biết và chia sẻ tình cảm với ông bà, cha mẹ thông qua các tình huống trong gia đình. Bài tập yêu cầu học sinh phân tích hành vi chia sẻ, kể thêm việc làm thể hiện sự hiếu thảo và giải thích lý do cần quan tâm, chăm sóc cha mẹ.",
+          "pred_detail": "Dưới đây là mô tả chi tiết toàn bộ nội dung trang sách giáo khoa, được trình bày theo thứ tự hợp lý để học sinh khiếm thị dễ dàng tiếp nhận:\n\n---\n\n**Trang số: 12**\n\n---\n\n**I. TIÊU ĐỀ BÀI HỌC**\n\n- Tiêu đề chính: **3. Chia sẻ**\n- Tiêu đề phụ: **a. Em đồng tình hay không đồng tình với việc làm nào? Vì sao?**\n\n---\n\n**II. NỘI DUNG BÀI HỌC VÀ ĐỀ BÀI TẬP**\n\n---\n\n**1. PHẦN a: Em đồng tình hay không đồng tình với việc làm nào? Vì sao?**\n\n- **Câu hỏi:** *Em đồng tình hay không đồng tình với việc làm nào? Vì sao?*\n- **Hình minh họa gồm 4 ô, được sắp xếp theo thứ tự từ trên xuống dưới, từ trái sang phải:**\n\n  - **Ô 1 (trái trên):**\n    - Hình ảnh: Một người mẹ mặc áo xanh, đang đưa một chiếc bánh hoặc đồ ăn nhỏ cho một bé trai mặc áo xanh.\n    - Bối cảnh: Phòng khách, có ghế sofa màu cam, cửa sổ, rèm cửa.\n    - Nội dung: Mẹ đang chia sẻ đồ ăn với con.\n\n  - **Ô 2 (phải trên):**\n    - Hình ảnh: Một bé gái mặc áo trắng, quần xanh, đang đứng ngoài trời, có ông bà và mẹ đứng sau.\n    - Bé gái đang nói: *“Ông bà chăm sóc quá!”*\n    - Bối cảnh: Đường phố, có cây cỏ, bầu trời xanh.\n\n  - **Ô 3 (trái dưới):**\n    - Hình ảnh: Một người cha mặc áo vàng, đang chỉ tay vào một bé trai mặc áo cam.\n    - Bối cảnh: Phòng khách, có tủ sách, sách, bàn ghế.\n    - Nội dung: Cha đang nói chuyện với con.\n\n  - **Ô 4 (phải dưới):**\n    - Hình ảnh: Một gia đình đang ăn cơm, có mẹ, cha, bé gái và bé trai.\n    - Mẹ đang dùng đũa ăn, cha đang dùng đũa ăn, bé gái và bé trai đang ăn.\n    - Mẹ đang nói: *“Con mời bố mẹ ăn cơm ạ.”*\n    - Bối cảnh: Bàn ăn, có chén, bát, đĩa, thức ăn.\n\n---\n\n**2. PHẦN b: Kể thêm một số việc làm thể hiện sự hiểu thấu, lễ phép, vâng lời ông bà, cha mẹ.**\n\n- **Câu hỏi:** *Kể thêm một số việc làm thể hiện sự hiểu thấu, lễ phép, vâng lời ông bà, cha mẹ.*\n- **Không có hình minh họa, chỉ có văn bản.**\n\n---\n\n**3. PHẦN c: Vì sao phải quan tâm, chăm sóc ông bà, cha mẹ?**\n\n- **Câu hỏi:** *Vì sao phải quan tâm, chăm sóc ông bà, cha mẹ?*\n- **Không có hình minh họa, chỉ có văn bản.**\n\n---\n\n**IV. PHẦN LUYỆN TẬP**\n\n- **Tiêu đề:** **Luyện tập**\n- **Tiêu đề phụ:** **Xử lý tình huống**\n- **Câu hỏi:** *Em sẽ làm gì trong những tình huống sau?*\n\n- **Hình minh họa gồm 2 ô, được sắp xếp theo thứ tự từ trên xuống dưới, từ trái sang phải:**\n\n  - **Ô 1 (trái):**\n    - Hình ảnh: Một người mẹ mặc áo vàng, đang làm việc trong bếp, có máy rửa chén, tủ lạnh, chai nước, bát đĩa.\n    - Bối cảnh: Phòng bếp, có tủ, bàn, ghế.\n    - Nội dung: Mẹ đang làm việc nhà.\n\n  - **Ô 2 (phải):**\n    - Hình ảnh: Một bé trai mặc áo xanh, đang nằm trên giường, có gối, chăn, cửa sổ.\n    Ảnh chụp từ góc nhìn trên, bé đang ngủ hoặc đang bị ốm.\n\n---\n\n**V. GHI CHÚ**\n\n- **Không có ô trống hoặc dấu hỏi (?) cần điền đáp án.**\n- **Không có chữ viết tắt, ký hiệu đặc biệt, chỉ có chữ in và dấu câu chuẩn theo tiếng Việt.**\n\n---\n\n**VI. BỐ CỤC KHÔNG GIAN**\n\n- **Trang được chia thành 3 phần chính:**\n  1. Phần bài học (phần a, b, c)\n  2. Phần luyện tập (phần “Xử lý tình huống”)\n  3. Phần ghi chú (không có)\n\n- **Bố cục hình ảnh:**\n  - Hình minh họa được đặt trong các ô vuông, có viền hồng, có số thứ tự (1, 2, 3, 4).\n  - Các ô hình minh họa được sắp xếp theo thứ tự từ trên xuống dưới, từ trái sang phải.\n\n---\n\n**VII. KẾT LUẬN**\n\n- Trang sách giáo khoa này tập trung vào việc dạy học sinh cách chia sẻ, quan tâm ông bà, cha mẹ, và xử lý tình huống trong gia đình.\n- Không có ô trống hoặc dấu hỏi cần điền đáp án.\n- Bố cục rõ ràng, dễ theo dõi.\n\n--- \n\n**Lưu ý:** Không có ô trống hoặc dấu hỏi (?) cần điền đáp án. Tất cả nội dung đều được mô tả đầy đủ, chính xác và theo thứ tự hợp lý để học sinh khiếm thị dễ dàng tiếp nhận.",
+          "visual_tokens": 736,
+          "latency_short_sec": 6.6026,
+          "latency_detail_sec": 92.9151
         }
       }
     },
@@ -1623,6 +1812,13 @@ window.DEMO_DATA = {
           "visual_tokens": 736,
           "latency_short_sec": 7.3998,
           "latency_detail_sec": 102.9234
+        },
+        "b3_qwen3vl4b_zs": {
+          "pred_short": "Trang sách giới thiệu về Hải Thượng Lãn Ông – thầy thuốc nổi tiếng thế kỷ XVIII, người đã quyết định học nghề chữa bệnh để giúp đỡ người dân, dù không có tiền, vẫn cho gia đình họ gạo, củ, dầu đèn. Nội dung được trình bày dưới dạng văn bản và minh họa, giúp học sinh dễ dàng nắm bắt thông tin chính.",
+          "pred_detail": "Dưới đây là mô tả chi tiết toàn bộ nội dung trang sách giáo khoa này, được trình bày theo thứ tự hợp lý, phù hợp với học sinh khiếm thị, bao gồm tiêu đề, văn bản, hình ảnh minh họa, bố cục không gian và các ô trống/dấu hỏi cần làm:\n\n---\n\n**1. Tiêu đề và phần đầu trang:**\n\n- Ở góc trên bên trái, có chữ **“Tuần 19”** được in đậm, màu xanh dương, kích thước lớn, nằm trong một hình bầu dục màu trắng với viền hồng nhạt.\n- Ngay bên dưới, có chữ **“Bài 1”** được in trong một hình tròn màu xanh dương đậm, chữ trắng, nằm ngay bên trái tiêu đề chính.\n- Tiêu đề chính là **“HẢI THƯỢNG LÃN ỒNG”**, được in đậm, màu đỏ, chữ hoa, nằm trong một dải băng màu vàng nhạt, có viền xanh dương, kéo dài ngang toàn bộ phần trên của trang, ngay dưới tiêu đề “Bài 1”.\n- Ngay dưới tiêu đề chính, có chữ **“ĐỌC”** được in đậm, màu xanh dương, nằm trong một hình dải băng màu xanh dương, có viền trắng, kéo dài ngang từ trái sang phải, nằm ngay dưới tiêu đề bài học.\n\n---\n\n**2. Phần văn bản bài học:**\n\n- Ngay dưới tiêu đề “ĐỌC”, có một câu hỏi được in đậm, màu đen:  \n  **“Em hiểu thế nào về câu nói ‘Thầy thuốc như mẹ hiền’?”**\n\n- Ngay dưới câu hỏi, có một hình minh họa màu sắc, nằm ở vị trí trung tâm của trang, chiếm khoảng 1/3 diện tích trang. Hình minh họa gồm:\n  - Một người đàn ông mặc áo xanh lá cây, đội mũ đỏ, đeo túi vải, đang đưa một túi xanh cho một người phụ nữ mặc áo nâu, đội mũ đỏ, đứng trên bờ.\n  - Người phụ nữ đang nhận túi, tay phải đưa ra, tay trái giữ một chiếc túi nhỏ.\n  - Bên cạnh người phụ nữ, có một người đàn ông khác, mặc áo nâu, đội mũ đỏ, đang nhìn về phía người nhận túi, tay phải đưa ra như đang nói chuyện.\n  - Phía sau họ, có một chiếc thuyền gỗ, có mái che bằng lá, có một người đàn ông ngồi trong thuyền, mặc áo vàng, đội mũ đỏ, đang nhìn ra ngoài.\n  - Phía sau thuyền, có một bờ biển, có cát, có nước biển xanh, có một vài cây cỏ nhỏ.\n\n- Ngay dưới hình minh họa, có một đoạn văn bản dài, được in chữ đen, kích thước nhỏ, nằm ở phần dưới trang, bắt đầu từ dòng đầu tiên:\n\n  **“Hải Thượng Lãn Ông là một thầy thuốc nổi tiếng của nước ta ở thế kỉ XVIII. Ông là người thông minh, học rộng. Khi còn trẻ, có lần bị ốm nặng, ông được một thầy thuốc giỏi chữa khỏi. Nhận thấy rằng biết chữa bệnh không chỉ cứu mình mà còn giúp được người đời, ông đã quyết học nghề. Lên kinh đô nhưng không tìm được thầy giỏi để học, ông về quê ‘đông cửa để đọc sách’, vừa tự học vừa chữa bệnh giúp dân.”**\n\n- Tiếp tục xuống dưới, có đoạn văn tiếp theo:\n\n  **“Ông không quan ngày đêm, mua nặng, treo đèo lối suối đi chữa bệnh cứu người. Đối với người nghèo, hoàn cảnh khó khăn, ông thường khám bệnh và cho thuốc không lấy tiền.”**\n\n- Tiếp tục xuống dưới, có đoạn văn cuối cùng:\n\n  **“Có lần, một người thuyền chài nghèo có đứa con nhỏ bị bệnh nặng nhưng không có tiền chữa trị. Khi bệnh tình của đứa trẻ nguy cấp, người thuyền chài chạy đến thầy Hải Thượng Lãn Ông. Ông đã đi lại khám, thuốc, thang rong rất hơn một tháng trời, nhờ vậy mà bệnh của đứa trẻ thuyền giảm. Không những không lấy tiền, ông còn cho gia đình họ gạo, củ, dầu đèn…”**\n\n---\n\n**3. Bố cục không gian và các yếu tố khác:**\n\n- Ở góc dưới bên trái, có số trang **“8”** được in màu xanh dương, nằm trong một hình tròn nhỏ, có viền xanh dương, nằm ở góc dưới bên trái của trang.\n- Ở giữa trang, có một dòng chữ nhỏ, màu xanh dương, được in nghiêng, nằm ngay dưới hình minh họa, có nội dung:  \n  **“KẾT NỐI TRÍ THỨC”** – được in nghiêng, màu xanh dương, chữ hoa, nằm ngang, ngay dưới hình minh họa.\n\n---\n\n**4. Các ô trống/dấu hỏi cần làm:**\n\n- Không có ô trống hoặc dấu hỏi nào được đặt trong phần văn bản bài học.\n- Không có ô trống hoặc dấu hỏi nào được đặt trong phần hình minh họa.\n- Không có ô trống hoặc dấu hỏi nào được đặt trong phần tiêu đề hoặc phần đầu trang.\n\n---\n\n**5. Ghi chú:**\n\n- Không có phần bài tập hoặc câu hỏi cần làm trong phần văn bản bài học.\n- Không có phần bài tập hoặc câu hỏi cần làm trong phần hình minh họa.\n- Không có phần bài tập hoặc câu hỏi cần làm trong phần tiêu đề hoặc phần đầu trang.\n\n---\n\n**6. Tổng kết:**\n\n- Trang sách giáo khoa này gồm: tiêu đề, phần đầu trang, hình minh họa, phần văn bản bài học, bố cục không gian, và không có ô trống hoặc dấu hỏi cần làm.\n\n---\n\n**7. Lưu ý:**\n\n- Không có phần bài tập hoặc câu hỏi cần làm trong phần văn bản bài học.\n- Không có phần bài tập hoặc câu hỏi cần làm trong phần hình minh họa.\n- Không có phần bài tập hoặc câu hỏi cần làm trong phần tiêu đề hoặc phần đầu trang.\n\n---\n\n**8. Kết luận:**\n\n- Trang sách giáo khoa này là một trang bài học đọc, không có phần bài tập hoặc câu hỏi cần làm.\n- Trang sách giáo khoa này là một trang bài học đọc, không có phần bài tập hoặc câu hỏi cần làm.\n- Trang sách giáo khoa này là một trang bài học đọc, không có phần bài tập hoặc câu hỏi cần làm.\n\n---\n\n**9. Ghi chú cuối cùng:**\n\n- Không có phần bài tập hoặc câu hỏi cần làm trong phần văn bản bài học.\n- Không có phần bài tập hoặc câu hỏi cần làm trong phần hình minh họa.\n- Không có phần bài tập hoặc câu hỏi cần làm trong phần tiêu đề hoặc phần đầu trang.\n\n---\n\n**10. Kết thúc mô tả:**\n\n- Mô tả hoàn toàn chi tiết toàn bộ nội dung trang sách giáo khoa này, được trình bày",
+          "visual_tokens": 736,
+          "latency_short_sec": 6.722,
+          "latency_detail_sec": 115.402
         }
       }
     }
