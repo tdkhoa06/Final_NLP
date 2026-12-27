@@ -727,6 +727,30 @@
     <section id="tab-metrics" class="panel" role="tabpanel" aria-labelledby="tabbtn-metrics">
       <div class="section-card">
         <div class="section-head">
+          <h2>Điểm cải tiến nổi bật &amp; Kiểm định thống kê (Paired Bootstrap, B = 10,000)</h2>
+          <span class="sub">Chứng minh cải tiến đến từ thuật toán &amp; fine-tune (không chỉ do tăng 2B → 4B)</span>
+        </div>
+        <div class="guard-kpis">
+          <div class="guard-box accent"><div class="lbl">Num. Precision (B3 → M2-CG)</div><div class="val">43.9% → 87.7%</div></div>
+          <div class="guard-box accent"><div class="lbl">Num. F1 (B3 → M2-C)</div><div class="val">59.7% → 87.1%</div></div>
+          <div class="guard-box accent"><div class="lbl">Markdown rác (B3 → M2-CG)</div><div class="val">99.8% → 0.0%</div></div>
+          <div class="guard-box accent"><div class="lbl">Trang quá dài &gt;1.5× (B3 → M2-CG)</div><div class="val">56.6% → 1.1%</div></div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th class="left">Cặp đối chứng cải tiến</th><th>Δ ROUGE-L</th><th>Δ Num. F1</th><th>p-value</th><th class="left">Kết luận chính</th></tr></thead>
+            <tbody>
+              <tr><td class="left">B2 vs B1 (Độ phân giải động)</td><td>+9.57</td><td>+38.76 pp</td><td>0.0002</td><td class="left">Từ chối 59.4% → 0.4%</td></tr>
+              <tr class="highlight"><td class="left"><b>M2-C vs B3 (Fine-tune cùng 4B)</b></td><td><b>+26.71</b></td><td><b>+31.59 pp</b></td><td><b>0.0002</b></td><td class="left">Short CIDEr ×14.6, hết Markdown, nhanh hơn 12.2%</td></tr>
+              <tr><td class="left">M2-C vs M2 (Điều khiển độ dài)</td><td>+3.86</td><td>+0.56 pp</td><td>0.0002 (R-L)</td><td class="left">CIDEr ×2.06, trang &gt;1.5×: 12.2% → 1.7%</td></tr>
+              <tr class="highlight"><td class="left"><b>M2-C vs M1-C (Nâng cấp thế hệ 2)</b></td><td><b>+11.09</b></td><td><b>+7.37 pp</b></td><td><b>0.0002</b></td><td class="left">fp16 ViT + Merger LoRA + clean SFT + w=1.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-head">
           <h2>Kết quả chính trên 468 trang Test độc lập</h2>
           <div class="seg-toggle" role="group" aria-label="Chế độ bảng">
             <button id="tblCompactBtn" class="active" onclick="setTableMode('compact')">Gọn (8 cột)</button>
