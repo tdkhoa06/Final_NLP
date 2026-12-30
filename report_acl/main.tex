@@ -210,7 +210,7 @@ On VizWiz-Captions \cite{gurari2020captioning}, 68\% of blind-user images requir
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.74\textwidth]{figures/fig1_dataset_eda.pdf}
+\includegraphics[width=0.71\textwidth]{figures/fig1_dataset_eda.pdf}
 \caption{Audited 2,583-page benchmark statistics: (a) leakage-free stratified book-level split across three curricula, (b) subject distribution across splits, and (c) mean caption word length across granularity branches.}
 \label{fig:eda}
 \end{figure*}
@@ -268,7 +268,7 @@ M2-CG: M2-C+Guard$^\dagger$ & \MTwoCGDetB & \MTwoCGDetR & \MTwoCGDetC & \MTwoCGD
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.76\textwidth]{figures/fig2_model_comparison.pdf}
+\includegraphics[width=0.73\textwidth]{figures/fig2_model_comparison.pdf}
 \caption{Empirical \mdetail{} progression across 468 unseen test pages from zero-shot baselines (\textbf{B1--B3}) through \textbf{A1}, \textbf{M1/M1-C} (\texttt{Qwen2-VL-2B}), and \textbf{M2/M2-C/M2-CG} (\texttt{Qwen3-VL-4B}): (a) ROUGE-L and CIDEr-D ($\times 100$); (b) Numeric OCR Recall and Non-Spoiling \texttt{?} Preservation (\%).}
 \label{fig:comparison}
 \end{figure*}
@@ -276,9 +276,9 @@ M2-CG: M2-C+Guard$^\dagger$ & \MTwoCGDetB & \MTwoCGDetR & \MTwoCGDetC & \MTwoCGD
 \section{Results and Analysis}\vspace{-2pt}
 Table~\ref{tab:main_results} and Figure~\ref{fig:comparison} verify four hypotheses on 468 unseen pages (332 with \texttt{?} blanks):
 \textbf{(H1) Dynamic Res (B1$\rightarrow$B2):} \mdetail{} refusals drop \textbf{278/468 (59.4\%)$\rightarrow$2/468 (0.4\%)}, NumRec +43.0 pp, Q-Keep +56.9 pp.
-\textbf{(H2) Backbone vs.\ Adaptation (B3$\rightarrow$M2-C):} Untuned \textbf{B3} (\texttt{Q3-4B} ZS) dumps \textbf{854.5w/page} (median $2.37{\times}$ ref; 56.6\% pages $>1.5{\times}$), Markdown on \textbf{467/468 (99.8\%)} pages, meta-chatter on 451 (96.4\%), 76 \texttt{hoc10.vn} leaks, and \textbf{0.000 CIDEr-D}. Exposing precision reveals \textbf{B3} achieves only \textbf{43.9\% Num.\ Prec.\ / 59.7\% F1} (despite 93.2\% verbose recall). Fine-tuning turns the same 4B backbone into concise \textbf{M2-C} (451.1w, 1.7\% $>1.5{\times}$, \textbf{0.0\% Markdown}, 12.2\% faster), raising \textbf{Num.\ Prec.\ to 87.6\% / F1 87.1\%}, \mshort{} CIDEr-D $14.6{\times}$ ($0.105{\rightarrow}\mathbf{1.536}$), and paired bootstrap ($B{=}10{,}000$) $\Delta$R-L \textbf{+26.71}, $\Delta$NumF1 \textbf{+31.59 pp} (\textbf{all $p{=}0.0002$}).
-\textbf{(H3) Conditioning (M2$\rightarrow$M2-C):} Controlled prompts raise \mdetail{} B-4 $34.67{\rightarrow}\mathbf{41.65}$, paired $\Delta$R-L \textbf{+3.86 ($p{=}0.0002$)}, double CIDEr-D ($0.191{\rightarrow}\mathbf{0.394}$), and cut $>1.5{\times}$ verbosity $12.2\%{\rightarrow}\mathbf{1.7\%}$.
-\textbf{(H4) M1-C$\rightarrow$M2-C:} Gains pass paired $B{=}10{,}000$ tests ($\Delta$R-L \textbf{+11.09}, $\Delta$NumF1 \textbf{+7.37 pp}, \textbf{$p{=}0.0002$}): \mshort{} CIDEr-D \textbf{+113.9\%}, \mdetail{} B-4 \textbf{+8.49}, Q-Keep \textbf{+6.3 pp}.
+\textbf{(H2) Backbone vs.\ Adaptation (B3$\rightarrow$M2-C):} Untuned \textbf{B3} (\texttt{Q3-4B} ZS) dumps \textbf{854.5w/page} (median $2.37{\times}$; 56.6\% $>1.5{\times}$), \textbf{99.8\% Markdown}, 96.4\% meta-chatter, 76 \texttt{hoc10.vn} leaks, and \textbf{0.000 CIDEr-D} ($\sigma{=}6$; unpenalized: 0.85 vs.\ \textbf{4.59} \textbf{M2-C} / \textbf{4.62} \textbf{M2-CG}). \textbf{B3} yields \textbf{43.9\% Prec./59.7\% micro-F1} (vs.\ 93.2\% rec.). Fine-tuning yields \textbf{M2-C} (451.1w, 1.7\% $>1.5{\times}$, \textbf{0\% Markdown}, 12.2\% faster): \textbf{87.6\% P (+43.6 pp) / 87.1\% micro-F1 (+27.4 pp)}, \mshort{} CIDEr-D $14.6{\times}$, paired page-level (\texttt{rouge\_score}, $B{=}10\text{k}$) $\Delta$R-L \textbf{+26.71}, $\Delta$NumF1 \textbf{+31.59 pp} (\textbf{$p{=}0.0002$}).
+\textbf{(H3) Conditioning (M2$\rightarrow$M2-C):} Controlled prompts raise \mdetail{} B-4 $34.67{\rightarrow}\mathbf{41.65}$, page-level $\Delta$R-L \textbf{+3.86 ($p{=}0.0002$)}, double CIDEr-D ($0.191{\rightarrow}\mathbf{0.394}$), and cut $>1.5{\times}$ verbosity $12.2\%{\rightarrow}\mathbf{1.7\%}$.
+\textbf{(H4) M1-C$\rightarrow$M2-C:} Gains pass paired $B{=}10{,}000$ tests (page-level $\Delta$R-L \textbf{+11.09}, $\Delta$NumF1 \textbf{+7.37 pp}, \textbf{$p{=}0.0002$}): \mshort{} CIDEr-D \textbf{+113.9\%}, \mdetail{} B-4 \textbf{+8.49}, Q-Keep \textbf{+6.3 pp}.
 
 \textbf{Slices, Guard, Clean-Ref \& TTS.} Table~\ref{tab:slices} shows \textbf{M2-C} leads across all four books (Math~3: \textbf{50.92 B-4 / 65.45 R-L / 88.1\% NumRec}; Sci.\&Soc.~2: \textbf{49.15 B-4 / 100\% Q-Kp}). Clean training cuts raw \texttt{hoc10.vn} leaks 67.1\% vs.\ \textbf{B3} ($76{\rightarrow}25$); Smart Guard (\textbf{M2-CG}, Table~\ref{tab:guard}) achieves \textbf{87.7\%} Num.\ Prec., \textbf{1.1\%} $>1.5{\times}$ verbosity, \textbf{0} leaks/cutoffs, and \textbf{99.72/100} compliance (\textbf{6/468} flagged: 2 loops in \textit{Ethics~1} p.~48, \textit{Viet.~4} p.~75; 4 \texttt{?} flags). Stripping \texttt{hoc10.vn} from a copy of test references (\textbf{Clean-Ref}) confirms \textbf{M2-CG} boosts consensus over \textbf{M2-C} (CIDEr-D $0.373{\rightarrow}\mathbf{0.433}$, \textbf{+16.1\%}; NumRec $86.28{\rightarrow}\mathbf{87.47\%}$). Untuned \texttt{PaddleOCR-VL-1.5} (0.9B) hits 42.1\% NumRec on Math~3 p.~83. On audio (\texttt{faster-whisper small}, VAD), \textbf{T3} (\vi{Trúc Ly}, 48\,kHz 1-voice) cuts CER \textbf{66.0\%$\rightarrow$9.0\%} with \textbf{88.9\%} IT recall (Table~\ref{tab:tts}); blank-page checks yield \textbf{0/25 false positives}.
 

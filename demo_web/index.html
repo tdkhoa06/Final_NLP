@@ -731,21 +731,22 @@
           <span class="sub">Chứng minh cải tiến đến từ thuật toán &amp; fine-tune (không chỉ do tăng 2B → 4B)</span>
         </div>
         <div class="guard-kpis">
-          <div class="guard-box accent"><div class="lbl">Num. Precision (B3 → M2-CG)</div><div class="val">43.9% → 87.7%</div></div>
-          <div class="guard-box accent"><div class="lbl">Num. F1 (B3 → M2-C)</div><div class="val">59.7% → 87.1%</div></div>
+          <div class="guard-box accent"><div class="lbl">Micro Num. Prec. (B3 → M2-CG)</div><div class="val">43.9% → 87.7%</div></div>
+          <div class="guard-box accent"><div class="lbl">Micro Num. F1 (B3 → M2-C)</div><div class="val">59.7% → 87.1%</div></div>
           <div class="guard-box accent"><div class="lbl">Markdown rác (B3 → M2-CG)</div><div class="val">99.8% → 0.0%</div></div>
-          <div class="guard-box accent"><div class="lbl">Trang quá dài &gt;1.5× (B3 → M2-CG)</div><div class="val">56.6% → 1.1%</div></div>
+          <div class="guard-box accent"><div class="lbl">Human Eval kép (N=80, κ<sub>w</sub>=0.646)</div><div class="val">4.18 ± 0.87 / 5</div></div>
         </div>
         <div style="overflow-x:auto;">
           <table>
-            <thead><tr><th class="left">Cặp đối chứng cải tiến</th><th>Δ ROUGE-L</th><th>Δ Num. F1</th><th>p-value</th><th class="left">Kết luận chính</th></tr></thead>
+            <thead><tr><th class="left">Cặp đối chứng (Paired, page-level)</th><th>Δ ROUGE-L</th><th>Δ Num. F1</th><th>p-value</th><th class="left">Kết luận chính</th></tr></thead>
             <tbody>
               <tr><td class="left">B2 vs B1 (Độ phân giải động)</td><td>+9.57</td><td>+38.76 pp</td><td>0.0002</td><td class="left">Từ chối 59.4% → 0.4%</td></tr>
-              <tr class="highlight"><td class="left"><b>M2-C vs B3 (Fine-tune cùng 4B)</b></td><td><b>+26.71</b></td><td><b>+31.59 pp</b></td><td><b>0.0002</b></td><td class="left">Short CIDEr ×14.6, hết Markdown, nhanh hơn 12.2%</td></tr>
-              <tr><td class="left">M2-C vs M2 (Điều khiển độ dài)</td><td>+3.86</td><td>+0.56 pp</td><td>0.0002 (R-L)</td><td class="left">CIDEr ×2.06, trang &gt;1.5×: 12.2% → 1.7%</td></tr>
+              <tr class="highlight"><td class="left"><b>M2-C vs B3 (Fine-tune cùng 4B)</b></td><td><b>+26.71</b></td><td><b>+31.59 pp</b></td><td><b>0.0002</b></td><td class="left">Micro F1: +27.43 pp · CIDEr no-pen: 0.85 → 4.59 · nhanh hơn 12.2%</td></tr>
+              <tr><td class="left">M2-C vs M2 (Điều khiển độ dài)</td><td>+3.86</td><td>+0.56 pp</td><td>0.0002 (R-L)</td><td class="left">CIDEr-D ×2.06, trang &gt;1.5×: 12.2% → 1.7%</td></tr>
               <tr class="highlight"><td class="left"><b>M2-C vs M1-C (Nâng cấp thế hệ 2)</b></td><td><b>+11.09</b></td><td><b>+7.37 pp</b></td><td><b>0.0002</b></td><td class="left">fp16 ViT + Merger LoRA + clean SFT + w=1.8</td></tr>
             </tbody>
           </table>
+          <p class="small-note" style="margin:8px 2px 0;color:var(--muted);font-size:0.84rem;"><b>Ghi chú chuẩn khoa học:</b> 4 KPI phía trên là <b>micro</b> (gộp TP/FP/FN toàn tập 468 trang: Precision +43.63 pp, F1 +27.43 pp cho B3→M2-C); bảng bootstrap phía dưới là trung bình <b>page-level</b> (dùng <code>rouge_score</code> bỏ dấu câu nên ΔR-L = +26.71). Thử nghiệm độ nhạy CIDEr-D (DETAIL): dù bỏ phạt Gaussian <code>σ=6</code>, <b>B3 = 0.846</b> vẫn thua xa <b>M2-C = 4.592</b> và <b>M2-CG = 4.623</b>.</p>
         </div>
       </div>
 

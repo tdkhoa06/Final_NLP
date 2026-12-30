@@ -109,9 +109,16 @@ def compute_rouge_l_per_sample(preds: List[List[str]], refs: List[List[str]]) ->
 
 
 def compute_cider_d_per_sample(
-    preds: List[List[str]], refs: List[List[str]], sigma: float = 6.0
+    preds: List[List[str]],
+    refs: List[List[str]],
+    sigma: Optional[float] = 6.0,
+    relative_sigma: Optional[float] = None,
 ) -> List[float]:
-    """Exact CIDEr-D (Vedantam et al., CVPR 2015) over n=1..4 with corpus IDF & Gaussian length penalty.
+    """Exact CIDEr-D (Vedantam et al., CVPR 2015) over n=1..4 with corpus IDF & length penalty.
+
+    - Default `sigma=6.0`: original Vedantam et al. Gaussian penalty (designed for short MS-COCO captions).
+    - `sigma=None` and `relative_sigma=None`: unpenalized CIDEr cosine similarity (useful long-form diagnostic).
+    - `relative_sigma=0.25`: length-proportional Gaussian penalty `exp(-(Δlen / ref_len)^2 / (2*rel_sigma^2))`.
 
     Returns standard 0-10 scale CIDEr-D scores (multiply by 10 as defined in Vedantam et al. Sec. 2.1).
     """
@@ -133,7 +140,13 @@ def compute_cider_d_per_sample(
     sample_scores = []
     for idx, (p_toks, r_toks) in enumerate(zip(preds, refs)):
         len_diff = len(p_toks) - len(r_toks)
-        gaussian_penalty = math.exp(-(len_diff * len_diff) / (2.0 * sigma * sigma))
+        if relative_sigma is not None and relative_sigma > 0:
+            rel_diff = len_diff / max(float(len(r_toks)), 1.0)
+            gaussian_penalty = math.exp(-(rel_diff * rel_diff) / (2.0 * relative_sigma * relative_sigma))
+        elif sigma is not None and sigma > 0:
+            gaussian_penalty = math.exp(-(len_diff * len_diff) / (2.0 * sigma * sigma))
+        else:
+            gaussian_penalty = 1.0
 
         n_sims = []
         for n in range(1, 5):
@@ -239,13 +252,16 @@ def evaluate_subset(
     ref_texts: List[str],
     run_bertscore: bool = False,
     n_boot: int = 1000,
+    cider_sigma: float = 6.0,
 ) -> Dict:
     preds_tok = [tokenize_vi(t) for t in pred_texts]
     refs_tok = [tokenize_vi(t) for t in ref_texts]
 
     bleu4 = compute_corpus_bleu4(preds_tok, refs_tok)
     rouge_list = compute_rouge_l_per_sample(preds_tok, refs_tok)
-    cider_list = compute_cider_d_per_sample(preds_tok, refs_tok)
+    cider_list = compute_cider_d_per_sample(preds_tok, refs_tok, sigma=cider_sigma)
+    cider_nopen_list = compute_cider_d_per_sample(preds_tok, refs_tok, sigma=None)
+    cider_rel_list = compute_cider_d_per_sample(preds_tok, refs_tok, sigma=None, relative_sigma=0.25)
 
     avg_pred_words = sum(len(t.split()) for t in pred_texts) / max(len(pred_texts), 1)
     avg_ref_words = sum(len(t.split()) for t in ref_texts) / max(len(ref_texts), 1)
@@ -255,6 +271,8 @@ def evaluate_subset(
         "bleu4": round(bleu4, 2),
         "rougeL": round(sum(rouge_list) / max(len(rouge_list), 1), 2),
         "ciderD": round(sum(cider_list) / max(len(cider_list), 1), 3),
+        "cider_no_penalty": round(sum(cider_nopen_list) / max(len(cider_nopen_list), 1), 3),
+        "cider_rel_penalty_025": round(sum(cider_rel_list) / max(len(cider_rel_list), 1), 3),
         "numeric_recall_pct": compute_numeric_recall(pred_texts, ref_texts),
         "question_preservation_pct": compute_question_preservation(pred_texts, ref_texts),
         "avg_pred_words": round(avg_pred_words, 1),
@@ -285,12 +303,77 @@ def evaluate_subset(
     return res
 
 
-def evaluate_prediction_file(pred_jsonl: Path, run_bertscore: bool = False, n_boot: int = 1000) -> Dict:
+def validate_prediction_rows(
+    rows: List[Dict],
+    pred_jsonl: Path,
+    expected_count: Optional[int] = 468,
+    expected_page_ids: Optional[set] = None,
+    allow_empty: bool = False,
+) -> set:
+    """Strictly validate prediction completeness & ID integrity before scoring.
+
+    Prevents incomplete resumed runs, duplicate page_ids, missing/empty predictions,
+    or mismatched evaluation subsets from silently entering metric tables.
+    """
+    if not rows:
+        raise ValueError(f"[VALIDATION FAIL] {pred_jsonl}: file has 0 rows.")
+
+    required_keys = ("page_id", "pred_short", "pred_detail", "reference_short", "reference_detail")
+    page_ids = []
+    for i, r in enumerate(rows, 1):
+        for k in required_keys:
+            if k not in r or r[k] is None:
+                raise ValueError(f"[VALIDATION FAIL] {pred_jsonl} row {i}: missing or null key '{k}'.")
+        pid = str(r["page_id"]).strip()
+        if not pid:
+            raise ValueError(f"[VALIDATION FAIL] {pred_jsonl} row {i}: empty page_id.")
+        if not allow_empty:
+            for k in ("pred_short", "pred_detail", "reference_short", "reference_detail"):
+                if not str(r[k]).strip():
+                    raise ValueError(f"[VALIDATION FAIL] {pred_jsonl} ({pid}): empty '{k}'.")
+        page_ids.append(pid)
+
+    dups = [pid for pid, cnt in Counter(page_ids).items() if cnt > 1]
+    if dups:
+        raise ValueError(f"[VALIDATION FAIL] {pred_jsonl}: {len(dups)} duplicate page_id(s), e.g. {dups[:5]}.")
+
+    pid_set = set(page_ids)
+    if expected_count is not None and len(rows) != expected_count:
+        raise ValueError(
+            f"[VALIDATION FAIL] {pred_jsonl}: expected {expected_count} rows, got {len(rows)}."
+        )
+    if expected_page_ids is not None and pid_set != expected_page_ids:
+        missing = sorted(expected_page_ids - pid_set)
+        extra = sorted(pid_set - expected_page_ids)
+        raise ValueError(
+            f"[VALIDATION FAIL] {pred_jsonl}: page_id mismatch "
+            f"(missing={len(missing)} {missing[:3]}, extra={len(extra)} {extra[:3]})."
+        )
+    return pid_set
+
+
+def evaluate_prediction_file(
+    pred_jsonl: Path,
+    run_bertscore: bool = False,
+    n_boot: int = 1000,
+    expected_count: Optional[int] = 468,
+    expected_page_ids: Optional[set] = None,
+    cider_sigma: float = 6.0,
+    allow_empty: bool = False,
+) -> Dict:
     rows = []
     with open(pred_jsonl, "r", encoding="utf-8") as f:
         for line in f:
             if line.strip():
                 rows.append(json.loads(line))
+
+    pid_set = validate_prediction_rows(
+        rows,
+        pred_jsonl,
+        expected_count=expected_count,
+        expected_page_ids=expected_page_ids,
+        allow_empty=allow_empty,
+    )
 
     exp_mode = rows[0]["exp_mode"] if rows else pred_jsonl.stem
 
@@ -299,12 +382,14 @@ def evaluate_prediction_file(pred_jsonl: Path, run_bertscore: bool = False, n_bo
         [r["reference_short"] for r in rows],
         run_bertscore=run_bertscore,
         n_boot=n_boot,
+        cider_sigma=cider_sigma,
     )
     detail_metrics = evaluate_subset(
         [r["pred_detail"] for r in rows],
         [r["reference_detail"] for r in rows],
         run_bertscore=run_bertscore,
         n_boot=n_boot,
+        cider_sigma=cider_sigma,
     )
 
     # Slice-based breakdown across the 4 Test Subjects (Toán, Tiếng Việt, TN&XH, Đạo đức)
@@ -320,12 +405,14 @@ def evaluate_prediction_file(pred_jsonl: Path, run_bertscore: bool = False, n_bo
                 [r["reference_short"] for r in sub_rows],
                 run_bertscore=False,
                 n_boot=0,
+                cider_sigma=cider_sigma,
             ),
             "detail": evaluate_subset(
                 [r["pred_detail"] for r in sub_rows],
                 [r["reference_detail"] for r in sub_rows],
                 run_bertscore=False,
                 n_boot=0,
+                cider_sigma=cider_sigma,
             ),
         }
 
@@ -337,6 +424,8 @@ def evaluate_prediction_file(pred_jsonl: Path, run_bertscore: bool = False, n_bo
     return {
         "exp_mode": exp_mode,
         "num_test_pages": len(rows),
+        "validated_page_ids_count": len(pid_set),
+        "cider_sigma": cider_sigma,
         "operational": {
             "avg_visual_tokens": round(avg_vis_tok, 1),
             "avg_latency_short_sec": round(avg_lat_short, 3),
@@ -434,17 +523,44 @@ def parse_args():
     parser.add_argument("--audit_sheet", type=str, default="outputs/metrics/accessibility_audit_80pages.json")
     parser.add_argument("--run_bertscore", action="store_true", default=False)
     parser.add_argument("--n_boot", type=int, default=1000)
+    parser.add_argument("--expected_count", type=int, default=468, help="Expected unique test pages (set 0 to disable)")
+    parser.add_argument("--expected_ids_jsonl", type=str, default="", help="Optional reference split JSONL (e.g. test_meta.jsonl)")
+    parser.add_argument("--cider_sigma", type=float, default=6.0, help="CIDEr-D Gaussian penalty sigma (default 6.0 per Vedantam et al.)")
+    parser.add_argument("--allow_empty", action="store_true", default=False, help="Allow empty prediction strings")
     return parser.parse_args()
 
 
 def main():
     args = parse_args()
     pred_paths = [Path(p) for p in args.pred_files]
+    expected_count = args.expected_count if args.expected_count and args.expected_count > 0 else None
+    reference_ids: Optional[set] = None
+    if args.expected_ids_jsonl:
+        ref_path = Path(args.expected_ids_jsonl)
+        reference_ids = {
+            str(obj.get("page_id") or obj["id"]).strip()
+            for line in ref_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+            for obj in [json.loads(line)]
+        }
+        print(f"[VALIDATION] Loaded {len(reference_ids)} expected page_ids from {ref_path}")
 
     all_reports = {}
     print("\n================ QUANTITATIVE SUMMARY ================")
     for pf in pred_paths:
-        rep = evaluate_prediction_file(pf, run_bertscore=args.run_bertscore, n_boot=args.n_boot)
+        rep = evaluate_prediction_file(
+            pf,
+            run_bertscore=args.run_bertscore,
+            n_boot=args.n_boot,
+            expected_count=expected_count,
+            expected_page_ids=reference_ids,
+            cider_sigma=args.cider_sigma,
+            allow_empty=args.allow_empty,
+        )
+        # Lock cross-model page_id alignment to the first validated file if no reference JSONL given
+        if reference_ids is None:
+            with open(pf, "r", encoding="utf-8") as f:
+                reference_ids = {str(json.loads(line)["page_id"]).strip() for line in f if line.strip()}
         mode = rep["exp_mode"]
         if mode in all_reports:
             mode = pf.stem
@@ -453,13 +569,15 @@ def main():
         s = rep["overall_short"]
         d = rep["overall_detail"]
         print(
-            f"[{mode}] (N={rep['num_test_pages']} pages | VisTokens={rep['operational']['avg_visual_tokens']})"
+            f"[{mode}] (VALIDATED N={rep['num_test_pages']} pages | VisTokens={rep['operational']['avg_visual_tokens']})"
         )
         print(
-            f"  SHORT : BLEU-4={s['bleu4']:.2f} | ROUGE-L={s['rougeL']:.2f} | CIDEr-D={s['ciderD']:.3f} | AvgWords={s['avg_pred_words']}"
+            f"  SHORT : BLEU-4={s['bleu4']:.2f} | ROUGE-L={s['rougeL']:.2f} | CIDEr-D={s['ciderD']:.3f} "
+            f"(no-pen={s['cider_no_penalty']:.3f}) | AvgWords={s['avg_pred_words']}"
         )
         print(
-            f"  DETAIL: BLEU-4={d['bleu4']:.2f} | ROUGE-L={d['rougeL']:.2f} | CIDEr-D={d['ciderD']:.3f} | "
+            f"  DETAIL: BLEU-4={d['bleu4']:.2f} | ROUGE-L={d['rougeL']:.2f} | CIDEr-D={d['ciderD']:.3f} "
+            f"(rel0.25={d['cider_rel_penalty_025']:.3f}, no-pen={d['cider_no_penalty']:.3f}) | "
             f"NumRec={d['numeric_recall_pct']}% | Q-Keep={d['question_preservation_pct']}% | AvgWords={d['avg_pred_words']}"
         )
 
